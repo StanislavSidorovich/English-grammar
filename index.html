@@ -790,6 +790,88 @@
   .sp-actions .sp-btn{flex:1;}
   .sp-final{font-size:0.9rem; margin:4px 0 0;}
   .sp-final b{font-size:1.05rem;}
+
+  /* ---------- РАЗГОВОРНАЯ ПРАКТИКА: темы с диалогами (.tk-*) ----------
+     Пузыри и кнопки переиспользуют .sp-*, остальное своё. Обработчики
+     вешаются на #screen-talk, поэтому на квизы и сцены не влияют. */
+  .tk-back{
+    background:none; border:none; color:var(--tint-color,var(--ink));
+    font-family:var(--font-en); font-weight:800; font-size:0.9rem; cursor:pointer;
+    padding:8px 10px; margin-left:-10px; border-radius:10px;
+  }
+  .tk-block{margin:22px 0 8px;}
+  .tk-block h3{font-family:var(--font-en); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin:0;}
+  .tk-block p{font-size:0.82rem; color:var(--muted); margin:2px 0 0;}
+  .tk-row{
+    display:flex; align-items:center; gap:10px; width:100%; text-align:left; margin-top:8px;
+    background:var(--card); border:none; border-radius:14px; padding:13px 16px; cursor:pointer;
+    box-shadow:0 1px 3px rgba(28,36,48,0.06); color:var(--ink);
+  }
+  .tk-row-main{flex:1; min-width:0;}
+  .tk-row-t{display:block; font-family:var(--font-en); font-weight:800; font-size:0.94rem;}
+  .tk-row-ru{display:block; font-size:0.78rem; color:var(--muted); margin-top:2px;}
+  .tk-num{display:inline-block; min-width:1.5em; color:var(--adv); font-weight:800;}
+  .tk-prog{font-family:var(--font-en); font-weight:800; font-size:0.72rem; color:var(--ok);}
+  .tk-tags{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px;}
+  .tk-tag{font-size:0.74rem; padding:4px 10px; border-radius:12px; background:var(--adv-tint); color:var(--adv-deep);}
+  .tk-tag.w{background:var(--present-tint); color:var(--present-deep);}
+  .tk-sec{margin:0 0 26px;}
+  .tk-sec h3{font-family:var(--font-en); font-size:1.05rem; font-weight:800; margin:0 0 6px; display:flex; align-items:center; gap:8px;}
+  .tk-n{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--adv); color:#fff; font-size:0.78rem; flex:0 0 auto;}
+  .tk-hint{font-size:0.84rem; color:var(--muted); margin:0 0 10px;}
+  .tk-h4{font-family:var(--font-en); font-size:0.95rem; font-weight:800; margin:16px 0 8px;}
+  .tk-card{background:var(--card); border:1.5px solid #E1E5E9; border-radius:14px; padding:14px; margin:0 0 10px;}
+  body.dark .tk-card{border-color:#333B47;}
+  .tk-card.a{border-left:4px solid var(--adv);}
+  .tk-card.b{border-left:4px solid var(--present);}
+  .tk-card summary{cursor:pointer; font-weight:700; font-size:0.88rem;}
+  .tk-card ul{margin:8px 0 0; padding-left:18px;}
+  .tk-card li{margin:4px 0;}
+  .tk-who{font-family:var(--font-en); font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--adv); margin-bottom:4px;}
+  .tk-bbody{margin-top:8px; font-size:0.9rem;}
+  .tk-twist{margin-top:10px; padding:8px 10px; border-radius:10px; background:var(--present-tint); color:var(--ink-fixed); font-size:0.84rem;}
+  .tk-ph{display:flex; align-items:flex-start; gap:8px; padding:9px 0; border-bottom:1px solid #EEF0F2;}
+  body.dark .tk-ph{border-bottom-color:#2A313D;}
+  .tk-ph-main{flex:1; min-width:0;}
+  .tk-ph .sp-say{margin-left:0; flex:0 0 auto; min-width:40px; min-height:36px;}
+  .tk-recall .tk-en{background:var(--bg); color:transparent; border-radius:6px; cursor:pointer; user-select:none;}
+  .tk-recall .tk-en.shown{background:none; color:inherit; user-select:auto;}
+  .tk-seg{display:flex; gap:6px; margin:0 0 8px;}
+  .tk-seg button{flex:1; padding:10px; border-radius:12px; border:1.5px solid #D7DBE0; background:transparent; color:var(--muted); font-family:var(--font-en); font-weight:800; font-size:0.82rem; cursor:pointer;}
+  body.dark .tk-seg button{border-color:#333B47;}
+  .tk-seg button.on{background:var(--adv); border-color:var(--adv); color:#fff;}
+  .tk-box{margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--adv-tint); color:var(--ink-fixed); font-size:0.88rem;}
+  .tk-box h4{margin:0 0 6px; font-family:var(--font-en); font-size:0.9rem;}
+  .tk-box p{margin:6px 0 0;}
+  .tk-box table{font-size:0.84rem;}
+  .tk-box th,.tk-box td{border-bottom-color:rgba(28,36,48,0.1); color:var(--ink-fixed);}
+  .tk-tools{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px;}
+  .tk-tools .sp-btn{flex:1 1 140px;}
+  .tk-tr{display:none;}
+  .tk-withtr .tk-tr{display:block;}
+  .tk-qhead{display:flex; justify-content:space-between; align-items:center; font-family:var(--font-en); font-size:0.74rem; font-weight:800; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:8px;}
+  .tk-link{background:none; border:none; color:var(--adv); font-weight:700; font-size:0.78rem; cursor:pointer; text-transform:none; letter-spacing:0; padding:6px 0;}
+  .tk-qtext{font-family:var(--font-en); font-weight:700; font-size:1.12rem; line-height:1.35; margin:0 0 12px; min-height:2.7em;}
+  .tk-answer{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px;}
+  .tk-clock{font-family:var(--font-en); font-weight:800; font-size:1.3rem; min-width:3.2em;}
+  .tk-clock.big{font-size:2.6rem; text-align:center; margin:6px 0 10px;}
+  .tk-audio{width:100%; margin-top:10px;}
+  .tk-more{margin-top:10px;}
+  .tk-more summary{cursor:pointer; font-size:0.84rem; color:var(--muted);}
+  .tk-q{padding-left:22px; margin:8px 0 0;}
+  .tk-q li{margin:6px 0;}
+  ul.tk-q{list-style:none; padding-left:0;}
+  .tk-dlg{margin:0 0 18px;}
+  .tk-log{margin:0 0 10px;}
+  .tk-lbl{display:block; font-weight:700; font-size:0.88rem; margin:12px 0 4px;}
+  .tk-lbl small{display:block; font-weight:400; color:var(--muted); font-size:0.78rem; margin-top:2px;}
+  .tk-ta{width:100%; min-height:96px; box-sizing:border-box; padding:10px 12px; border-radius:12px; border:1.5px solid #D7DBE0; background:var(--card); color:var(--ink); font:inherit; font-size:0.95rem; resize:vertical;}
+  body.dark .tk-ta{border-color:#333B47;}
+  .tk-marks{display:flex; flex-wrap:wrap; gap:8px;}
+  .tk-pager{display:flex; gap:8px; justify-content:space-between; margin-top:10px;}
+  .tk-pager .sp-btn{flex:1;}
+  .tk-err td{vertical-align:top;}
+  .tk-err .td-ru{display:block; font-size:0.78rem; color:var(--muted); font-weight:400;}
 </style>
 </head>
 <body>
@@ -1288,6 +1370,12 @@
     <span class="test-count">13 сцен</span>
     <span class="row-arrow" aria-hidden="true">›</span>
   </button>
+  <button type="button" class="topic-row test-cta" data-open="talk" style="--tint-color:var(--adv);">
+    <span class="test-icon">💬</span>
+    <span class="row-title en">Разговорная практика · диалоги</span>
+    <span class="test-count">12 тем</span>
+    <span class="row-arrow" aria-hidden="true">›</span>
+  </button>
 
   <div class="level-divider"><span>Бонус · длинное чтение</span></div>
   <button type="button" class="topic-row test-cta" data-open="book1" style="--tint-color:var(--b1);">
@@ -1320,6 +1408,23 @@
 
     <div class="trap"><b>Ловушка: русская калька.</b> «Спасибо, что нашли время» → <i>Thank you <u>that you found</u>…</i>, «мне 40 лет» → <i>I <u>have</u> 40</i>, «живу здесь с 2015» → <i>I live here <u>since</u> 2015</i>. Каждая такая ошибка собрана в неверных вариантах сцен: если выбрал её с первого раза, прочитай разбор и вернись к сцене завтра.</div>
     <div class="tip"><b>Что делать, когда сцена кончилась.</b> Вернись и пройди её сборкой через день-два: интервал между двумя проходами работает сильнее, чем два прохода подряд. Потом произнеси свои реплики вслух, не глядя в текст.</div>
+  </div>
+</div>
+
+<!-- ============ РАЗГОВОРНАЯ ПРАКТИКА ============
+     Один экран, содержимое рисует JS (tkShow): список тем, тема, инструменты.
+     Без data-tense — к счётчику тем курса не относится. -->
+<div class="screen topic-screen" id="screen-talk" style="--tint-color:var(--adv)">
+  <div class="topic-topbar"><button type="button" class="tk-back" id="tkBack">← Все темы</button></div>
+  <div class="topic-header">
+    <span class="marker" style="background:var(--adv)"></span>
+    <h2 class="en" id="tkTitle">Разговорная практика</h2>
+  </div>
+  <div class="topic-subtitle" id="tkSub"></div>
+  <div class="pane active">
+    <div id="tkBody"></div>
+    <div id="tkFoot"><button type="button" class="topic-row test-cta" data-open="speaking" style="--tint-color:var(--adv);margin-top:22px">
+      <span class="test-icon">🗣️</span><span class="row-title en">Speaking · сцены с озвучкой</span><span class="test-count">13 сцен</span><span class="row-arrow" aria-hidden="true">›</span></button></div>
   </div>
 </div>
 
@@ -7494,6 +7599,7 @@
     if(TEST_POOL_IDS.indexOf(id) !== -1){ shuffleTestPool(id); }
     spStop();
     if(id === "speaking"){ spOpen(); }
+    if(id === "talk"){ tkShow(null); }
     el.querySelectorAll(".subnav-btn").forEach(function(b){ b.classList.toggle("active", b.dataset.pane==="rule"); });
     var hasSubnav = el.querySelectorAll(".subnav-btn").length > 0;
     el.querySelectorAll(".pane").forEach(function(p){
@@ -7583,6 +7689,7 @@
       if(el){
         // Уже открытую тему не переоткрываем — иначе перетасуется пул теста.
         if(!el.classList.contains("active")) openTopic(view.id);
+        if(view.id === "talk") tkShow(view.unit || null);
         if(el.querySelector(".subnav-btn")) switchPane(el, view.pane || "rule");
         return;
       }
@@ -7719,6 +7826,8 @@
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(LAST_TOPIC_KEY);
     localStorage.removeItem(SP_KEY);
+    localStorage.removeItem("tkProgV1");
+    localStorage.removeItem("tkMyV1");
     renderProgress();
     renderContinueBlock();
     document.querySelectorAll("input.blank").forEach(function(inp){ inp.value = ""; inp.classList.remove("ok","bad"); });
@@ -7822,12 +7931,12 @@
         },
         {
           npc: { en: "And what do you do?", ru: "А чем вы занимаетесь?" },
-          goal: "Скажи, что ты менеджер по ключевым клиентам и работаешь с крупными аптечными сетями.",
-          answer: "I'm a key account manager. I work with big pharmacy chains.",
-          answerRu: "Я менеджер по ключевым клиентам. Я работаю с крупными аптечными сетями.",
+          goal: "Скажи, что ты менеджер по ключевым клиентам и работаешь с крупными сетями супермаркетов.",
+          answer: "I'm a key account manager. I work with big supermarket chains.",
+          answerRu: "Я менеджер по ключевым клиентам. Я работаю с крупными сетями супермаркетов.",
           wrong: [
-            { t: "I'm key account manager. I work with big pharmacy chains.", why: "Перед названием должности ставится артикль: I'm a key account manager. В русском артиклей нет, поэтому его легко забыть." },
-            { t: "I'm a key account manager. I'm working with big pharmacy chains.", why: "Present Continuous — про то, что происходит сейчас или временно. Постоянную работу описывают через Present Simple: I work with." }
+            { t: "I'm key account manager. I work with big supermarket chains.", why: "Перед названием должности ставится артикль: I'm a key account manager. В русском артиклей нет, поэтому его легко забыть." },
+            { t: "I'm a key account manager. I'm working with big supermarket chains.", why: "Present Continuous — про то, что происходит сейчас или временно. Постоянную работу описывают через Present Simple: I work with." }
           ],
           note: "<b>What do you do?</b> значит «кем вы работаете», а не «что вы делаете сейчас» — отсюда Present Simple в ответе."
         },
@@ -8125,32 +8234,32 @@
       id: "job",
       icon: "💼",
       title: "Explaining my job",
-      sub: "Вечеринка, гость не из фармы. Объяснить простыми словами, чем занимается KAM, и ответить на наивные вопросы.",
+      sub: "Вечеринка, гость из другой сферы. Объяснить простыми словами, чем ты занимаешься, и ответить на наивные вопросы.",
       steps: [
         {
           npc: { en: "So, what do you do?", ru: "Ну, а вы чем занимаетесь?" },
-          goal: "Скажи, что работаешь менеджером по ключевым клиентам в фармацевтической компании.",
-          answer: "I work as a key account manager at a pharmaceutical company.",
-          answerRu: "Я работаю менеджером по ключевым клиентам в фармацевтической компании.",
+          goal: "Скажи, что работаешь менеджером по ключевым клиентам в пищевой компании.",
+          answer: "I work as a key account manager at a food company.",
+          answerRu: "Я работаю менеджером по ключевым клиентам в пищевой компании.",
           wrong: [
-            { t: "I work as key account manager at a pharmaceutical company.", why: "Перед должностью нужен артикль и после as: work as a key account manager." },
-            { t: "I work like a key account manager at a pharmaceutical company.", why: "«В качестве» — as. Like значит «как, похоже на»: work like a manager — работать, будто ты менеджер." }
+            { t: "I work as key account manager at a food company.", why: "Перед должностью нужен артикль и после as: work as a key account manager." },
+            { t: "I work like a key account manager at a food company.", why: "«В качестве» — as. Like значит «как, похоже на»: work like a manager — работать, будто ты менеджер." }
           ],
-          note: "<b>I work as a … at a …</b> — должность и компания одной фразой. Компания обычно с <b>at</b>: <i>at a pharmaceutical company</i>."
+          note: "<b>I work as a … at a …</b> — должность и компания одной фразой. Компания обычно с <b>at</b>: <i>at a food company</i>."
         },
         {
-          npc: { en: "So you sell medicine? Are you a doctor?", ru: "То есть вы продаёте лекарства? Вы врач?" },
-          goal: "Скажи, что ты не врач, а работаешь с аптечными сетями.",
-          answer: "No, I'm not a doctor. I work with pharmacy chains.",
-          answerRu: "Нет, я не врач. Я работаю с аптечными сетями.",
+          npc: { en: "So you sell food? Are you a chef?", ru: "То есть вы продаёте еду? Вы повар?" },
+          goal: "Скажи, что ты не повар, а работаешь с сетями супермаркетов.",
+          answer: "No, I'm not a chef. I work with supermarket chains.",
+          answerRu: "Нет, я не повар. Я работаю с сетями супермаркетов.",
           wrong: [
-            { t: "No, I'm not doctor. I work with pharmacy chains.", why: "Перед профессией артикль нужен и в отрицании: I'm not a doctor." },
-            { t: "No, I don't a doctor. I work with pharmacy chains.", why: "Don't отрицает обычные глаголы. С существительным работает be: I'm not a doctor." }
+            { t: "No, I'm not chef. I work with supermarket chains.", why: "Перед профессией артикль нужен и в отрицании: I'm not a chef." },
+            { t: "No, I don't a chef. I work with supermarket chains.", why: "Don't отрицает обычные глаголы. С существительным работает be: I'm not a chef." }
           ],
-          note: "Отрицание с be — <b>I'm not</b>, с остальными глаголами — <b>I don't</b>: <i>I'm not a doctor, I don't sell to patients.</i>"
+          note: "Отрицание с be — <b>I'm not</b>, с остальными глаголами — <b>I don't</b>: <i>I'm not a chef, I don't cook.</i>"
         },
         {
-          npc: { en: "Do you work in a pharmacy, then?", ru: "Значит, вы работаете в аптеке?" },
+          npc: { en: "Do you work in a supermarket, then?", ru: "Значит, вы работаете в супермаркете?" },
           goal: "Объясни простыми словами: по сути, ты следишь, чтобы ваши продукты были на полках.",
           answer: "Not exactly. Basically, I make sure our products are on the shelves.",
           answerRu: "Не совсем. По сути, я слежу, чтобы наши продукты были на полках.",
@@ -8295,7 +8404,7 @@
       id: "client",
       icon: "💊",
       title: "Meeting a client",
-      sub: "Встреча с закупщиком аптечной сети. Приветствие, цель встречи, предложение по акции, скидка, обещание и итоги.",
+      sub: "Встреча с закупщиком сети супермаркетов. Приветствие, цель встречи, предложение по акции, скидка, обещание и итоги.",
       steps: [
         {
           npc: { en: "Good morning. Please, sit down. How are you?", ru: "Доброе утро. Присаживайтесь. Как вы?" },
@@ -8383,13 +8492,13 @@
       sub: "Звонок в офис закупщика сети. Его нет на месте: представиться, оставить сообщение, продиктовать фамилию по буквам.",
       steps: [
         {
-          npc: { en: "Good morning, Pharmacy Plus. How can I help you?", ru: "Доброе утро, «Фармаси Плюс». Чем могу помочь?" },
-          goal: "Представься: Алекс Ким из компании Avena Pharma.",
-          answer: "Hello, this is Alex Kim from Avena Pharma.",
-          answerRu: "Здравствуйте, это Алекс Ким из Avena Pharma.",
+          npc: { en: "Good morning, Fresh Market. How can I help you?", ru: "Доброе утро, «Фреш Маркет». Чем могу помочь?" },
+          goal: "Представься: Алекс Ким из компании Avena Foods.",
+          answer: "Hello, this is Alex Kim from Avena Foods.",
+          answerRu: "Здравствуйте, это Алекс Ким из Avena Foods.",
           wrong: [
-            { t: "Hello, it's speaking Alex Kim from Avena Pharma.", why: "Это калька с «говорит Алекс Ким». По телефону представляются так: This is Alex Kim." },
-            { t: "Hello, here is Alex Kim from Avena Pharma.", why: "Here is — «вот, держите», когда что-то протягивают. Себя по телефону называют через this is." }
+            { t: "Hello, it's speaking Alex Kim from Avena Foods.", why: "Это калька с «говорит Алекс Ким». По телефону представляются так: This is Alex Kim." },
+            { t: "Hello, here is Alex Kim from Avena Foods.", why: "Here is — «вот, держите», когда что-то протягивают. Себя по телефону называют через this is." }
           ],
           note: "По телефону <b>this is</b>, а не <i>I am</i>: <b>This is Alex from …</b> Дальше сразу цель: <i>I'm calling about …</i>"
         },
@@ -8468,7 +8577,7 @@
       sub: "Разбор квартала с руководителем. План по сети не выполнен на 10%: цифры, две причины, план на Q4 и просьба о помощи.",
       steps: [
         {
-          npc: { en: "Let's talk about Pharmacy Plus. What happened in Q3?", ru: "Давай поговорим о «Фармаси Плюс». Что случилось в третьем квартале?" },
+          npc: { en: "Let's talk about Fresh Market. What happened in Q3?", ru: "Давай поговорим о «Фреш Маркет». Что случилось в третьем квартале?" },
           goal: "Скажи прямо: вы не выполнили план на десять процентов.",
           answer: "We missed the target by ten percent.",
           answerRu: "Мы не выполнили план на десять процентов.",
@@ -8639,23 +8748,23 @@
       steps: [
         {
           npc: { en: "Hi, Alex. Thanks for taking the call. Can you tell me a bit about yourself?", ru: "Здравствуйте, Алекс. Спасибо, что нашли время на звонок. Расскажете немного о себе?" },
-          goal: "Начни с главного: у тебя двенадцать лет опыта в фарминдустрии.",
-          answer: "Sure. I have twelve years of experience in the pharmaceutical industry.",
-          answerRu: "Конечно. У меня двенадцать лет опыта в фармацевтической отрасли.",
+          goal: "Начни с главного: у тебя двенадцать лет опыта в пищевой индустрии.",
+          answer: "Sure. I have twelve years of experience in the food industry.",
+          answerRu: "Конечно. У меня двенадцать лет опыта в пищевой отрасли.",
           wrong: [
-            { t: "Sure. I have twelve years of experiences in the pharmaceutical industry.", why: "Experience в значении «опыт работы» неисчисляемое, без -s. Experiences — «случаи, впечатления»." },
-            { t: "Sure. I have experience in the pharmaceutical industry twelve years.", why: "Срок ставится впереди: twelve years of experience. Русский порядок «опыт … двенадцать лет» здесь не работает." }
+            { t: "Sure. I have twelve years of experiences in the food industry.", why: "Experience в значении «опыт работы» неисчисляемое, без -s. Experiences — «случаи, впечатления»." },
+            { t: "Sure. I have experience in the food industry twelve years.", why: "Срок ставится впереди: twelve years of experience. Русский порядок «опыт … двенадцать лет» здесь не работает." }
           ],
           note: "Первая фраза <b>Tell me about yourself</b> — опыт одной цифрой: <b>I have … years of experience in …</b>"
         },
         {
           npc: { en: "Great. How did you start?", ru: "Отлично. С чего вы начинали?" },
-          goal: "Скажи, что начинал(а) карьеру медицинским представителем.",
-          answer: "I started my career as a medical representative.",
-          answerRu: "Я начинал(а) карьеру медицинским представителем.",
+          goal: "Скажи, что начинал(а) карьеру торговым представителем.",
+          answer: "I started my career as a sales representative.",
+          answerRu: "Я начинал(а) карьеру торговым представителем.",
           wrong: [
-            { t: "I have started my career as a medical representative.", why: "Начало карьеры — законченное событие в прошлом, поэтому Past Simple: I started." },
-            { t: "I started my career like a medical representative.", why: "«В качестве» — as. Like значит «как, похоже на»." }
+            { t: "I have started my career as a sales representative.", why: "Начало карьеры — законченное событие в прошлом, поэтому Past Simple: I started." },
+            { t: "I started my career like a sales representative.", why: "«В качестве» — as. Like значит «как, похоже на»." }
           ],
           note: "Карьерный путь — в <b>Past Simple</b>: <i>I started …, Three years later I was promoted to …</i>"
         },
@@ -8948,6 +9057,7 @@
   }
   function spStop(){
     try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+    if(typeof tkStopAll === "function") tkStopAll();
   }
   function spSayBtn(text){
     return spVoice ? ' <button type="button" class="sp-say" data-say="'+spEsc(text)+'" aria-label="Прослушать">🔊</button>' : "";
@@ -9276,6 +9386,552 @@
     else speechSynthesis.onvoiceschanged = spOnVoices;
   }
   spPickVoice();
+
+  // ---------- Разговорная практика: темы с диалогами ----------
+  // 12 тем (из speaking-calls, без привязки к профессии и семье). В теме:
+  // тренажёр вопросов с озвучкой, фразы, образец, диалоги (плеер: слушать или
+  // играть за роль — реплики партнёра озвучивает приложение), ролевка для двоих,
+  // таймер 4-3-2, «моя версия». Ничего не уходит с устройства: даже запись
+  // ответа живёт только в памяти страницы.
+  var TK_PROG = "tkProgV1", TK_MY = "tkMyV1";
+  var TK_KEYS = ["drill", "dlg", "role", "s432"];
+  var TK_BLOCKS = {
+    1: { t: "Я и моя жизнь", d: "О себе, день, выходные, поездки." },
+    2: { t: "Работа", d: "Должность, неделя, клиенты, цифры, проблемы." },
+    3: { t: "Собеседование", d: "Рассказ о себе, истории STAR, пробное интервью." }
+  };
+  var TK_DATA = [{"id":1,"block":1,"t":"About me","ru":"Знакомство: о себе","gr":["Present Simple","to be","have got / have"],"warm":["What's your name? Where are you from?","Where do you live now? How long have you lived there?","Who do you live with?","Do you have any brothers, sisters or kids? What are they like?","What do you do?","What do you like doing in your free time?","What are you good at? What are you not very good at?","What do you like about your city?"],"ph":[["I'm from … , but now I live in …","Я из …, но сейчас живу в …"],["I've lived here for ten years.","Я живу здесь десять лет."],["I live with my family.","Я живу с семьёй."],["I have a younger sister. She goes to school.","У меня есть младшая сестра. Она ходит в школу."],["She's really into music.","Она очень увлекается музыкой."],["I work for a food company.","Я работаю в пищевой компании."],["I'm an account manager.","Я менеджер по работе с клиентами."],["I work with big supermarket chains.","Я работаю с крупными сетями супермаркетов."],["In my free time I like walking and reading.","В свободное время я люблю гулять и читать."],["I'm not very good at cooking.","Готовка у меня не очень получается."],["To be honest, I don't have much free time.","Честно говоря, свободного времени у меня немного."],["What about you?","А вы? / А ты?"],["Nice to meet you.","Приятно познакомиться."]],"box":{"t":"Частые ошибки этого урока","h":"<table><tr><td>I have 40 years</td><td><b>I'm 40.</b></td></tr><tr><td>I live here since 2015</td><td><b>I've lived here since 2015.</b></td></tr><tr><td>I work in food company</td><td><b>in <u>a</u> food company</b></td></tr><tr><td>He like football</td><td><b>He like<u>s</u> football.</b></td></tr><tr><td>Where you live?</td><td><b>Where <u>do</u> you live?</b></td></tr></table>"},"model":{"t":"Образец: Марина рассказывает о себе","lines":[["Hi! My name is Alex.","Привет! Меня зовут Алекс."],["I'm from a small town near the sea, but now I live in a big city with my family.","Я из маленького городка у моря, но сейчас живу в большом городе с семьёй."],["I've lived here for ten years.","Я живу здесь десять лет."],["I have a younger sister. She's still at school, and she's really into music.","У меня есть младшая сестра. Она ещё учится в школе и очень увлекается музыкой."],["I work for a food company.","Я работаю в пищевой компании."],["I'm an account manager, so I work with big supermarket chains.","Я менеджер по работе с клиентами, поэтому работаю с крупными сетями супермаркетов."],["My job is interesting, but it's quite busy.","Работа интересная, но довольно напряжённая."],["In my free time I like walking in the park and reading.","В свободное время я люблю гулять в парке и читать."],["To be honest, I don't have much free time!","Честно говоря, свободного времени у меня немного!"],["On weekends we usually visit my parents or go to the mountains.","По выходным мы обычно ездим к моим родителям или в горы."]]},"fu":["Why?","How long …?","What do you like most about …?","Can you tell me more about …?","Really? Why is that?"],"my":[["Расскажи о себе 6–8 предложениями","Кто, откуда, где живёшь, семья, работа, хобби. Сначала по-английски, русский — только если застрял(а)."],["Три вопроса новому знакомому","Те, что ты сама задашь, а не только ответишь."]],"s432":"Расскажи о себе","tasks":["Каждый день 1 минута на диктофон: «About me». К концу недели — без бумажки.","Включить фразы урока 🔊 и повторять одновременно с диктором (shadowing), 5 минут.","Написать 5 предложений о близком человеке: что любит, что умеет, чем занимается."],"roles":[{"t":"Кофе-брейк на конференции","a":{"goal":"Познакомься, расскажи о себе 4–5 предложениями и задай собеседнику минимум 3 вопроса.","hints":["Nice to meet you.","Where are you from?","What do you do?","What about you?"]},"b":{"brief":"Вы коллега из зарубежного офиса. Отвечайте коротко, чтобы партнёр сам задавал вопросы. Спросите про семью и работу.","moves":["Hi! I don't think we've met. I'm Tom.","So, where are you based?","Do you have any brothers or sisters?"],"twist":"Неожиданный вопрос: «Why did you choose your job?»"}},{"t":"Новый сосед","a":{"goal":"Расскажи о себе и семье, спроси про район: где магазин, хорошая ли школа или парк рядом.","hints":["We live on the third floor.","Is there a good café near here?","Where's the nearest supermarket?"]},"b":{"brief":"Вы только что въехали. Спросите, сколько партнёр здесь живёт и чем занимается.","moves":["Hi, I'm your new neighbour. We moved in yesterday.","How long have you lived here?","What do you do in your free time?"],"twist":"Пригласите на кофе в субботу — партнёру нужно вежливо согласиться или отказаться."}}],"dlgs":[{"t":"Знакомство на конференции","a":"Tom","b":"Anna","lines":[["a","Hi! I don't think we've met. I'm Tom.","Привет! Кажется, мы не знакомы. Я Том."],["b","Nice to meet you, Tom. I'm Anna.","Приятно познакомиться, Том. Я Анна."],["a","Nice to meet you too. So, where are you from, Anna?","Мне тоже. Так откуда вы, Анна?"],["b","I'm from a small town near the sea, but now I live in Berlin.","Я из маленького городка у моря, но сейчас живу в Берлине."],["a","Oh, nice. How long have you lived there?","О, здорово. Как давно вы там живёте?"],["b","For about six years. I moved here for work. And you?","Около шести лет. Переехала по работе. А вы?"],["a","I'm local, born and raised here. What do you do?","Я местный, здесь родился и вырос. Чем вы занимаетесь?"],["b","I work for a software company. I'm a project manager. What about you?","Я работаю в IT-компании, менеджер проектов. А вы?"],["a","I'm a designer. Do you have any free time with a job like that?","Я дизайнер. А у вас есть свободное время при такой работе?"],["b","To be honest, not much. But I like walking and reading.","Честно говоря, немного. Но я люблю гулять и читать."],["a","Same here! Well, it was great talking to you.","Я тоже! Что ж, было приятно поговорить."],["b","You too. See you around!","Взаимно. Увидимся!"]]}]},{"id":2,"block":1,"t":"My day","ru":"Мой день: обычный и вчерашний","gr":["Present Simple — обычно","Past Simple — вчера","неправильные глаголы"],"warm":["What time do you usually get up?","How do you get to work? How long does it take?","What did you do yesterday?","What time did you get home?","Who did you talk to in the evening?","What did you have for dinner?","What did you do in the evening?","Was yesterday a good day? Why?"],"ph":[["I usually get up at seven.","Обычно я встаю в семь."],["I wake up at half past six, but I get up at seven.","Просыпаюсь в полседьмого, а встаю в семь."],["First I make breakfast, then I go to work.","Сначала готовлю завтрак, потом еду на работу."],["I drive to work. It takes me about thirty minutes.","Я езжу на работу на машине. Это занимает около 30 минут."],["I had a lot of meetings.","У меня было много встреч."],["I had lunch with a colleague.","Я пообедал(а) с коллегой."],["I left work at six.","Я закончил(а) работу в шесть."],["I picked up some groceries on my way home.","По дороге домой я заехал(а) в магазин за продуктами."],["We had dinner at home.","Мы поужинали дома."],["I called my parents.","Я позвонил(а) родителям."],["It was a long day. I was exhausted.","Был длинный день. Я страшно устала."],["After that … / Then … / Finally …","После этого… / Потом… / Наконец…"],["Nothing special.","Ничего особенного."],["How was your day?","Как прошёл твой день?"]],"box":{"t":"Неправильные глаголы этого урока","h":"<table><tr><th>сейчас</th><th>вчера</th><th></th></tr><tr><td>get up</td><td><b>got up</b></td><td>вставать</td></tr><tr><td>wake up</td><td><b>woke up</b></td><td>просыпаться</td></tr><tr><td>take</td><td><b>took</b></td><td>отвозить, занимать (время)</td></tr><tr><td>drive</td><td><b>drove</b></td><td>ехать за рулём</td></tr><tr><td>have</td><td><b>had</b></td><td>иметь, есть (еду)</td></tr><tr><td>leave</td><td><b>left</b></td><td>уходить</td></tr><tr><td>go</td><td><b>went</b></td><td>идти, ехать</td></tr><tr><td>make</td><td><b>made</b></td><td>делать, готовить</td></tr></table><p>Отрицание и вопрос — через <b>did</b>, а глагол снова простой: <i>I didn't <b>go</b>. Did you <b>go</b>?</i></p>"},"model":{"t":"Образец: вчерашний день","lines":[["Yesterday was a busy day.","Вчера был насыщенный день."],["I woke up at half past six, but I got up at seven.","Я проснулся(ась) в полседьмого, но встала в семь."],["I made breakfast and took the dog for a walk.","Я приготовил(а) завтрак и погулял(а) с собакой."],["Then I drove to the office. It took me forty minutes because of the traffic.","Потом поехала в офис. Дорога заняла 40 минут из-за пробок."],["In the morning I had two online meetings.","Утром у меня было две онлайн-встречи."],["After lunch I visited the office of a client.","После обеда я съездил(а) в офис клиента."],["I finished work at six and picked up some groceries on the way home.","Закончил(а) работу в шесть и по дороге домой заехал(а) в магазин."],["I had dinner at home, and I called my parents.","Я поужинал(а) дома и позвонил(а) родителям."],["I went to bed at eleven.","Легла спать в одиннадцать."],["I was tired, but it was a good day.","Я устал(а), но день был хороший."]]},"fu":["What happened next?","How long did it take?","Who were you with?","How did you feel?","Is it always like this?"],"my":[["Мой обычный будний день","Present Simple: I get up… I take… I usually…"],["Мой вчерашний день","Past Simple: I got up… I took… I had…"]],"s432":"Мой вчерашний день","tasks":["Каждый вечер неделю: 1 минута на диктофон «Today I…». Это главная домашка блока.","Выписать 10 глаголов, которые ты чаще всего говоришь о своём дне, и их формы прошедшего времени.","Тема в приложении: Past Simple (если ошибки с did / went)."],"roles":[{"t":"Вечерний звонок другу","a":{"goal":"Расскажи про свой день минимум 6 предложениями со связками first / then / after that. В конце спроси: How was your day?","hints":["First I …","Then I …","After that …","In the evening …"]},"b":{"brief":"Вы друг. Слушайте и задавайте уточнения.","moves":["Hi! How was your day?","What time did you finish?","Why so late?"],"twist":"«Did anything funny happen today?» — нужно что-то придумать на ходу."}},{"t":"Детектив: алиби","a":{"goal":"Тебя подозревают. Докажи, где ты был(а) вчера с утра до вечера, называя точное время.","hints":["At nine o'clock I was …","I was at the office from … to …","I can prove it. My colleague saw me."]},"b":{"brief":"Вы детектив. Спрашивайте про конкретное время.","moves":["Where were you yesterday at three p.m.?","Who were you with?","What did you do after that?"],"twist":"Перепутайте деталь: «So you left the office at five?» — партнёр должен поправить: «No, I left at six.»"}}],"dlgs":[{"t":"Вечерний звонок другу","a":"Sam","b":"Kate","lines":[["a","Hi, Kate! How was your day?","Привет, Кейт! Как прошёл день?"],["b","Long, but good. I got up at six because of an early meeting.","Долгий, но хороший. Встала в шесть из-за ранней встречи."],["a","Wow, that's early. What time did you finish?","Ого, рано. Во сколько закончила?"],["b","At seven. I left the office late and got home at eight.","В семь. Ушла из офиса поздно, дома была в восемь."],["a","Did you have dinner?","Ты поужинала?"],["b","Yes, I made pasta and then I watched a series.","Да, приготовила пасту, а потом смотрела сериал."],["a","Sounds nice. Was it a good episode?","Звучит здорово. Серия хорошая?"],["b","Not really. I fell asleep halfway.","Не очень. Я заснула на середине."],["a","Ha! You must have been exhausted.","Ха! Ты, наверное, совсем вымоталась."],["b","I was. Tomorrow I'm going to bed earlier.","Да. Завтра лягу пораньше."]]}]},{"id":3,"block":1,"t":"Weekends and plans","ru":"Выходные, хобби, планы","gr":["Past Simple","going to / Present Continuous для планов","like / enjoy + -ing"],"warm":["What did you do last weekend?","What are you doing this weekend?","Do you prefer staying at home or going out?","What's your favourite place in your city?","What do you enjoy doing on Sundays?","What are you going to do on your next holiday?"],"ph":[["Last weekend we went to the mountains.","В прошлые выходные мы ездили в горы."],["We stayed at home and relaxed.","Мы остались дома и отдохнули."],["This Saturday I'm meeting a friend.","В эту субботу я встречаюсь с подругой (уже договорились)."],["I'm going to clean the flat.","Я собираюсь убраться в квартире (план)."],["I'm not sure yet. Maybe we'll go to the cinema.","Ещё не знаю. Может, сходим в кино."],["It depends on the weather.","Зависит от погоды."],["I prefer staying at home to going out.","Я предпочитаю сидеть дома, а не ходить куда-то."],["I enjoy cooking. / I can't stand shopping.","Я люблю готовить. / Терпеть не могу шопинг."],["Any plans for the weekend?","Есть планы на выходные?"],["Why don't we meet on Sunday?","Почему бы нам не встретиться в воскресенье?"],["Sounds great! / That works for me.","Звучит отлично! / Мне подходит."],["I'm afraid I can't. I'm busy on Saturday.","Боюсь, не смогу. В субботу я занята."],["Really? Wow! / Lucky you! / That's a pity.","Правда? Ого! / Везёт тебе! / Жаль."]],"box":null,"model":{"t":"Образец: прошлые и следующие выходные","lines":[["Last weekend was really nice.","Прошлые выходные были очень приятными."],["On Saturday morning I went to a football match with a friend. Our team won!","В субботу утром я ходил(а) с другом на футбольный матч. Наша команда выиграла!"],["In the afternoon we stayed at home and relaxed.","Днём мы остались дома и отдыхали."],["On Sunday we went to the mountains with friends. The weather was great.","В воскресенье поехали в горы с друзьями. Погода была отличная."],["This weekend I'm going to clean the flat — not very exciting!","В эти выходные я собираюсь убраться — не очень захватывающе!"],["On Saturday evening I'm meeting an old friend from university.","В субботу вечером встречаюсь со старой подругой из университета."],["We're having dinner at a new Italian restaurant.","Ужинаем в новом итальянском ресторане."],["On Sunday I'm not sure yet. Maybe we'll go to the cinema. It depends on the weather.","Насчёт воскресенья ещё не знаю. Может, пойдём в кино. Зависит от погоды."]]},"fu":["Who did you go with?","Did you enjoy it?","Would you do it again?","What's your perfect weekend?"],"my":[["Мои прошлые выходные","6 предложений в Past Simple."],["Мой идеальный выходной","I'd like to… / I'd love to…"]],"s432":"Мои прошлые выходные","tasks":["В понедельник: 1 минута на диктофон «Last weekend I…».","В пятницу: 3 предложения о планах (I'm going to… / I'm meeting…).","Выучить 5 реакций: Really? / Wow! / Lucky you! / That's a pity. / Me too."],"roles":[{"t":"Договориться о встрече","a":{"goal":"Найдите время и место для встречи. Твоё расписание: суббота утро — спортзал; суббота вечер — свободно; воскресенье — у родителей.","hints":["Are you free on …?","How about …?","I'm afraid I'm busy then.","That works for me."]},"b":{"brief":"Вы свободны только в субботу вечером и в воскресенье днём. Сначала предложите воскресенье.","moves":["Let's meet this weekend!","How about Sunday afternoon?"],"twist":"Предложите место, которое партнёру не понравится («a sushi bar») — ему нужно предложить другое: Why don't we …?"}},{"t":"Понедельник в офисе","a":{"goal":"Расскажи, как прошли выходные, и спроси в ответ. Реагируй на то, что услышишь.","hints":["It was great / quiet / busy.","What about you?","Really? What was it like?"]},"b":{"brief":"Вы коллега у кофемашины.","moves":["Morning! How was your weekend?","Did you do anything special?"],"twist":"Скажите что-то неожиданное: «I went skydiving!» — нужно отреагировать и задать 2 вопроса."}}],"dlgs":[{"t":"Планы на выходные","a":"Mia","b":"Jack","lines":[["a","Hi Jack! Any plans for the weekend?","Привет, Джек! Есть планы на выходные?"],["b","Not yet. I'm free on Saturday. What about you?","Пока нет. В субботу свободен. А у тебя?"],["a","I'm going to the cinema on Saturday afternoon. Do you want to come?","В субботу днём иду в кино. Хочешь пойти?"],["b","Sounds great! What's on?","Звучит отлично! Что идёт?"],["a","A new comedy. The show starts at four.","Новая комедия. Сеанс в четыре."],["b","That works for me. How about dinner afterwards?","Мне подходит. Как насчёт ужина после?"],["a","I'm afraid I can't. I'm meeting my parents in the evening.","Боюсь, не получится. Вечером я встречаюсь с родителями."],["b","No problem. Let's meet at the cinema at quarter to four.","Не проблема. Встретимся у кинотеатра без четверти четыре."],["a","Perfect. See you on Saturday!","Отлично. До субботы!"]]}]},{"id":4,"block":1,"t":"Travel and experience","ru":"Поездки и жизненный опыт","gr":["Present Perfect: have you ever …?","Past Simple: когда именно","сравнение"],"warm":["Have you ever been abroad?","Where did you go on your last holiday?","What's the most beautiful place you've ever seen?","Have you ever travelled for work?","Do you prefer the sea or the mountains? Why?","Where would you like to go next?"],"ph":[["Have you ever been to Turkey?","Ты когда-нибудь была в Турции?"],["Yes, I have. I went there in 2019.","Да. Я ездил(а) туда в 2019-м."],["No, I've never been there.","Нет, никогда там не была."],["I've been to Georgia twice.","Я был(а) в Грузии дважды."],["We stayed in a small hotel near the sea.","Мы жили в маленьком отеле у моря."],["We flew there. It was a four-hour flight.","Мы летели самолётом, перелёт четыре часа."],["The food was amazing.","Еда была потрясающая."],["The best part was … / The worst part was …","Лучшее было … / Хуже всего было …"],["I've always wanted to go to Italy.","Я всегда хотел(а) поехать в Италию."],["I've never tried …","Я никогда не пробовала …"],["I went on a business trip to Istanbul.","Я ездил(а) в командировку в Стамбул."],["I'd definitely go back.","Я бы точно вернулась туда."],["I'm afraid there's a problem with my room.","Боюсь, с моим номером проблема."],["Could you … , please?","Не могли бы вы … ?"]],"box":{"t":"Present Perfect или Past Simple?","h":"<p><b>Have you ever been…?</b> — опыт вообще, когда — неважно. <b>When did you go?</b> — как только появилось «когда», переходим в Past Simple.</p><p><i>I've been to Turkey. — I went there <u>in 2019</u>.</i></p><p>Ошибка: <s>I have been there last year</s> → <b>I was there last year.</b></p>"},"model":{"t":"Образец: моё путешествие","lines":[["I love travelling, but I don't travel very often.","Я люблю путешествовать, но езжу нечасто."],["I've been to Turkey twice and to Georgia once.","Я был(а) в Турции дважды и в Грузии один раз."],["Last summer we went to Georgia with my family.","Прошлым летом мы ездили в Грузию всей семьёй."],["We flew to Tbilisi, and then we went to Batumi by train.","Мы прилетели в Тбилиси, а потом поехали в Батуми на поезде."],["We stayed in a small hotel near the sea.","Жили в маленьком отеле у моря."],["The food was amazing — I've never eaten so much cheese in my life!","Еда была потрясающая — я никогда в жизни не ела столько сыра!"],["The best part was the mountains. The worst part was the heat.","Лучше всего были горы. Хуже всего — жара."],["I've also been on a business trip to Istanbul for a conference.","Ещё я ездил(а) в командировку в Стамбул на конференцию."],["I've always wanted to go to Italy. Maybe next year!","Всегда хотела в Италию. Может, в следующем году!"]]},"fu":["When was that?","Who did you go with?","What was the best part?","Would you go there again?"],"my":[["Моё лучшее путешествие","Куда, когда, с кем, что было лучше и хуже всего."],["Где я был(а) и где не была","5 предложений: I've been to… / I've never been to… / I've always wanted to…"]],"s432":"Моё лучшее путешествие","tasks":["1 минута на диктофон: моё лучшее путешествие.","Составить 5 вопросов Have you ever…? и задать их партнёру или себе вслух.","Тема в приложении: Present Perfect vs Past Simple."],"roles":[{"t":"Турагентство","a":{"goal":"Ты клиент. Нужен отпуск: лето, море, 7 дней, бюджет ограничен. Объясни, что хочешь, и задай минимум 3 вопроса.","hints":["I'm looking for a holiday by the sea.","How much is it?","Is breakfast included?","How far is it from the beach?"]},"b":{"brief":"Вы турагент. Предложите два варианта: Турция (дороже, всё включено) и Грузия (дешевле, только завтраки).","moves":["How can I help you?","When would you like to go?","What's your budget?"],"twist":"После выбора: «I'm sorry, that hotel is fully booked in July.» — клиенту нужно решить, что делать."}},{"t":"Проблема при заселении","a":{"goal":"В номере две отдельные кровати и вид на парковку, а ты бронировал(а) вид на море. Вежливо, но настойчиво добейся другого номера.","hints":["I'm afraid there's a problem with my room.","I booked a room with a sea view.","Could you check, please?","Is there anything you can do?"]},"b":{"brief":"Вы администратор отеля. Сначала говорите, что свободных номеров нет.","moves":["Good evening. How can I help?","I'm sorry, the hotel is full tonight."],"twist":"Если гость вежлив и настойчив — предложите номер получше завтра или бесплатный ужин."}}],"dlgs":[{"t":"Рассказ о поездке","a":"Ben","b":"Lena","lines":[["a","Have you ever been to Italy?","Ты когда-нибудь была в Италии?"],["b","Yes, I have. I went to Rome two years ago.","Да. Два года назад я ездила в Рим."],["a","How was it?","Как там?"],["b","Amazing. The food was great and the weather was perfect.","Потрясающе. Еда была отличная, а погода идеальная."],["a","Did you stay in a hotel?","Ты жила в отеле?"],["b","Yes, a small one near the centre. The best part was the old streets in the evening.","Да, в маленьком, недалеко от центра. Лучше всего были старые улочки вечером."],["a","I've never been there. Would you go back?","Я там никогда не был. Ты бы вернулась?"],["b","Definitely. I've always wanted to see Venice too.","Обязательно. Я всегда хотела увидеть и Венецию."],["a","Then maybe we should plan a trip together!","Тогда, может, спланируем поездку вместе!"],["b","Ha, why not?","Ха, почему бы и нет?"]]}]},{"id":5,"block":2,"t":"My job","ru":"Моя работа: должность и обязанности","gr":["Present Simple","Present Perfect: I've been … for …","лексика работы"],"warm":["What do you do?","What kind of company do you work for?","What are your main responsibilities?","Who are your clients or customers?","How long have you worked there?","What do you like about your job?","What's the most difficult part?"],"ph":[["I work as an account manager at a food company.","Я работаю менеджером по работе с клиентами в пищевой компании."],["I'm responsible for our work with supermarket chains.","Я отвечаю за работу с сетями супермаркетов."],["I manage relationships with key clients — big chains and distributors.","Я веду отношения с ключевыми клиентами — крупными сетями и дистрибьюторами."],["My main task is to …","Моя главная задача — …"],["I negotiate annual agreements and marketing contracts.","Я веду переговоры по годовым соглашениям и маркетинговым договорам."],["I make sure our products are on the shelves.","Я слежу, чтобы наши продукты были на полках."],["I analyse sales data every month.","Каждый месяц я анализирую данные продаж."],["I work closely with the marketing team and the sales reps.","Я тесно работаю с маркетингом и торговыми представителями."],["I report to the head of sales.","Я подчиняюсь руководителю отдела продаж."],["I've been in this role for four years.","Я на этой должности четыре года."],["What I like most about my job is …","Больше всего в работе мне нравится …"],["The most challenging part is …","Самое сложное — …"]],"box":{"t":"Рабочая лексика: продажи и клиенты","h":"<table><tr><td>retail chain</td><td>торговая сеть</td></tr><tr><td>distributor</td><td>дистрибьютор</td></tr><tr><td>listing, to list a product</td><td>ввод в ассортимент</td></tr><tr><td>shelf space</td><td>место на полке</td></tr><tr><td>promotion</td><td>акция</td></tr><tr><td>sell-in / sell-out</td><td>отгрузки в сеть / продажи покупателям</td></tr><tr><td>target, to hit / miss a target</td><td>план, выполнить / не выполнить</td></tr><tr><td>trade terms, discount, bonus</td><td>коммерческие условия, скидка, бонус</td></tr><tr><td>buyer / purchasing manager</td><td>закупщик</td></tr><tr><td>margin</td><td>маржа</td></tr></table><p>Работа другая — меняйте слова на свои. Не работаете сейчас? Рассказывайте о прошлой работе или об учёбе.</p>"},"model":{"t":"Образец: моя работа","lines":[["I work as an account manager at a food company.","Я работаю менеджером по работе с клиентами в пищевой компании."],["I've been in this role for four years.","Я на этой должности четыре года."],["I'm responsible for our work with big supermarket chains in my region.","Я отвечаю за работу с крупными сетями супермаркетов в моём регионе."],["My main task is to make sure that our products are on the shelves and that the chains buy enough of them.","Моя главная задача — чтобы наши продукты были на полках и сети закупали их достаточно."],["I negotiate annual agreements, plan promotions and analyse sales data every month.","Я веду переговоры по годовым соглашениям, планирую акции и ежемесячно анализирую продажи."],["I work closely with the marketing team and our sales reps.","Я тесно работаю с маркетингом и нашими торговыми представителями."],["I report to the head of sales.","Я подчиняюсь руководителю отдела продаж."],["What I like most about my job is working with people.","Больше всего мне нравится работать с людьми."],["The most challenging part is the targets — they grow every year!","Самое сложное — планы: они растут каждый год!"]]},"fu":["What does an account manager do exactly?","How many clients do you have?","What's a typical day like?","What would you change in your job?"],"my":[["Моя работа","Должность, сколько лет, клиенты, задачи, с кем работаешь, что нравится. 6–8 предложений."],["Как объяснить мою работу человеку из другой сферы","3–4 простых предложения, без терминов."]],"s432":"Моя работа","tasks":["1 минута на диктофон: «My job».","Выбрать 8 слов из рабочей лексики, которые реально нужны, и составить с каждым предложение про свою работу.","Сравнить ответ в «Моей версии» с образцом: что у тебя по-другому и как это сказать."],"roles":[{"t":"Объяснить работу человеку из другой сферы","a":{"goal":"Гость на вечеринке ничего не знает о твоей работе. Объясни простыми словами, чем ты занимаешься и зачем это нужно.","hints":["It's a bit like …","Basically, I …","For example, …","No, I'm not a … I …"]},"b":{"brief":"Вы англоязычный гость на вечеринке. Задавайте наивные вопросы.","moves":["So, what do you do?","So you sell things? Are you a shop assistant?","Is it a boring job?"],"twist":"«Sounds a bit boring. Is it?» — партнёру нужно объяснить, что в работе интересного."}},{"t":"Нетворкинг на конференции","a":{"goal":"Ты говоришь с коллегой из другой страны. Опиши клиентов, команду и одну типичную проблему. Задай ему 2 вопроса о его рынке.","hints":["My biggest client has about … stores.","In our market …","How does it work in your country?"]},"b":{"brief":"Вы коллега из Польши. Сравнивайте рынки, рассказывайте про свои сети.","moves":["In Poland, chains are getting bigger every year. Is it the same in your country?","How many clients do you have?","What's your biggest challenge right now?"],"twist":"«Would you like to work abroad one day?»"}}],"dlgs":[{"t":"Разговор на вечеринке","a":"Guest","b":"Alex","lines":[["a","So, what do you do?","Так чем вы занимаетесь?"],["b","I work as an account manager at a food company.","Я менеджер по работе с клиентами в пищевой компании."],["a","Oh, interesting. What does that mean exactly?","О, интересно. А что именно это значит?"],["b","Basically, I work with big supermarket chains. I make sure our products are on their shelves.","По сути, я работаю с крупными сетями супермаркетов. Слежу, чтобы наши продукты были у них на полках."],["a","Is it a busy job?","Работа напряжённая?"],["b","Quite. I negotiate contracts, plan promotions and check sales every month.","Вполне. Веду переговоры по контрактам, планирую акции и ежемесячно проверяю продажи."],["a","How long have you been doing it?","Как давно вы этим занимаетесь?"],["b","For four years now. I really like working with people.","Уже четыре года. Мне очень нравится работать с людьми."],["a","And what's the hardest part?","А что самое сложное?"],["b","The targets. They grow every year!","Планы. Они растут каждый год!"]]}]},{"id":6,"block":2,"t":"My working week","ru":"Рабочая неделя, планы и текущие проекты","gr":["частотность: usually, twice a week","Present Continuous: сейчас работаю над …","have to / don't have to"],"warm":["What does a typical working week look like for you?","How often do you meet clients or colleagues?","Do you work from home sometimes?","What are you working on at the moment?","Which day is the busiest? Why?","What do you spend most of your time on?"],"ph":[["On Mondays we usually have a team call.","По понедельникам у нас обычно созвон команды."],["I visit clients two or three times a week.","Я встречаюсь с клиентами два-три раза в неделю."],["I work from home on Fridays.","По пятницам я работаю из дома."],["At the moment I'm working on a promotion with one of our chains.","Сейчас я работаю над акцией с одной из наших сетей."],["We're launching a new product next month.","В следующем месяце у нас запуск нового продукта."],["I spend a lot of time on emails and in the car.","Я много времени трачу на почту и в машине."],["I have to send a report every Friday.","Каждую пятницу я должен(на) отправлять отчёт."],["I don't have to be in the office every day.","Мне не обязательно быть в офисе каждый день."],["The busiest time is the end of the quarter.","Самое горячее время — конец квартала."],["We're on track. / I'm a bit behind schedule.","Идём по плану. / Я немного отстаю."],["I try to plan my week in advance.","Я стараюсь планировать неделю заранее."],["Are you free on Wednesday afternoon?","Вы свободны в среду после обеда?"],["I'm afraid I'm busy then. How about Thursday?","Боюсь, я тогда занят(а). Может, в четверг?"]],"box":{"t":"Как часто","h":"<p><b>always → usually → often → sometimes → rarely → never</b></p><p>Эти слова стоят перед глаголом: <i>I usually visit…</i>, но после am / is / are: <i>I'm always busy on Mondays.</i></p><p>Точная частота — в конце: <i>twice a week, every Friday, once a month.</i></p>"},"model":{"t":"Образец: моя рабочая неделя","lines":[["My working week is quite busy.","Моя рабочая неделя довольно насыщенная."],["On Monday mornings we have a team call, where we discuss plans and results.","По понедельникам утром у нас созвон команды: обсуждаем планы и результаты."],["From Tuesday to Thursday I usually visit clients — two or three meetings a day.","Со вторника по четверг я обычно езжу к клиентам — две-три встречи в день."],["I work from home on Fridays and prepare reports.","По пятницам я работаю из дома и готовлю отчёты."],["I spend a lot of time on emails and in the car.","Много времени уходит на почту и дорогу."],["At the moment I'm working on a promotion with one of our biggest chains.","Сейчас я занимаюсь акцией с одной из крупнейших сетей."],["We're also launching a new product next month, so I'm preparing a presentation.","В следующем месяце у нас ещё запуск нового продукта, поэтому я готовлю презентацию."],["The busiest time is the end of the quarter — everybody is checking the numbers!","Самое горячее время — конец квартала: все проверяют цифры!"],["I try to plan my week in advance, but plans often change.","Я стараюсь планировать неделю заранее, но планы часто меняются."]]},"fu":["What do you do first on Monday morning?","What takes most of your time?","What would you delegate if you could?","Is this week typical?"],"my":[["Моя рабочая неделя по дням","On Mondays I… From Tuesday to Thursday…"],["Над чем я работаю сейчас","At the moment I'm working on… / We're launching…"]],"s432":"Моя рабочая неделя","tasks":["1 минута на диктофон: «This week I'm working on…».","Записать 5 своих рабочих дел с частотой: I … twice a week, I … every month.","Повторить тему в приложении: Present Simple и Present Continuous."],"roles":[{"t":"Найти время для встречи","a":{"goal":"Найдите час для встречи на следующей неделе. Не показывайте друг другу календари — только спрашивайте.","hints":["Are you free on …?","How about … at …?","I'm afraid I have a meeting then.","That works for me. See you on …"],"table":"<table><tr><td>Пн</td><td>9–11 созвон команды, после — свободно</td></tr><tr><td>Вт</td><td>весь день у клиентов</td></tr><tr><td>Ср</td><td>свободно 14:00–16:00</td></tr><tr><td>Чт</td><td>свободно 10:00–12:00</td></tr><tr><td>Пт</td><td>из дома, свободно весь день</td></tr></table>"},"b":{"brief":"Ваш календарь ниже. Подходит только одно время: среда 15:00–16:00. Не подсказывайте.","moves":["We need to meet next week to discuss the launch.","Are you free on Monday?"],"table":"<table><tr><td>Mon</td><td>busy all day</td></tr><tr><td>Tue</td><td>busy</td></tr><tr><td>Wed</td><td>free 15:00–17:00</td></tr><tr><td>Thu</td><td>busy until 13:00</td></tr><tr><td>Fri</td><td>day off</td></tr></table>","twist":"Когда договорились: «Oh no, I've just got a message — can we make it online instead?»"}},{"t":"Вопросы нового коллеги","a":{"goal":"Новый сотрудник спрашивает, как всё устроено. Объясни и дай 2–3 совета.","hints":["We usually …","You have to … / You don't have to …","You should …","My advice is …"]},"b":{"brief":"Вы новичок, у вас первая неделя.","moves":["How often do we report to the manager?","What tools do you use for sales data?","What's the hardest part of the week?"],"twist":"«Could you help me prepare for my first client meeting?» — партнёр даёт советы."}}],"dlgs":[{"t":"Назначаем встречу","a":"Chris","b":"Dana","lines":[["a","We need to meet next week to discuss the launch. Are you free on Monday?","Нам нужно встретиться на следующей неделе и обсудить запуск. Вы свободны в понедельник?"],["b","I'm afraid I have a team call in the morning. How about Tuesday?","Боюсь, утром у меня созвон команды. Как насчёт вторника?"],["a","I'm with a client all day on Tuesday. What about Wednesday afternoon?","Во вторник я весь день у клиента. А среда после обеда?"],["b","Wednesday works for me. Is three o'clock OK?","Среда подходит. Три часа нормально?"],["a","Three is perfect. Shall we do it in the office?","Три — отлично. Проведём в офисе?"],["b","I work from home on Wednesdays. Could we do it online?","По средам я работаю из дома. Можно онлайн?"],["a","Sure. I'll send you the link.","Конечно. Пришлю ссылку."],["b","Great, thanks. Speak on Wednesday.","Отлично, спасибо. Созвонимся в среду."]]}]},{"id":7,"block":2,"t":"Meeting a client","ru":"Встреча с клиентом и звонок","gr":["вежливые просьбы: could, would","will для обещаний","вопросы"],"warm":["How do you usually start a meeting with a client?","What do you talk about before business?","How do you prepare for an important meeting?","What do clients usually ask for?","Do you prefer meetings in person or online? Why?"],"ph":[["Thank you for finding the time to meet.","Спасибо, что нашли время встретиться."],["How's business? / How are things?","Как бизнес? / Как дела?"],["Shall we start?","Начнём?"],["The purpose of today's meeting is to discuss …","Цель сегодняшней встречи — обсудить …"],["I'd like to show you our proposal.","Мне хотелось бы показать наше предложение."],["We're ready to offer …","Мы готовы предложить …"],["How does that sound?","Как вам такое?"],["Could you tell me more about …?","Расскажите подробнее о …?"],["That's a good point.","Справедливое замечание."],["I'll check and come back to you by Friday.","Я уточню и вернусь к вам до пятницы."],["Let's summarise what we've agreed.","Давайте подведём итог."],["I'll send you an email with the details.","Я пришлю письмо с деталями."],["Hello, this is … from … . I'm calling about …","Здравствуйте, это … из … . Я звоню по поводу …"],["Could I leave a message?","Могу я оставить сообщение?"],["Could you spell that, please?","Продиктуйте по буквам, пожалуйста."]],"box":{"t":"Вежливо: could / would вместо can / want","h":"<p><b>Can you send it?</b> — прямо, для коллеги. <b>Could you send it, please?</b> — вежливо, для клиента.</p><p><b>I want to show you…</b> звучит резко → <b>I'd like to show you…</b></p><p>Обещание в момент речи — <b>will</b>: <i>I'll check and come back to you.</i> Договорённость по плану — <i>I'm sending it tomorrow.</i></p>"},"model":{"t":"Образец: как я провожу встречу","lines":[["I always start with a little small talk.","Я всегда начинаю с небольшого разговора ни о чём."],["I say thank you for the time and ask how business is going.","Благодарю за время и спрашиваю, как идёт бизнес."],["Then I say, «Shall we start?» and explain the purpose of the meeting.","Потом говорю: «Начнём?» — и объясняю цель встречи."],["I make a short proposal and ask, «How does that sound?»","Делаю короткое предложение и спрашиваю: «Как вам такое?»"],["If the client has a question I can't answer, I say, «That's a good point. I'll check and come back to you.»","Если на вопрос клиента я не могу ответить, говорю: «Справедливое замечание. Я уточню и вернусь к вам»."],["At the end I summarise what we've agreed.","В конце подвожу итог договорённостей."],["After the meeting I send an email with the details.","После встречи отправляю письмо с деталями."]]},"fu":["Why should we choose you?","What exactly will you do to support the promotion?","When can you send the details?"],"my":[["Как я начинаю встречу","3–4 фразы: приветствие, small talk, переход к делу."],["Моё типичное предложение клиенту","Что я предлагаю и что прошу взамен."]],"s432":"Моя последняя встреча с клиентом","tasks":["Проговорить вслух начало и конец встречи (фразы 1–4 и 10–12) три раза за неделю.","1 минута на диктофон: последняя встреча с клиентом — что обсуждали, о чём договорились.","Написать короткое письмо по итогам встречи: Thank you for … / As agreed, … / I'll …"],"roles":[{"t":"Звонок, чтобы назначить встречу","a":{"goal":"Позвони в офис закупщика. Его нет — оставь сообщение и договорись, когда он перезвонит.","hints":["Hello, this is … from …","Could I speak to …?","Could I leave a message?","He can reach me on …"]},"b":{"brief":"Вы ассистент закупщика. Он на совещании до вечера.","moves":["Good morning, Fresh Market, how can I help you?","I'm afraid he's in a meeting right now.","Can I take a message?"],"twist":"Попросите продиктовать фамилию и email по буквам: «Could you spell that, please?»"}},{"t":"Переговоры об акции","a":{"goal":"Договорись об акции на лето. Можешь дать до 10% скидки; 12% — только если сеть даст дополнительную полку. В конце — следующий шаг.","hints":["The purpose of today's meeting is …","We're ready to offer …","We could go up to … if you …","Let's summarise."]},"b":{"brief":"Вы закупщик. Хотите 15% и не уверены насчёт полки.","moves":["What's in it for us?","Ten percent is not enough.","What if the sales don't grow?"],"twist":"«Your competitor offered us fifteen percent.» — нужно ответить, не соглашаясь сразу: I understand, but …"}}],"dlgs":[{"t":"Встреча с закупщиком","a":"Alex","b":"Mr Novak","lines":[["a","Good morning, Mr Novak. Thank you for finding the time to meet.","Доброе утро, г-н Новак. Спасибо, что нашли время."],["b","Good morning. Please, have a seat. How are you?","Доброе утро. Присаживайтесь. Как дела?"],["a","Fine, thanks. How's business?","Хорошо, спасибо. Как бизнес?"],["b","Not bad. It's a busy season.","Неплохо. Сейчас горячий сезон."],["a","I can imagine. Shall we start? The purpose of today's meeting is to discuss our summer promotion.","Представляю. Начнём? Цель сегодняшней встречи — обсудить летнюю акцию."],["b","OK. What do you suggest?","Хорошо. Что вы предлагаете?"],["a","We're ready to support it with a discount of ten percent, plus a bonus for your chain if you reach the target.","Мы готовы поддержать её скидкой 10% и бонусом для вашей сети при выполнении плана."],["b","Hmm. We'll need more shelf space for that.","Хм. Для этого нам понадобится больше места на полке."],["a","That's a good point. I'll check and come back to you by Friday.","Справедливое замечание. Я уточню и вернусь к вам до пятницы."],["b","Good.","Хорошо."],["a","Let me summarise: we agree on the dates, and I'll send you the details by email.","Подведу итог: по датам договорились, детали пришлю письмом."]]},{"t":"Звонок в офис клиента","a":"Assistant","b":"Alex","lines":[["a","Good morning, Fresh Market. How can I help you?","Доброе утро, «Фреш Маркет». Чем могу помочь?"],["b","Hello, this is Alex Kim from Avena Foods. Could I speak to Mr Novak, please?","Здравствуйте, это Алекс Ким из Avena Foods. Можно поговорить с г-ном Новаком?"],["a","I'm afraid he's in a meeting right now. Can I take a message?","Боюсь, он сейчас на совещании. Что-нибудь передать?"],["b","Yes, please. Could you ask him to call me back this afternoon?","Да, пожалуйста. Попросите его перезвонить мне во второй половине дня."],["a","Of course. Could you spell your surname, please?","Конечно. Продиктуйте фамилию по буквам."],["b","It's K-I-M. And my number is 555 0147.","K-I-M. А номер — 555 0147."],["a","Thank you, Mr Kim. I'll give him the message.","Спасибо, г-н Ким. Я передам."],["b","Thank you. Goodbye.","Спасибо. До свидания."]]}]},{"id":8,"block":2,"t":"Numbers and results","ru":"Цифры, результаты, динамика","gr":["числа и проценты","increase / decrease by","сравнение: more than, twice as much"],"warm":["How do you measure success in your job?","Did you reach your target last year?","Which product or project went best?","How has the market changed in the last few years?","What was your best quarter? Why?"],"ph":[["Sales increased by fifteen percent.","Продажи выросли на 15%."],["Sales dropped slightly.","Продажи немного упали."],["We reached / exceeded / missed the target.","Мы выполнили / перевыполнили / не выполнили план."],["Compared to last year, …","По сравнению с прошлым годом …"],["It's twice as much as last year.","Это вдвое больше, чем в прошлом году."],["About / around / almost / more than …","Около / примерно / почти / больше …"],["The main reason was …","Главной причиной было …"],["Thanks to … / Because of …","Благодаря … / Из-за …"],["Our market share grew to twelve percent.","Наша доля рынка выросла до 12%."],["Sales stayed the same.","Продажи остались на том же уровне."],["There was a sharp drop in August.","В августе был резкий спад."],["We're on track to reach the annual target.","Мы идём к выполнению годового плана."]],"box":{"t":"Как произносить числа","h":"<table><tr><td>13 / 30</td><td>thir<b>TEEN</b> / <b>THIR</b>ty — ударение решает всё</td></tr><tr><td>15 / 50</td><td>fif<b>TEEN</b> / <b>FIF</b>ty</td></tr><tr><td>1,500</td><td>one thousand five hundred</td></tr><tr><td>2.5</td><td>two point five (точка, а не запятая!)</td></tr><tr><td>1.2M</td><td>one point two million</td></tr><tr><td>0.5%</td><td>zero point five percent</td></tr><tr><td>2019</td><td>twenty nineteen</td></tr><tr><td>Q3</td><td>the third quarter / Q three</td></tr></table>"},"model":{"t":"Образец: результаты года","lines":[["Last year was quite successful for my team.","Прошлый год у моей команды был довольно успешным."],["Our sales in the key chains increased by eighteen percent, and we exceeded the target by three percent.","Продажи в ключевых сетях выросли на 18%, и мы перевыполнили план на 3%."],["The main reason was a new agreement with our biggest client.","Главная причина — новое соглашение с крупнейшим клиентом."],["Thanks to this agreement, we got more shelf space in two hundred stores.","Благодаря ему мы получили больше места на полках в двухстах магазинах."],["However, not everything was perfect.","Однако не всё было идеально."],["Sales of one product dropped slightly because of a new competitor.","Продажи одного продукта немного упали из-за нового конкурента."],["In the first quarter of this year the growth is smaller — about seven percent.","В первом квартале этого года рост меньше — около 7%."],["But we're on track to reach the annual target.","Но мы идём к выполнению годового плана."]]},"fu":["Why do you think that happened?","What will you do differently?","What's the forecast for next year?"],"my":[["Мои результаты за прошлый год в цифрах","Рост, план, главная причина. Цифры можно округлить или изменить — важна речь."],["Один успех и одна неудача в цифрах","Что выросло, что упало и почему."]],"s432":"Мои результаты за год","tasks":["Каждый день читать вслух 10 любых чисел из рабочих отчётов или новостей по-английски.","1 минута на диктофон: «Last year our sales…».","Сказать 5 предложений по графику из своей работы: increased / dropped / stayed the same."],"roles":[{"t":"Опиши график","a":{"goal":"У тебя продажи продукта A по кварталам, у партнёра — продукта B. Опиши свои цифры, запиши его цифры, потом сравните: какой рос быстрее?","hints":["In the first quarter sales were …","In Q2 they increased to …","Then they dropped slightly to …","Product A grew faster than …"],"table":"<table><tr><td>Product A</td><td>Q1</td><td>Q2</td><td>Q3</td><td>Q4</td></tr><tr><td>sales</td><td>1.2M</td><td>1.5M</td><td>1.4M</td><td>2.0M</td></tr></table>"},"b":{"brief":"Ваши цифры ниже. Сначала слушайте и записывайте цифры партнёра, переспрашивайте 13/30 и 15/50.","moves":["Sorry, was that fifteen or fifty?","So in Q3 your sales went down?"],"table":"<table><tr><td>Product B</td><td>Q1</td><td>Q2</td><td>Q3</td><td>Q4</td></tr><tr><td>sales</td><td>0.8M</td><td>0.9M</td><td>1.3M</td><td>1.3M</td></tr></table>","twist":"«Why do you think sales dropped in Q3?» — нужно придумать причину."}},{"t":"Квартальный разбор с руководителем","a":{"goal":"План по одной сети не выполнен: план 2M, факт 1.8M (−10%). Объясни причины (акция конкурента, задержка поставки в августе) и предложи план на Q4.","hints":["We missed the target by ten percent.","The main reasons were …","In Q4 we're going to …","I'm confident we can …"]},"b":{"brief":"Вы руководитель. Спокойный, но требовательный.","moves":["Let's talk about Fresh Market. What happened?","Was it only the competitor?","What's your plan for Q4?"],"twist":"«OK. What do you need from me?» — нужно попросить конкретную помощь."}}],"dlgs":[{"t":"Итоги квартала","a":"Manager","b":"Alex","lines":[["a","How did the quarter go?","Как прошёл квартал?"],["b","Quite well. Sales increased by eight percent compared to last year.","Довольно хорошо. Продажи выросли на 8% по сравнению с прошлым годом."],["a","Did we reach the target?","Мы выполнили план?"],["b","Almost. We missed it by two percent.","Почти. Не дотянули два процента."],["a","What was the main reason?","В чём главная причина?"],["b","A delay in August. Sales dropped sharply that month, but then they recovered.","Задержка в августе. В том месяце продажи резко упали, но потом восстановились."],["a","And what's the forecast for Q4?","А какой прогноз на четвёртый квартал?"],["b","I'm confident we can reach the annual target. We're on track.","Я уверен(а), что мы выполним годовой план. Мы идём по графику."],["a","Good. What do you need from me?","Хорошо. Что вам нужно от меня?"],["b","Faster approval for the autumn promotion, please.","Более быстрое согласование осенней акции, пожалуйста."]]}]},{"id":9,"block":2,"t":"Problems and negotiations","ru":"Проблемы, мнения, переговоры","gr":["should / could / would","условные: if you …, we could …","мнение и несогласие"],"warm":["What problems do you usually solve at work?","How do you deal with a difficult client?","Do you like negotiating? Why?","Is it better to work in an office or from home?","Big company or small company — what do you prefer?"],"ph":[["I think … / In my opinion, …","Я думаю … / По-моему …"],["I see your point, but …","Понимаю вашу позицию, но …"],["I'm afraid that's not possible.","Боюсь, это невозможно."],["What if we …?","А что, если мы …?"],["We could … if you …","Мы могли бы …, если вы …"],["Would you be ready to …?","Вы были бы готовы …?"],["That's the best I can offer.","Это лучшее, что я могу предложить."],["Let me think about it.","Дайте подумать."],["I'm sorry for the delay. It won't happen again.","Простите за задержку. Это не повторится."],["The problem is that …","Проблема в том, что …"],["One option is … Another option is …","Один вариант — … Другой — …"],["Let's find a solution that works for both of us.","Давайте найдём решение, удобное обеим сторонам."],["Fair enough.","Справедливо."]],"box":{"t":"Как вежливо не согласиться","h":"<p><s>No, you're wrong.</s> → <b>I see your point, but …</b></p><p><s>It's impossible.</s> → <b>I'm afraid that's not possible. What I can do is …</b></p><p>Сначала признай мнение собеседника, потом — «но» и предложение. Так спорят, не ссорясь.</p>"},"model":{"t":"Образец: проблема с поставкой","lines":[["Last month we had a problem with one of our clients.","В прошлом месяце у нас возникла проблема с одним из клиентов."],["Because of a delay at the warehouse, the delivery came two weeks late, and some stores had empty shelves.","Из-за задержки на складе поставка пришла на две недели позже, и в некоторых магазинах опустели полки."],["The client was very angry.","Клиент был очень недоволен."],["First, I called the purchasing manager and apologised.","Сначала я позвонил(а) закупщику и извинился(ась)."],["Then I explained the reason and gave him a new delivery date.","Потом объяснил(а) причину и назвал(а) новую дату поставки."],["I also offered extra marketing support for the next month.","Ещё я предложил(а) дополнительную маркетинговую поддержку на следующий месяц."],["In the end, he agreed, and we kept the contract.","В итоге он согласился, и мы сохранили контракт."],["I think the main lesson is: tell the client about a problem early, don't wait.","Главный урок, по-моему: говорить клиенту о проблеме сразу, а не ждать."]]},"fu":["Why do you think so?","Can you give an example?","What would you do in my place?","What did you learn from it?"],"my":[["Сложная ситуация с клиентом и как я её решил(а)","Что случилось → что сделал(а) → чем закончилось → чему научился(ась)."],["Моё мнение: офис или удалёнка","3 аргумента и 1 «но»."]],"s432":"Сложная ситуация с клиентом","tasks":["1 минута на диктофон: сложная ситуация на работе и как ты её решил(а). Эта история пригодится на собеседовании.","Выучить 4 фразы для вежливого несогласия.","Повторить тему в приложении: модальные глаголы (should / could / would)."],"roles":[{"t":"Недовольный клиент","a":{"goal":"Поставка задержалась, и пришло не то количество. Извинись, объясни, предложи варианты (приоритетная поставка, бонус 5%). Не обещай того, чего не можешь.","hints":["I'm really sorry about this.","The problem was …","One option is … Another option is …","I'm afraid I can't promise …, but I can …"]},"b":{"brief":"Вы закупщик сети, раздражены. Требуете компенсацию 20%.","moves":["This is the second time this year!","Our shelves are empty. Who's going to pay for that?","We want a twenty percent discount on the next order."],"twist":"«If this happens again, we'll delist your products.» — нужно сохранить спокойствие."}},{"t":"Мини-дебаты","a":{"goal":"Тема: офис или удалёнка (или большая компания против маленькой). 2 минуты защищай свою сторону, потом поменяйтесь сторонами.","hints":["In my opinion, …","The main advantage is …","On the other hand, …","I see your point, but …"]},"b":{"brief":"Защищайте противоположную сторону. Чаще говорите «I don't agree» и требуйте примеров.","moves":["I don't agree. Can you give an example?","But what about …?"],"twist":"После смены сторон партнёру придётся спорить с собственными аргументами."}}],"dlgs":[{"t":"Недовольный клиент","a":"Client","b":"Alex","lines":[["a","This is the second time this year! Our shelves are empty.","Это уже второй раз за год! Наши полки пусты."],["b","I'm really sorry about this. I understand how frustrating it is.","Мне очень жаль. Понимаю, как это неприятно."],["a","Who's going to pay for it? We want a twenty percent discount.","Кто за это заплатит? Мы хотим скидку 20%."],["b","I see your point, but I'm afraid I can't promise that. What I can do is send a priority delivery tomorrow.","Понимаю вас, но обещать этого не могу. Зато могу отправить приоритетную поставку завтра."],["a","And what about the lost sales?","А что с потерянными продажами?"],["b","One option is a five percent bonus on the next order. Another option is extra marketing support next month.","Один вариант — бонус 5% на следующий заказ. Другой — дополнительная маркетинговая поддержка в следующем месяце."],["a","Hmm. Let me think about it.","Хм. Дайте подумать."],["b","Of course. The problem was a delay at the warehouse. We've changed the process, so it won't happen again.","Конечно. Проблема была в задержке на складе. Мы изменили процесс, так что это не повторится."],["a","OK. Send me the offer in writing and we'll see.","Хорошо. Пришлите предложение письменно, посмотрим."],["b","I'll send it today. Thank you for your patience.","Отправлю сегодня. Спасибо за терпение."]]}]},{"id":10,"block":3,"t":"Tell me about yourself","ru":"Рассказ о себе и карьерный путь","gr":["Present Perfect: I've been working …","Past Simple: I started …","be going to / would like to"],"warm":["Tell me about yourself.","Walk me through your CV.","Why did you choose your industry?","What was your first job?","Why are you looking for a new job?","Where do you see yourself in five years?"],"ph":[["I have ten years of experience in sales.","У меня десять лет опыта в продажах."],["I started my career as a sales representative.","Моя карьера началась с должности торгового представителя."],["Three years later I was promoted to …","Через три года меня повысили до …"],["Since 2020 I've been working as an account manager.","С 2020 года я работаю менеджером по работе с клиентами."],["I'm responsible for partnerships with the biggest chains in the region.","Я отвечаю за партнёрства с крупнейшими сетями региона."],["My key achievement is …","Моё главное достижение — …"],["I'm good at negotiating and building long-term relationships.","Я силён(на) в переговорах и долгосрочных отношениях."],["I have a background in economics.","У меня экономическое образование."],["Now I'm looking for a role in an international team.","Сейчас я ищу позицию в международной команде."],["That's why I'm interested in this position.","Поэтому мне интересна эта вакансия."],["I'm looking for more responsibility.","Я ищу больше ответственности."],["In five years I see myself leading a team.","Через пять лет я вижу себя руководителем команды."],["My notice period is one month.","Мой срок отработки — один месяц."],["I'd prefer to discuss salary at a later stage.","Я бы предпочёл(а) обсудить зарплату позже."]],"box":{"t":"Схема «Tell me about yourself» — 60–90 секунд","h":"<table><tr><td>1. Сейчас</td><td>кто я, сколько лет опыта, текущая роль</td></tr><tr><td>2. Путь</td><td>2–3 шага карьеры, одно достижение с цифрой</td></tr><tr><td>3. Сильные стороны</td><td>две, связанные с вакансией</td></tr><tr><td>4. Дальше</td><td>что ищу и почему эта позиция</td></tr></table><p>Не с детства и не со школы. Не пересказ резюме по годам. Интервьюер спрашивает про одно: «почему вы подходите нам?»</p>"},"model":{"t":"Образец: Tell me about yourself (замени факты на свои)","lines":[["I have ten years of experience in sales.","У меня десять лет опыта в продажах."],["I started my career as a sales representative, where I learned how the market works from the inside.","Я начинал(а) карьеру торговым представителем и узнал(а) рынок изнутри."],["Three years later I was promoted to regional manager.","Через три года меня повысили до регионального менеджера."],["Since 2020 I've been working as an account manager at a large international company.","С 2020 года я работаю менеджером по работе с клиентами в крупной международной компании."],["I'm responsible for our partnerships with the biggest supermarket chains in the region.","Я отвечаю за партнёрства с крупнейшими сетями супермаркетов региона."],["My key achievement is a new long-term agreement with our largest client — it increased our sales by eighteen percent.","Моё главное достижение — новое долгосрочное соглашение с крупнейшим клиентом: оно подняло продажи на 18%."],["I'm good at negotiating and building long-term relationships.","Я силён(на) в переговорах и долгосрочных отношениях."],["Now I'm looking for a role in an international team, where I can use my experience on a bigger market.","Сейчас я ищу роль в международной команде, где смогу применить опыт на более крупном рынке."],["That's why I'm interested in this position.","Поэтому мне интересна эта позиция."]]},"fu":["Why did you leave …?","What exactly did you do there?","What did you learn in that role?","Why now?"],"my":[["Tell me about yourself — моя версия","По схеме: сейчас → путь → сильные стороны → что ищу. 60–90 секунд вслух."],["Мой путь","Работа → годы → главное, что сделал(а). По одной строке на должность."],["Почему я хочу в международную компанию","2–3 причины, честно."],["Срок отработки и зарплата","Что я отвечу, если спросят в первом же звонке."]],"s432":"Tell me about yourself","tasks":["Записать «Tell me about yourself» на диктофон 3 раза за неделю. Каждый раз — не дольше 90 секунд.","Переслушать запись: где пауза, где «эээ», какое слово не нашлось. Найти это слово.","Сократить свой рассказ до 30 секунд (elevator pitch)."],"roles":[{"t":"Первый звонок рекрутера","a":{"goal":"10 минут скрининга. Расскажи о себе, о текущей роли, почему ищешь работу. Ответь про срок отработки и зарплату, не называя цифру первым.","hints":["I have … years of experience in …","I'm looking for …","My notice period is …","I'd prefer to discuss it later. What's the range for this role?"]},"b":{"brief":"Вы рекрутер международной компании. Дружелюбны, но идёте по списку.","moves":["Thanks for taking the call. Can you tell me a bit about yourself?","Why are you looking for a new job?","What's your notice period?","What are your salary expectations?"],"twist":"«Can you describe your current role in just two sentences?»"}},{"t":"Elevator pitch — 30 секунд","a":{"goal":"Региональный директор на конференции. У тебя 30 секунд, чтобы он тебя запомнил.","hints":["I'm an account manager at …","I work with …","Recently we …","I'd love to …"]},"b":{"brief":"Вы региональный директор крупной компании. Засеките 30 секунд.","moves":["So, what do you do?"],"twist":"«Interesting. Why should I remember you?»"}}],"dlgs":[{"t":"Звонок рекрутера","a":"Recruiter","b":"Alex","lines":[["a","Thanks for taking the call. Can you tell me a bit about yourself?","Спасибо, что ответили. Расскажите немного о себе."],["b","Sure. I have ten years of experience in sales. I started as a sales rep, and since 2020 I've been working as an account manager.","Конечно. У меня десять лет опыта в продажах. Начинал(а) торговым представителем, а с 2020 года работаю менеджером по работе с клиентами."],["a","Why are you looking for a new job?","Почему вы ищете новую работу?"],["b","I'm looking for more responsibility, ideally in an international team.","Я ищу больше ответственности, лучше в международной команде."],["a","What's your notice period?","Какой у вас срок отработки?"],["b","One month.","Один месяц."],["a","And what are your salary expectations?","А какие у вас зарплатные ожидания?"],["b","I'd prefer to discuss it later. What's the range for this role?","Я бы предпочёл(а) обсудить это позже. Какая вилка на эту позицию?"],["a","Fair enough. I'll send you the details.","Справедливо. Я пришлю вам детали."],["b","Thank you. I look forward to hearing from you.","Спасибо. Буду ждать ответа."]]}]},{"id":11,"block":3,"t":"STAR stories","ru":"Истории по схеме STAR","gr":["Past Simple + Past Continuous","связки: first, then, as a result","managed to / had to"],"warm":["Tell me about your biggest achievement.","Tell me about a time when you had a conflict with a client or colleague.","Describe a situation when you failed.","Give me an example of teamwork.","Tell me about a difficult negotiation.","Tell me about a time when you had to change your plans quickly."],"ph":[["At that time I was working as …","В то время я работал(а) …"],["The situation was …","Ситуация была такая: …"],["My task was to …","Моя задача была …"],["So I decided to …","Поэтому я решил(а) …"],["First I …, then I …","Сначала я …, потом …"],["I took the initiative and …","Я взял(а) инициативу на себя и …"],["I asked my manager for support.","Я попросил(а) поддержки у руководителя."],["We managed to …","Нам удалось …"],["As a result, … / In the end, …","В результате … / В итоге …"],["It was a challenge because …","Это было сложно, потому что …"],["We found a compromise.","Мы нашли компромисс."],["I learned that …","Я понял(а), что …"],["Looking back, I would …","Сейчас я бы …"]],"box":{"t":"STAR: как строить историю","h":"<table><tr><td><b>S</b> — Situation</td><td>где, когда, что за проблема. 2 предложения.</td></tr><tr><td><b>T</b> — Task</td><td>что нужно было сделать тебе. 1 предложение.</td></tr><tr><td><b>A</b> — Action</td><td>что ты сделал(а), по шагам. Самая длинная часть.</td></tr><tr><td><b>R</b> — Result</td><td>чем кончилось, лучше с цифрой, и чему научился(ась).</td></tr></table><p>Говори <b>I</b>, а не <b>we</b>: интервьюер оценивает тебя, а не команду. Вся история — в Past Simple.</p>"},"model":{"t":"Образец: конфликт с клиентом (STAR)","lines":[["Two years ago, one of our biggest clients wanted to stop working with us.","Два года назад один из наших крупнейших клиентов захотел прекратить работу с нами."],["They were unhappy because a competitor offered them better terms.","Они были недовольны: конкурент предложил им лучшие условия."],["My task was to keep the client without losing our margin.","Моя задача была сохранить клиента и не потерять маржу."],["First, I analysed their sales data and found which of our products were the most profitable for them.","Сначала я проанализировал(а) их продажи и выяснил(а), какие наши продукты для них самые выгодные."],["Then I prepared a proposal: a smaller discount, but more marketing support and staff training in their stores.","Потом подготовил(а) предложение: скидка поменьше, но больше маркетинговой поддержки и обучение персонала в магазинах."],["I met their commercial director twice and listened carefully to their problems.","Я дважды встречался(ась) с их коммерческим директором и внимательно слушал(а) о проблемах."],["In the end, they signed a new two-year agreement, and our sales grew by twelve percent.","В итоге они подписали новое двухлетнее соглашение, и наши продажи выросли на 12%."],["I learned that sometimes the client needs a partner, not just a lower price.","Я понял(а): иногда клиенту нужен партнёр, а не просто цена пониже."]]},"fu":["What exactly did YOU do?","How did you measure the result?","What was the most difficult moment?","What did you learn?"],"my":[["Достижение","S / T / A / R — ключевые слова по-английски."],["Конфликт с клиентом или коллегой","S / T / A / R"],["Неудача и чему научился(ась)","S / T / A / R. Хорошая неудача — та, после которой что-то изменилось."],["Командная работа","S / T / A / R"],["Сложные переговоры","S / T / A / R. Можно взять историю из урока 9."]],"s432":"Моё главное достижение","tasks":["Подготовить 5 историй в «Моей версии». Ключевые слова, не сплошной текст.","Каждый день рассказать одну историю на диктофон, не дольше 2 минут.","Проверить: в каждой ли истории есть цифра или конкретный результат?"],"roles":[{"t":"Поведенческое интервью","a":{"goal":"Ответь на 3 вопроса по схеме STAR, около 1,5 минуты каждый. Свои записи — только как ключевые слова, не читать.","hints":["The situation was …","My task was …","First I … Then I …","As a result, …"]},"b":{"brief":"Задайте 3 вопроса из разминки в случайном порядке. После каждого — один уточняющий.","moves":["And what was the result?","What would you do differently?","What exactly did you do — not the team?"],"twist":"Вопрос без подготовки: «Tell me about a time you disagreed with your manager.»"}},{"t":"Копнуть глубже","a":{"goal":"Одна история — пять уточняющих вопросов подряд. Говори без записей.","hints":["Actually, …","Let me explain.","The reason was …"]},"b":{"brief":"Возьмите любую историю партнёра и спрашивайте «почему» и «как именно» пять раз подряд.","moves":["Why?","How exactly?","Who else was involved?","How did you measure it?","What did your manager say?"],"twist":"«If you had to do it again tomorrow, what would you change?»"}}],"dlgs":[{"t":"Вопрос по схеме STAR","a":"Interviewer","b":"Alex","lines":[["a","Tell me about a time when you had a conflict with a client.","Расскажите о случае, когда у вас был конфликт с клиентом."],["b","Sure. Last year one of our biggest clients wanted to stop working with us because a competitor offered better terms.","Конечно. В прошлом году один из крупнейших клиентов хотел уйти, потому что конкурент предложил лучшие условия."],["a","What was your task?","Какой была ваша задача?"],["b","To keep the client without losing our margin.","Сохранить клиента и не потерять маржу."],["a","And what exactly did you do?","И что именно вы сделали?"],["b","First, I analysed their sales data. Then I prepared a proposal with a smaller discount but more marketing support. I also met their director twice.","Сначала проанализировал(а) их продажи. Потом подготовил(а) предложение с меньшей скидкой, но с большей маркетинговой поддержкой. Ещё дважды встречался(ась) с их директором."],["a","What was the result?","Каков был результат?"],["b","They signed a new two-year contract, and our sales grew by twelve percent.","Они подписали новый двухлетний контракт, и наши продажи выросли на 12%."],["a","What did you learn?","Чему вы научились?"],["b","That a client sometimes needs a partner, not just a lower price.","Тому, что клиенту иногда нужен партнёр, а не просто цена пониже."]]}]},{"id":12,"block":3,"t":"Mock interview","ru":"Мотивация, сильные стороны, пробное интервью","gr":["would / could в вежливых ответах","I'm used to … -ing","вопросы работодателю"],"warm":["Why do you want to work for us?","Why are you leaving your current job?","What are your strengths?","What is your biggest weakness?","Why should we hire you?","How do you deal with stress?","Do you have any questions for us?"],"ph":[["I've followed your company for a while, and I like …","Я давно слежу за вашей компанией, и мне нравится …"],["I'm looking for a new challenge.","Я ищу новый вызов."],["One of my strengths is … For example, …","Одна из моих сильных сторон — … Например, …"],["I sometimes … , but I'm working on it.","Иногда я …, но работаю над этим."],["I work well under pressure.","Я хорошо работаю под давлением."],["I'm a fast learner.","Я быстро учусь."],["I believe I can bring … to your team.","Думаю, я могу принести вашей команде …"],["Could you tell me more about the team?","Расскажите подробнее о команде?"],["What does success look like in this role in the first six months?","Как выглядит успех на этой позиции в первые полгода?"],["What are the next steps?","Какие следующие шаги?"],["Sorry, could you repeat the question?","Простите, повторите вопрос?"],["Thank you for your time. I look forward to hearing from you.","Спасибо за время. Буду ждать ответа."]],"box":{"t":"Вопросы, которые стоит задать в конце","h":"<ul><li>What does a typical week look like in this role?</li><li>What are the biggest challenges for the team right now?</li><li>What does success look like in the first six months?</li><li>How is the team structured? Who would I work with most?</li><li>What are the next steps in the process?</li></ul><p>«No, I don't have any questions» — худший ответ: звучит как отсутствие интереса.</p>"},"model":{"t":"Образец: слабая сторона и «почему вас»","lines":[["I sometimes take on too many tasks myself, because I want everything to be perfect.","Иногда я беру слишком много задач на себя: хочу, чтобы всё было идеально."],["In the past this meant I often worked late.","Раньше из-за этого я часто задерживался(ась) допоздна."],["Now I'm working on it — I plan my week more carefully and I delegate more.","Сейчас я над этим работаю: планирую неделю тщательнее и больше делегирую."],["For example, last quarter I gave the monthly reports to a junior colleague, and it worked very well.","Например, в прошлом квартале я передал(а) ежемесячные отчёты младшему коллеге, и всё получилось отлично."],["I have strong experience with key clients, and I know how to grow sales in a competitive market.","У меня сильный опыт работы с ключевыми клиентами, и я знаю, как растить продажи на конкурентном рынке."],["I'm also a good negotiator and a team player.","Я ещё хороший переговорщик и командный игрок."],["I believe I can bring this experience to your international team.","Думаю, я могу принести этот опыт в вашу международную команду."]]},"fu":["Can you give me an example?","Why is that important to you?","What would your colleagues say about you?","What motivates you?"],"my":[["Почему именно эта компания / международная компания","2–3 причины."],["Три мои сильные стороны и пример к каждой","One of my strengths is … For example, …"],["Моя слабая сторона и что я с ней делаю","Настоящая, но не критичная для работы."],["Три вопроса работодателю","Из блока выше или свои."]],"s432":"Почему меня стоит взять на работу","tasks":["Пройти пробное интервью ещё раз через неделю — с другими STAR-вопросами.","Записать на диктофон ответы на все вопросы разминки подряд, без остановки.","Перечитать «Мою версию» из уроков 1, 5, 9, 10, 11 — это готовый материал для любого интервью."],"roles":[{"t":"Полное пробное интервью — 20 минут","a":{"goal":"Пройти интервью целиком. Не паниковать, брать паузу фразой Let me think, в конце задать 2 вопроса.","hints":["Let me think for a second.","That's a good question.","Could you repeat the question?","What are the next steps?"]},"b":{"brief":"Вы интервьюер. Порядок: small talk → Tell me about yourself → 2 STAR-вопроса → сильные и слабые стороны → почему мы → вопросы кандидата → завершение. Записывайте ошибки, но не останавливайте.","moves":["Hi, nice to meet you. Did you find us easily?","Tell me about yourself.","Tell me about a time when …","Why do you want to work for us?","Do you have any questions for us?"],"twist":"Один неожиданный вопрос: «What would you do in your first 90 days?» или «Sell me this pen.»"}},{"t":"Поменяться местами","a":{"goal":"Теперь ты интервьюер. Проведи собеседование: 6–8 вопросов, уточнения, завершение.","hints":["Tell me about yourself.","Can you give me an example?","Why are you interested in this role?","Thank you. We'll be in touch."]},"b":{"brief":"Вы кандидат. Иногда отвечайте коротко, чтобы партнёру пришлось уточнять.","moves":["I've worked in sales for five years.","Yes, I have some experience with that."],"twist":"Спросите как кандидат: «What's the salary range?» — пусть попробует ответить с другой стороны стола."}}],"dlgs":[{"t":"Пробное интервью: финал","a":"Interviewer","b":"Alex","lines":[["a","Why do you want to work for us?","Почему вы хотите работать у нас?"],["b","I've followed your company for a while, and I like how you develop new products. I'm looking for a new challenge.","Я давно слежу за вашей компанией, и мне нравится, как вы развиваете новые продукты. Я ищу новый вызов."],["a","What's your biggest weakness?","Какая у вас самая слабая сторона?"],["b","I sometimes take on too many tasks myself. But I'm working on it: I plan my week more carefully and delegate more.","Иногда я беру слишком много задач на себя. Но я над этим работаю: тщательнее планирую неделю и больше делегирую."],["a","Why should we hire you?","Почему мы должны взять вас?"],["b","I have strong experience with key clients, and I know how to grow sales. I believe I can bring this to your team.","У меня сильный опыт работы с ключевыми клиентами, и я знаю, как растить продажи. Думаю, я могу принести это вашей команде."],["a","Do you have any questions for us?","У вас есть вопросы к нам?"],["b","Yes. What does success look like in this role in the first six months?","Да. Как выглядит успех на этой позиции в первые полгода?"],["a","Good question. We'll talk about it in a moment.","Хороший вопрос. Мы поговорим об этом чуть позже."],["b","Thank you for your time. I look forward to hearing from you.","Спасибо за время. Буду ждать ответа."]]}]}];
+  var TK_SOS = [
+    { t: "Не расслышали", l: [["Sorry, could you repeat that?", "Простите, повторите, пожалуйста."], ["Could you speak a bit more slowly, please?", "Можно чуть медленнее?"], ["Sorry, what does … mean?", "Простите, что значит …?"], ["Sorry, I didn't catch that.", "Простите, я не расслышал(а)."]] },
+    { t: "Нужно время подумать", l: [["Let me think.", "Дайте подумать."], ["That's a good question.", "Хороший вопрос."], ["Well, …", "Ну, …"], ["How can I put it …", "Как бы это сказать …"]] },
+    { t: "Не знаете слово", l: [["I don't know the word, but it's something like …", "Не знаю слова, но это что-то вроде …"], ["It's a kind of …", "Это такой вид …"], ["How do you say … in English?", "Как сказать … по-английски?"], ["It's the thing you use for …", "Это штука, которой …"]] },
+    { t: "Проверить, что поняли правильно", l: [["So, you mean …?", "То есть вы имеете в виду …?"], ["If I understand correctly, …", "Если я правильно понимаю, …"], ["Do you mean … or …?", "Вы про … или про …?"]] },
+    { t: "Реагировать", l: [["Really?", "Правда?"], ["Oh, I see.", "А, понятно."], ["That's interesting!", "Интересно!"], ["That's a pity.", "Жаль."], ["Lucky you!", "Везёт!"], ["Me too. / Me neither.", "Я тоже. / Я тоже нет."]] },
+    { t: "Связать рассказ", l: [["First … then … after that … finally …", "Сначала … потом … после этого … наконец …"], ["But / However, …", "Но / Однако …"], ["Because … / So …", "Потому что … / Поэтому …"], ["For example, …", "Например, …"], ["Actually, …", "На самом деле …"], ["Anyway, …", "Ладно, так вот …"]] },
+    { t: "Мнение", l: [["I think … / In my opinion, …", "Я думаю … / По-моему …"], ["I agree. / I see your point, but …", "Согласен(на). / Понимаю, но …"], ["I'm not sure about that.", "Не уверен(а) в этом."]] },
+    { t: "Закончить разговор", l: [["Sorry, I have to go.", "Простите, мне пора."], ["It was nice talking to you.", "Было приятно поговорить."], ["Talk to you soon!", "До связи!"]] }
+  ];
+  var TK_ERR = [
+    ["I am agree", "I agree.", "agree — глагол, am не нужен"],
+    ["Yesterday I go …", "Yesterday I went …", "прошлое — вторая форма глагола"],
+    ["I didn't went", "I didn't go", "после did — глагол в начальной форме"],
+    ["He work in a bank", "He works in a bank", "he / she / it — окончание -s"],
+    ["Where you live?", "Where do you live?", "в вопросе нужен do / does / did"],
+    ["I work in software company", "I work in a software company", "перед профессией и «какой-то одной» — a / an"],
+    ["I have 40 years", "I'm 40.", "возраст — через be"],
+    ["I live here since 2015", "I've lived here since 2015.", "с since / for — Present Perfect"],
+    ["Explain me", "Explain to me", "explain something to someone"],
+    ["I very like it", "I really like it / I like it very much", "very не ставится перед глаголом"],
+    ["Make a photo / do a decision", "Take a photo / make a decision", "устойчивые сочетания"],
+    ["informations, advices", "information, advice", "не бывают во множественном"],
+    ["This is actual", "This is relevant / up to date", "actual = настоящий, фактический"],
+    ["I control the sales", "I monitor / check the sales", "control = управлять, держать под контролем"],
+    ["How to say …?", "How do you say …?", "как вопрос, а не заголовок"]
+  ];
+
+  var tkV1 = null, tkV2 = null, tkTok = 0;
+  var tkView = null, tkRecall = false, tkTr = false;
+  var tkDrill = null, tkRun = null, tkClock = null, tkT = null;
+  var tkRec = { active: false, url: null, mr: null, err: "" };
+  var tkScreen = spEl("screen-talk");
+
+  function tkLoad(k){ try{ return JSON.parse(localStorage.getItem(k) || "{}") || {}; }catch(e){ return {}; } }
+  function tkStore(k, o){ try{ localStorage.setItem(k, JSON.stringify(o)); }catch(e){} }
+  function tkUnit(id){
+    for(var i = 0; i < TK_DATA.length; i++){ if(String(TK_DATA[i].id) === String(id)) return TK_DATA[i]; }
+    return null;
+  }
+  function tkSetMark(id, key, on){
+    var p = tkLoad(TK_PROG);
+    p[id] = p[id] || {};
+    if(on) p[id][key] = 1; else delete p[id][key];
+    tkStore(TK_PROG, p);
+  }
+  function tkHas(id, key){ var p = tkLoad(TK_PROG); return !!(p[id] && p[id][key]); }
+  function tkCount(id){ return TK_KEYS.filter(function(k){ return tkHas(id, k); }).length; }
+  function tkFmt(s){ return Math.floor(s/60) + ":" + ("0" + (s % 60)).slice(-2); }
+
+  // ----- голос: два английских голоса для двух персонажей, если они есть -----
+  function tkPickVoices(){
+    spPickVoice();
+    tkV1 = spVoice; tkV2 = null;
+    if(!tkV1) return;
+    var en = [];
+    try{ en = (speechSynthesis.getVoices() || []).filter(function(v){ return /^en(-|$)/i.test(String(v.lang || "").replace("_", "-")); }); }catch(e){}
+    tkV2 = en.filter(function(v){ return v.lang !== tkV1.lang && v.name !== tkV1.name; })[0] ||
+           en.filter(function(v){ return v.name !== tkV1.name; })[0] || null;
+  }
+  // cb вызывается, когда фраза дочитана; токен отсекает устаревшие вызовы после cancel().
+  function tkSpeak(text, o, cb){
+    o = o || {};
+    tkTok++;
+    var t = tkTok;
+    try{ speechSynthesis.cancel(); }catch(e){}
+    if(!tkV1 || !text){ if(cb) cb(); return; }
+    try{
+      var u = new SpeechSynthesisUtterance(text);
+      var v = (o.alt && tkV2) ? tkV2 : tkV1;
+      u.voice = v; u.lang = v.lang; u.rate = o.rate || 0.95;
+      if(o.alt && !tkV2) u.pitch = 1.25;
+      var fin = function(){ if(t === tkTok && cb){ var c = cb; cb = null; c(); } };
+      u.onend = fin; u.onerror = fin;
+      // Chrome иногда не присылает onend (длинная фраза, фоновая вкладка):
+      // без страховки разговор повис бы на реплике партнёра.
+      if(cb) setTimeout(fin, text.length * 140 + 3000);
+      speechSynthesis.speak(u);
+    }catch(e){ if(cb) cb(); }
+  }
+  function tkSayBtn(text, alt){
+    return tkV1 ? ' <button type="button" class="sp-say" data-tk="say" data-t="' + spEsc(text) + '"' + (alt ? ' data-alt="1"' : '') + ' aria-label="Прослушать">🔊</button>' : "";
+  }
+
+  // ----- таймер и сигнал -----
+  function tkBeep(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(AC){
+        var c = new AC(), o = c.createOscillator(), g = c.createGain();
+        o.frequency.value = 880; g.gain.value = 0.15;
+        o.connect(g); g.connect(c.destination); o.start();
+        setTimeout(function(){ try{ o.stop(); c.close(); }catch(e){} }, 350);
+      }
+    }catch(e){}
+    try{ if(navigator.vibrate) navigator.vibrate(200); }catch(e){}
+  }
+  function tkClockStop(){ if(tkClock && tkClock.iv) clearInterval(tkClock.iv); tkClock = null; }
+  function tkClockPaint(){
+    var e = tkClock && document.getElementById(tkClock.id);
+    if(e) e.textContent = tkFmt(tkClock.left);
+  }
+  function tkClockStart(sec, id, onDone){
+    tkClockStop();
+    if(tkDrill) tkDrill.timing = false;
+    if(tkT) tkT.running = false;
+    tkClock = { left: sec, id: id, done: onDone };
+    tkPaintDrill(); tkPaintT();
+    tkClock.iv = setInterval(function(){
+      if(!tkClock) return;
+      tkClock.left--;
+      tkClockPaint();
+      if(tkClock.left <= 0){
+        var d = tkClock.done;
+        tkClockStop();
+        tkBeep();
+        if(d) d();
+      }
+    }, 1000);
+  }
+
+  function tkRecStop(){
+    try{ if(tkRec.mr && tkRec.mr.state !== "inactive") tkRec.mr.stop(); }catch(e){}
+    tkRec.active = false;
+  }
+  function tkStopAll(){
+    tkTok++;
+    try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+    tkClockStop();
+    tkRecStop();
+    if(tkRec.url){ try{ URL.revokeObjectURL(tkRec.url); }catch(e){} tkRec.url = null; }
+    tkRec.err = "";
+    tkDrill = null; tkRun = null; tkT = null;
+  }
+
+  // ----- разметка -----
+  function tkTitle(){
+    var t = "Разговорная практика", sub = "12 тем с диалогами. Слушай, повторяй, играй роли — с партнёром или в одиночку.";
+    if(tkView === "how"){ t = "Как заниматься"; sub = "С партнёром и в одиночку."; }
+    else if(tkView === "sos"){ t = "Фразы-выручалки"; sub = "Чтобы не замолкать, когда не поняли, не знаете слово или нужна секунда подумать."; }
+    else if(tkView === "err"){ t = "Типичные ошибки"; sub = "На что русскоговорящие спотыкаются чаще всего."; }
+    else if(tkView){ var u = tkUnit(tkView); if(u){ t = u.id + ". " + u.t; sub = u.ru; } }
+    spEl("tkTitle").textContent = t;
+    spEl("tkSub").textContent = sub;
+    spEl("tkBack").textContent = tkView ? "← К темам разговора" : "← Все темы";
+    spEl("tkFoot").style.display = tkView ? "none" : "";
+  }
+  function tkShow(id){
+    tkStopAll();
+    tkView = id || null;
+    tkPickVoices();
+    tkTitle();
+    var box = spEl("tkBody");
+    if(!tkView) box.innerHTML = tkHubHtml();
+    else if(tkView === "how") box.innerHTML = tkHowHtml();
+    else if(tkView === "sos") box.innerHTML = tkSosHtml();
+    else if(tkView === "err") box.innerHTML = tkErrHtml();
+    else {
+      var u = tkUnit(tkView);
+      box.innerHTML = u ? tkUnitHtml(u) : tkHubHtml();
+      if(u){ tkPaintDrill(); tkPaintT(); u.dlgs.forEach(function(d, i){ tkPaintDlg(i); }); }
+    }
+  }
+  function tkGoUnit(id){
+    var cur = navView();
+    var view = { view: "topic", id: "talk", unit: id, pane: "rule" };
+    tkShow(id);
+    if(cur.id === "talk" && cur.unit) replaceView(view); else pushView(view);
+    window.scrollTo(0, 0);
+  }
+
+  function tkRow(attr, title, ru, right){
+    return '<button type="button" class="tk-row" data-tk="open" data-u="' + attr + '">' +
+      '<span class="tk-row-main"><span class="tk-row-t">' + title + '</span><span class="tk-row-ru">' + spEsc(ru) + '</span></span>' +
+      (right || "") + '<span class="row-arrow" aria-hidden="true">›</span></button>';
+  }
+  function tkHubHtml(){
+    var h = (tkV1 ? "" : '<p class="sp-note">В этом браузере нет английского голоса: кнопки 🔊, тренажёр на слух и озвучка партнёра в диалогах скрыты. Они появятся там, где в системе установлен английский голос.</p>') +
+      '<div class="tip"><b>Как это работает.</b> Каждая тема — пять шагов: вопросы вслух → фразы → образец рассказа → диалог по ролям → ролевая игра. Есть с кем созваниваться — берите карточки ролей. Партнёра нет — вопросы и реплики собеседника озвучит приложение, а отвечаешь ты. <a href="#" data-tk="open" data-u="how">Подробнее →</a></div>';
+    [1, 2, 3].forEach(function(b){
+      h += '<div class="tk-block"><h3>' + spEsc(TK_BLOCKS[b].t) + '</h3><p>' + spEsc(TK_BLOCKS[b].d) + '</p></div>';
+      TK_DATA.filter(function(u){ return u.block === b; }).forEach(function(u){
+        var n = tkCount(u.id);
+        h += tkRow(u.id, '<span class="tk-num">' + u.id + '</span>' + spEsc(u.t), u.ru,
+          n ? '<span class="tk-prog">' + n + '/' + TK_KEYS.length + '</span>' : "");
+      });
+    });
+    h += '<div class="tk-block"><h3>Инструменты</h3><p>Пригодятся в любой теме.</p></div>' +
+      tkRow("how", "Как заниматься", "С партнёром и в одиночку, приём 4-3-2") +
+      tkRow("sos", "Фразы-выручалки", "Не поняли, не знаете слово, нужно время подумать") +
+      tkRow("err", "Типичные ошибки", "Что чаще всего путают русскоговорящие");
+    return h;
+  }
+
+  function tkHowHtml(){
+    return '<p>Главное правило: не читать с листа, а <b>вспоминать и строить фразу самому</b>. Чтение даёт ощущение «понимаю», но говорить от него не начинаешь.</p>' +
+      '<div class="tk-sec"><h3>С партнёром (созвон или встреча)</h3><ul class="rule-list">' +
+        '<li><b>Ритм:</b> одна тема в неделю, два занятия по 25–30 минут. Не успели — растяните на две недели.</li>' +
+        '<li><b>Занятие 1:</b> вопросы (5 мин) → фразы → образец → диалог по ролям → ролевая игра с подсказками.</li>' +
+        '<li><b>Занятие 2:</b> те же вопросы плюс уточняющие → ролевая игра без подсказок → 4-3-2. Именно здесь «прочитал» превращается в «сказал».</li>' +
+        '<li><b>Роли:</b> у каждой ролевки две карточки. Партнёр открывает только карточку B; твою карточку A он не читает заранее.</li>' +
+        '<li><b>Партнёру:</b> не поправляйте посреди фразы, записывайте не больше трёх ошибок и называйте их в конце: «как сказал → как правильно». Любой ответ можно углубить вопросом «Why?» или «Can you give an example?».</li></ul></div>' +
+      '<div class="tk-sec"><h3>В одиночку (15–20 минут)</h3><ul class="rule-list">' +
+        '<li><b>Вопросы:</b> тренажёр задаёт вопрос голосом — отвечай вслух 30 секунд, не глядя в текст. Хочешь — запиши ответ и послушай себя.</li>' +
+        '<li><b>Фразы:</b> режим «Вспомнить»: видно только русское, скажи по-английски, потом проверь.</li>' +
+        '<li><b>Диалог:</b> «Играть за роль» — партнёра озвучивает приложение, ты отвечаешь по-русски-подсказке. Сыграй обе роли по очереди, потом ещё раз.</li>' +
+        '<li><b>Образец → своё:</b> послушай образец, закрой и расскажи то же про себя. Это опора, а не текст для заучивания.</li>' +
+        '<li><b>Ролевка без партнёра:</b> нажимай 🔊 на репликах партнёра из карточки B и отвечай вслух.</li></ul></div>' +
+      '<div class="tk-sec"><h3>Четыре ступени опоры</h3><ol class="rule-list"><li>Читаю и слушаю.</li><li>Вижу русское — говорю английское.</li><li>Вижу только ключевые слова.</li><li>Говорю без опоры, на тему.</li></ol><p>Двигайся вниз по лесенке, не перескакивай: на каждой ступени нужно повторить хотя бы дважды.</p></div>' +
+      '<div class="tk-sec"><h3>Приём 4-3-2</h3><p>Одна и та же история три раза подряд: за <b>4 минуты</b>, потом за <b>3</b>, потом за <b>2</b>. К третьему разу речь заметно быстрее и ровнее — мозг уже нашёл слова и теперь их собирает. В каждой теме есть таймер.</p></div>' +
+      '<div class="tk-sec"><h3>Каждый день по 10–15 минут</h3><ul class="rule-list"><li>1 минута на диктофон: тема дня. К концу недели — без бумажки.</li><li>Повторять фразы 🔊 одновременно с диктором (shadowing).</li><li>Записывать ошибки в одну заметку и раз в неделю перечитывать.</li></ul></div>' +
+      '<p class="sp-note">Есть и другой формат — <b>сцены с озвучкой</b> на главном экране: там тренируешься выбирать и собирать реплики, а здесь — говорить своими словами.</p>';
+  }
+  function tkSosHtml(){
+    return TK_SOS.map(function(g){
+      return '<div class="tk-sec"><h3>' + spEsc(g.t) + '</h3>' + g.l.map(function(p){
+        return '<div class="tk-ph"><div class="tk-ph-main"><div class="sp-en">' + spEsc(p[0]) + '</div><div class="sp-ru">' + spEsc(p[1]) + '</div></div>' + tkSayBtn(p[0]) + '</div>';
+      }).join("") + '</div>';
+    }).join("");
+  }
+  function tkErrHtml(){
+    return '<p class="sp-intro">Слева — как говорят по инерции с русского, справа — как правильно.</p><div class="tk-sec"><table class="tk-err">' +
+      '<tr><th>Ошибка</th><th>Правильно</th></tr>' + TK_ERR.map(function(e){
+        return '<tr><td><s>' + spEsc(e[0]) + '</s></td><td><b>' + spEsc(e[1]) + '</b><span class="td-ru">' + spEsc(e[2]) + '</span></td></tr>';
+      }).join("") + '</table></div>';
+  }
+
+  function tkSec(n, title, hint, body){
+    return '<section class="tk-sec"><h3><span class="tk-n">' + n + '</span>' + title + '</h3>' + (hint ? '<p class="tk-hint">' + hint + '</p>' : "") + body + '</section>';
+  }
+  function tkUnitHtml(u){
+    var h = '<div class="tk-tags">' + u.gr.map(function(g){ return '<span class="tk-tag">' + spEsc(g) + '</span>'; }).join("") + '<span class="tk-tag w">4-3-2: «' + spEsc(u.s432) + '»</span></div>';
+    if(!tkV1) h += '<p class="sp-note">Английского голоса в браузере нет — озвучки не будет, но весь текст, подсказки и таймеры работают.</p>';
+
+    h += tkSec(1, "Вопросы вслух", "Приложение задаёт вопрос, ты отвечаешь 2–3 предложениями, а не одним словом. Скрой текст — получится тренировка на слух.",
+      '<div id="tkDrillBox"></div><details class="tk-more"><summary>Все вопросы списком</summary><ol class="tk-q">' +
+      u.warm.map(function(q){ return '<li><span class="sp-en">' + spEsc(q) + '</span>' + tkSayBtn(q) + '</li>'; }).join("") + '</ol></details>');
+
+    h += tkSec(2, "Фразы темы", "«Читать» — прочитай вслух и послушай. «Вспомнить» — видно только русское: скажи по-английски, потом нажми на серую полосу и проверь.",
+      '<div class="tk-seg"><button type="button" data-tk="recall" data-v="0" class="' + (tkRecall ? "" : "on") + '">Читать</button><button type="button" data-tk="recall" data-v="1" class="' + (tkRecall ? "on" : "") + '">Вспомнить</button></div>' +
+      '<div id="tkPhr" class="' + (tkRecall ? "tk-recall" : "") + '">' + u.ph.map(function(p){
+        return '<div class="tk-ph"><div class="tk-ph-main"><div class="sp-en tk-en" data-tk="reveal">' + spEsc(p[0]) + '</div><div class="sp-ru">' + spEsc(p[1]) + '</div></div>' + tkSayBtn(p[0]) + '</div>';
+      }).join("") + '</div>' +
+      (u.box ? '<div class="tk-box"><h4>' + spEsc(u.box.t) + '</h4>' + u.box.h + '</div>' : ""));
+
+    h += tkSec(3, spEsc(u.model.t), "Прочитай вслух, послушай, закрой — и расскажи <b>своё</b> по той же схеме. Это опора, а не текст для заучивания.",
+      '<div class="tk-tools">' + (tkV1 ? '<button type="button" class="sp-btn" data-tk="model">▶ Слушать целиком</button>' : "") +
+      '<button type="button" class="sp-btn" data-tk="tr">' + (tkTr ? "Скрыть перевод" : "Показать перевод") + '</button></div>' +
+      '<div id="tkModel" class="' + (tkTr ? "tk-withtr" : "") + '">' + u.model.lines.map(function(l){
+        return '<div class="tk-ph"><div class="tk-ph-main"><div class="sp-en">' + spEsc(l[0]) + '</div><div class="sp-ru tk-tr">' + spEsc(l[1]) + '</div></div>' + tkSayBtn(l[0]) + '</div>';
+      }).join("") + '</div>');
+
+    h += tkSec(4, "Диалог", "Послушай целиком или <b>сыграй за роль</b>: собеседника озвучит приложение, твою реплику видно по-русски — скажи её вслух, потом проверь.",
+      u.dlgs.map(function(d, i){ return '<div class="tk-dlg" id="tkDlg' + i + '"></div>'; }).join(""));
+
+    h += tkSec(5, "Ролевая игра", "Первую играйте с подсказками, вторую — на втором занятии, подсказки уже закрыты. Партнёр открывает только карточку B. Партнёра нет? Нажимай 🔊 у реплик из карточки B и отвечай сам.",
+      u.roles.map(function(r, i){
+        return '<h4 class="tk-h4">' + (i + 1) + '. ' + spEsc(r.t) + '</h4>' +
+          '<div class="tk-card a"><div class="tk-who">Роль A — это ты</div><div>' + spEsc(r.a.goal) + '</div>' + (r.a.table || "") +
+          '<details' + (i === 0 ? " open" : "") + '><summary>Подсказки</summary><ul>' + r.a.hints.map(function(x){ return '<li><span class="sp-en">' + spEsc(x) + '</span></li>'; }).join("") + '</ul></details></div>' +
+          '<details class="tk-card b"><summary>Карточка партнёра B — не подглядывать</summary><div class="tk-bbody">' + spEsc(r.b.brief) + (r.b.table || "") +
+          '<ul>' + r.b.moves.map(function(x){ return '<li><span class="sp-en">' + spEsc(x) + '</span>' + tkSayBtn(x, true) + '</li>'; }).join("") + '</ul>' +
+          '<div class="tk-twist"><b>Сюрприз:</b> ' + spEsc(r.b.twist) + '</div></div></details>';
+      }).join(""));
+
+    h += tkSec(6, "Уточняющие вопросы", "Партнёр задаёт их в любой момент, чтобы ответ не был заученным. Одному — задай их себе сам.",
+      '<ul class="tk-q">' + u.fu.map(function(q){ return '<li><span class="sp-en">' + spEsc(q) + '</span>' + tkSayBtn(q) + '</li>'; }).join("") + '</ul>');
+
+    h += tkSec(7, "Приём 4-3-2", "Расскажи одну и ту же историю три раза: 4, 3, 2 минуты. Тема: <b>" + spEsc(u.s432) + "</b>.", '<div id="tkT432Box"></div>');
+
+    var my = tkLoad(TK_MY);
+    h += tkSec(8, "Моя версия", "Пиши свои ответы. Сохраняется только в этом браузере, никуда не отправляется. На занятии подсматривать можно, читать с экрана — нет.",
+      u.my.map(function(m, i){
+        var key = u.id + ":" + i;
+        return '<label class="tk-lbl">' + spEsc(m[0]) + '<small>' + spEsc(m[1]) + '</small></label><textarea class="tk-ta" data-tkmy="' + key + '" lang="en" spellcheck="true">' + spEsc(my[key] || "") + '</textarea>';
+      }).join(""));
+
+    h += tkSec(9, "Практика на неделю", "", '<ul class="rule-list">' + u.tasks.map(function(x){ return '<li>' + spEsc(x) + '</li>'; }).join("") + '</ul>');
+
+    var names = { drill: "Вопросы", dlg: "Диалог", role: "Ролевая игра", s432: "4-3-2" };
+    h += '<section class="tk-sec"><h3>Что уже сделано</h3><div class="tk-marks">' + TK_KEYS.map(function(k){
+      var on = tkHas(u.id, k);
+      return '<button type="button" class="sp-btn' + (on ? " pri" : "") + '" data-tk="mark" data-k="' + k + '">' + (on ? "✓ " : "") + names[k] + '</button>';
+    }).join("") + '</div></section>';
+
+    var i = TK_DATA.indexOf(u), prev = TK_DATA[i - 1], next = TK_DATA[i + 1];
+    h += '<div class="tk-pager">' + (prev ? '<button type="button" class="sp-btn" data-tk="open" data-u="' + prev.id + '">← ' + spEsc(prev.t) + '</button>' : "<span></span>") +
+      (next ? '<button type="button" class="sp-btn pri" data-tk="open" data-u="' + next.id + '">' + spEsc(next.t) + ' →</button>' : "") + '</div>';
+    return h;
+  }
+
+  // ----- тренажёр вопросов -----
+  function tkPaintDrill(){
+    var box = spEl("tkDrillBox"), u = tkUnit(tkView);
+    if(!box || !u) return;
+    var d = tkDrill;
+    if(!d){
+      box.innerHTML = '<div class="tk-card"><p class="tk-hint" style="margin:0 0 10px">' + u.warm.length + ' вопросов. Вопрос звучит сам, отвечай вслух.</p>' +
+        '<div class="sp-actions"><button type="button" class="sp-btn pri" data-tk="dstart">Начать</button></div></div>';
+      return;
+    }
+    if(d.i >= u.warm.length){
+      box.innerHTML = '<div class="tk-card"><p style="margin:0"><b>Готово!</b> Все вопросы пройдены. Завтра попробуй те же с закрытым текстом.</p>' +
+        '<div class="sp-actions"><button type="button" class="sp-btn" data-tk="dstart">Ещё раз</button></div></div>';
+      return;
+    }
+    var q = u.warm[d.i], canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    var clock = d.timing ? tkFmt(tkClock ? tkClock.left : d.sec) : tkFmt(d.sec);
+    box.innerHTML = '<div class="tk-card"><div class="tk-qhead"><span>Вопрос ' + (d.i + 1) + ' / ' + u.warm.length + '</span>' +
+      (tkV1 ? '<button type="button" class="tk-link" data-tk="dhide">' + (d.hide ? "Показать текст" : "Скрыть текст") + '</button>' : "") + '</div>' +
+      '<div class="tk-qtext">' + (d.hide ? '<span class="sp-hidden">• • •</span>' : spEsc(q)) + '</div>' +
+      '<div class="tk-tools">' + (tkV1 ? '<button type="button" class="sp-btn" data-tk="dsay">🔊 Задать вопрос</button><button type="button" class="sp-btn" data-tk="dsay" data-rate="0.7">🐢 Медленнее</button>' : "") + '</div>' +
+      '<div class="tk-answer"><div class="tk-clock" id="tkDc">' + clock + '</div>' +
+        '<button type="button" class="sp-btn' + (d.timing ? " pri" : "") + '" data-tk="dclock">' + (d.timing ? "Стоп" : "⏱ Отвечать " + d.sec + " сек") + '</button>' +
+        (canRec ? '<button type="button" class="sp-btn' + (tkRec.active ? " pri" : "") + '" data-tk="drec">' + (tkRec.active ? "■ Остановить запись" : "🎙 Записать ответ") + '</button>' : "") + '</div>' +
+      (tkRec.err ? '<p class="sp-note">' + spEsc(tkRec.err) + '</p>' : "") +
+      (tkRec.url ? '<audio controls src="' + tkRec.url + '" class="tk-audio"></audio><p class="tk-hint" style="margin:4px 0 0">Запись только на этой странице: закроешь тему — исчезнет.</p>' : "") +
+      '<div class="sp-actions"><button type="button" class="sp-btn" data-tk="dprev"' + (d.i === 0 ? " disabled" : "") + '>← Назад</button>' +
+        '<button type="button" class="sp-btn pri" data-tk="dnext">' + (d.i === u.warm.length - 1 ? "Закончить" : "Дальше →") + '</button></div></div>';
+  }
+  function tkDrillGo(step){
+    var u = tkUnit(tkView), d = tkDrill;
+    if(!u || !d) return;
+    tkClockStop(); d.timing = false;
+    tkRecStop();
+    if(tkRec.url){ try{ URL.revokeObjectURL(tkRec.url); }catch(e){} tkRec.url = null; }
+    tkRec.err = "";
+    d.i = Math.max(0, d.i + step);
+    if(d.i >= u.warm.length){ tkSetMark(u.id, "drill", true); tkTok++; try{ speechSynthesis.cancel(); }catch(e){} }
+    tkPaintDrill();
+    if(d.i < u.warm.length && tkV1) tkSpeak(u.warm[d.i]);
+  }
+  function tkRecToggle(){
+    if(tkRec.active){ tkRecStop(); return; }
+    tkRec.err = "";
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+      var chunks = [], mr = new MediaRecorder(stream);
+      tkRec.mr = mr; tkRec.active = true;
+      if(tkRec.url){ try{ URL.revokeObjectURL(tkRec.url); }catch(e){} tkRec.url = null; }
+      mr.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = function(){
+        stream.getTracks().forEach(function(t){ t.stop(); });
+        tkRec.active = false;
+        if(chunks.length && tkDrill) tkRec.url = URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || "audio/webm" }));
+        tkPaintDrill();
+      };
+      mr.start();
+      tkPaintDrill();
+    }).catch(function(){
+      tkRec.active = false;
+      tkRec.err = "Нет доступа к микрофону. Разреши его в настройках браузера или отвечай без записи.";
+      tkPaintDrill();
+    });
+  }
+
+  // ----- диалоги -----
+  function tkDlgLines(u, di){
+    var d = u.dlgs[di];
+    return d.lines.map(function(l){ return { who: l[0], en: l[1], ru: l[2] }; });
+  }
+  function tkBubble(d, L, cls, ru){
+    var name = L.who === "a" ? d.a : d.b;
+    return '<div class="sp-turn ' + cls + '"><div class="sp-who">' + spEsc(name) + '</div><div class="sp-bubble"><div class="sp-en">' + spEsc(L.en) + tkSayBtn(L.en, L.who === "b") + '</div>' +
+      (ru ? '<div class="sp-ru">' + spEsc(L.ru) + '</div>' : "") + '</div></div>';
+  }
+  function tkPaintDlg(di){
+    var box = spEl("tkDlg" + di), u = tkUnit(tkView);
+    if(!box || !u) return;
+    var d = u.dlgs[di], lines = tkDlgLines(u, di), r = (tkRun && tkRun.di === di) ? tkRun : null;
+    var h = '<h4 class="tk-h4">' + spEsc(d.t) + '</h4>';
+    if(!r){
+      h += '<div class="tk-log">' + lines.map(function(L){ return tkBubble(d, L, L.who === "b" ? "me" : "", true); }).join("") + '</div>' +
+        '<div class="tk-tools">' + (tkV1 ? '<button type="button" class="sp-btn" data-tk="dlisten" data-di="' + di + '">▶ Слушать диалог</button>' : "") +
+        '<button type="button" class="sp-btn pri" data-tk="drole" data-di="' + di + '" data-role="a">Играть за ' + spEsc(d.a) + '</button>' +
+        '<button type="button" class="sp-btn pri" data-tk="drole" data-di="' + di + '" data-role="b">Играть за ' + spEsc(d.b) + '</button></div>';
+      box.innerHTML = h; return;
+    }
+    var fin = r.pos >= lines.length;
+    h += '<div class="sp-bar"><span class="sp-mode-tag">' + (r.role ? "ты — " + spEsc(r.role === "a" ? d.a : d.b) : "слушаем") + '</span><span class="sp-count">' + Math.min(r.shown, lines.length) + ' / ' + lines.length + '</span></div><div class="tk-log">';
+    for(var i = 0; i < r.shown && i < lines.length; i++){
+      var L = lines[i], mine = r.role && L.who === r.role;
+      h += tkBubble(d, L, mine ? "me" : "", true);
+    }
+    if(!fin && r.role && lines[r.pos] && lines[r.pos].who === r.role){
+      var M = lines[r.pos];
+      if(!r.reveal){
+        h += '<div class="sp-turn me now"><div class="sp-who">Твоя реплика — скажи вслух</div><div class="sp-bubble"><div class="sp-ru" style="font-size:1rem;color:var(--ink)">' + spEsc(M.ru) + '</div></div></div>' +
+          '</div><div class="sp-actions"><button type="button" class="sp-btn pri" data-tk="dshow">Показать ответ</button><button type="button" class="sp-btn" data-tk="dstop">Стоп</button></div>';
+      } else {
+        h += tkBubble(d, M, "me now", true) + '</div><div class="sp-actions"><button type="button" class="sp-btn pri" data-tk="dnextline">Дальше →</button><button type="button" class="sp-btn" data-tk="dstop">Стоп</button></div>';
+      }
+    } else if(fin){
+      h += '</div><p class="sp-final"><b>Диалог пройден.</b> Сыграй за вторую роль или повтори завтра по памяти.</p><div class="sp-actions"><button type="button" class="sp-btn" data-tk="dstop">Закрыть</button>' +
+        (r.role ? '<button type="button" class="sp-btn pri" data-tk="drole" data-di="' + di + '" data-role="' + (r.role === "a" ? "b" : "a") + '">Сыграть за ' + spEsc(r.role === "a" ? d.b : d.a) + '</button>' : "") + '</div>';
+    } else {
+      h += '</div><div class="sp-actions"><button type="button" class="sp-btn" data-tk="dstop">Стоп</button></div>';
+    }
+    box.innerHTML = h;
+  }
+  function tkRunStep(){
+    var r = tkRun, u = tkUnit(tkView);
+    if(!r || !u) return;
+    var lines = tkDlgLines(u, r.di);
+    while(r.pos < lines.length){
+      var L = lines[r.pos];
+      if(r.role && L.who === r.role){ r.reveal = false; r.shown = r.pos; tkPaintDlg(r.di); return; }
+      r.shown = r.pos + 1;
+      if(tkV1){
+        tkPaintDlg(r.di);
+        (function(tok){
+          tkSpeak(L.en, { alt: L.who === "b" }, function(){
+            if(tkRun !== r) return;
+            r.pos++; tkRunStep();
+          });
+        })();
+        return;
+      }
+      r.pos++;
+    }
+    r.shown = lines.length;
+    tkSetMark(u.id, "dlg", true);
+    tkPaintDlg(r.di);
+  }
+  function tkDlgStart(di, role){
+    var prev = tkRun ? tkRun.di : null;
+    tkTok++; try{ speechSynthesis.cancel(); }catch(e){}
+    tkRun = { di: di, role: role || null, pos: 0, shown: 0, reveal: false };
+    if(prev !== null && prev !== di) tkPaintDlg(prev);
+    tkRunStep();
+  }
+
+  // ----- 4-3-2 -----
+  function tkPaintT(){
+    var box = spEl("tkT432Box");
+    if(!box) return;
+    var t = tkT;
+    if(!t) t = tkT = { round: 0, running: false, secs: [240, 180, 120] };
+    if(t.round >= 3){
+      box.innerHTML = '<div class="tk-card"><p style="margin:0"><b>Три раунда позади.</b> Заметил(а), как с каждым разом ровнее?</p><div class="sp-actions"><button type="button" class="sp-btn" data-tk="treset">Сначала</button></div></div>';
+      return;
+    }
+    var left = t.running && tkClock ? tkClock.left : t.secs[t.round];
+    box.innerHTML = '<div class="tk-card"><div class="tk-qhead"><span>Раунд ' + (t.round + 1) + ' из 3</span><span>' + (t.secs[t.round] / 60) + ' мин</span></div>' +
+      '<div class="tk-clock big" id="tkT432c">' + tkFmt(left) + '</div>' +
+      '<div class="sp-actions">' + (t.running ? '<button type="button" class="sp-btn" data-tk="tstop">Стоп</button>' :
+        '<button type="button" class="sp-btn pri" data-tk="tstart">' + (t.round ? "Начать раунд " + (t.round + 1) : "Начать") + '</button>') + '</div></div>';
+  }
+
+  // ----- события -----
+  function tkAction(el){
+    var a = el.getAttribute("data-tk"), u = tkUnit(tkView);
+    if(a === "open"){
+      var id = el.getAttribute("data-u");
+      if(id === "how" || id === "sos" || id === "err" || tkUnit(id)) tkGoUnit(/^\d+$/.test(id) ? parseInt(id, 10) : id);
+      return;
+    }
+    if(a === "say"){ tkSpeak(el.getAttribute("data-t"), { alt: el.hasAttribute("data-alt"), rate: parseFloat(el.getAttribute("data-rate")) || 0 }); return; }
+    if(!u) return;
+    if(a === "recall"){ tkRecall = el.getAttribute("data-v") === "1"; var p = spEl("tkPhr"); if(p) p.classList.toggle("tk-recall", tkRecall);
+      Array.prototype.forEach.call(el.parentNode.children, function(b){ b.classList.toggle("on", b === el); }); return; }
+    if(a === "reveal"){ el.classList.toggle("shown"); return; }
+    if(a === "tr"){ tkTr = !tkTr; spEl("tkModel").classList.toggle("tk-withtr", tkTr); el.textContent = tkTr ? "Скрыть перевод" : "Показать перевод"; return; }
+    if(a === "model"){
+      var ls = u.model.lines, k = 0;
+      var go = function(){ if(k < ls.length) tkSpeak(ls[k++][0], {}, go); };
+      go(); return;
+    }
+    if(a === "mark"){ var k2 = el.getAttribute("data-k"); var on = !tkHas(u.id, k2); tkSetMark(u.id, k2, on);
+      el.classList.toggle("pri", on); el.textContent = (on ? "✓ " : "") + el.textContent.replace(/^✓ /, ""); return; }
+    // тренажёр вопросов
+    if(a === "dstart"){ tkDrill = { i: 0, hide: false, timing: false, sec: 30 }; tkPaintDrill(); if(tkV1) tkSpeak(u.warm[0]); return; }
+    if(!tkDrill && ["dsay", "dhide", "dnext", "dprev", "dclock", "drec"].indexOf(a) !== -1) return;
+    if(a === "dsay"){ tkSpeak(u.warm[tkDrill.i], { rate: parseFloat(el.getAttribute("data-rate")) || 0 }); return; }
+    if(a === "dhide"){ tkDrill.hide = !tkDrill.hide; tkPaintDrill(); return; }
+    if(a === "dnext"){ tkDrillGo(1); return; }
+    if(a === "dprev"){ tkDrillGo(-1); return; }
+    if(a === "dclock"){
+      if(tkDrill.timing){ tkClockStop(); tkDrill.timing = false; tkPaintDrill(); return; }
+      tkClockStart(tkDrill.sec, "tkDc", function(){ if(tkDrill){ tkDrill.timing = false; tkPaintDrill(); } });
+      tkDrill.timing = true;
+      tkPaintDrill(); return;
+    }
+    if(a === "drec"){ tkRecToggle(); return; }
+    // диалоги
+    if(a === "dlisten"){ tkDlgStart(parseInt(el.getAttribute("data-di"), 10), null); return; }
+    if(a === "drole"){ tkDlgStart(parseInt(el.getAttribute("data-di"), 10), el.getAttribute("data-role")); return; }
+    if(a === "dshow" && tkRun){ tkRun.reveal = true; tkPaintDlg(tkRun.di);
+      var L = tkDlgLines(u, tkRun.di)[tkRun.pos]; if(L) tkSpeak(L.en, { alt: L.who === "b" }); return; }
+    if(a === "dnextline" && tkRun){ tkTok++; try{ speechSynthesis.cancel(); }catch(e){} tkRun.pos++; tkRunStep(); return; }
+    if(a === "dstop" && tkRun){ var di = tkRun.di; tkTok++; try{ speechSynthesis.cancel(); }catch(e){} tkRun = null; tkPaintDlg(di); return; }
+    // 4-3-2
+    if(a === "tstart"){
+      tkClockStart(tkT.secs[tkT.round], "tkT432c", function(){
+        tkT.running = false; tkT.round++;
+        if(tkT.round >= 3) tkSetMark(u.id, "s432", true);
+        tkPaintT();
+      });
+      tkT.running = true;
+      tkPaintT(); return;
+    }
+    if(a === "tstop"){ tkClockStop(); tkT.running = false; tkPaintT(); return; }
+    if(a === "treset"){ tkT = null; tkPaintT(); return; }
+  }
+  if(tkScreen){
+    tkScreen.addEventListener("click", function(e){
+      var t = e.target.closest ? e.target.closest("[data-tk]") : null;
+      if(!t || !tkScreen.contains(t)) return;
+      if(t.tagName === "A") e.preventDefault();
+      tkAction(t);
+    });
+    tkScreen.addEventListener("input", function(e){
+      var k = e.target && e.target.getAttribute ? e.target.getAttribute("data-tkmy") : null;
+      if(!k) return;
+      var m = tkLoad(TK_MY);
+      if(e.target.value) m[k] = e.target.value; else delete m[k];
+      tkStore(TK_MY, m);
+    });
+    spEl("tkBack").addEventListener("click", function(){
+      if(!tkView){ goHome(); return; }
+      if(navView().unit !== undefined) history.back();
+      else { replaceView({ view: "topic", id: "talk", pane: "rule" }); tkShow(null); window.scrollTo(0, 0); }
+    });
+  }
+  if(window.speechSynthesis){
+    var tkOnVoices = function(){
+      var had = !!tkV1;
+      tkPickVoices();
+      if(!!tkV1 !== had && !tkView && tkScreen && tkScreen.classList.contains("active")) tkShow(null);
+    };
+    if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", tkOnVoices);
+  }
 
   renderTimeBadges();
   renderProgress();
