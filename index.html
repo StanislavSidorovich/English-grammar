@@ -685,6 +685,71 @@
     .float-back:hover{opacity:0.9;}
   }
 
+  /* ---------- HOME: СЕТКА КАРТОЧЕК НА ШИРОКОМ ЭКРАНЕ ----------
+     Только главная (main и шапка есть только на ней). Планшет горизонтально:
+     темы блока идут в 2 колонки; ноутбук (от 1100px): 3 колонки, а шапка
+     делится на текст слева и карточку «прогресс / продолжить / повторить»
+     справа. Каждая тема остаётся отдельной белой карточкой на сером фоне,
+     поэтому общий белый «лист» из блока выше (860px) здесь снимается.
+     Экраны тем (.pane, .topic-*) не затронуты. Телефон (<768px) не меняется. */
+  @media (min-width:768px){
+    :root{--wrap:760px; --cols:2;}
+    .settings-bar{max-width:var(--wrap);}
+    .timebar{padding:0 max(0px, calc((100% - var(--wrap)) / 2));}
+    main, body.dark main{
+      max-width:var(--wrap);
+      background:transparent; box-shadow:none; border-radius:0;
+      padding-top:0; margin-top:0;
+      display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+      column-gap:10px; align-content:start;
+    }
+    main > *{grid-column:1/-1;}
+    main > .topic-row{grid-column:auto; min-width:0;}
+    /* margin:auto из базового правила в grid сжимает элемент и центрирует — обнуляем */
+    main > .level-divider{max-width:none; padding:0; margin-left:0; margin-right:0;}
+
+    .topic-group{
+      display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+      gap:10px; align-items:stretch;
+    }
+    .topic-group > .era-header{grid-column:1/-1; margin-bottom:4px;}
+    .topic-group > .topic-list{display:contents;}
+    .topic-group > .topic-list > .topic-row,
+    .topic-group > .topic-row{min-width:0; margin-top:0 !important;}
+    .topic-group > .topic-list > .cheat-cta{grid-column:1/-1;}
+    /* шпаргалка и итоговый тест блока встают рядом; тест без шпаргалки — на всю ширину */
+    .topic-group > .cheat-cta{grid-column:1;}
+    .topic-group > .test-cta{grid-column:1/-1;}
+    .topic-group > .cheat-cta + .test-cta{grid-column:2;}
+  }
+  @media (min-width:960px){
+    :root{--wrap:960px;}
+    .timebar{padding:0 calc(max(0px, (100% - var(--wrap)) / 2) + 24px);}
+    .settings-bar{padding-left:24px; padding-right:24px;}
+    main{padding-left:24px; padding-right:24px; padding-top:0; margin-top:0;}
+    main > .level-divider:first-child{margin-top:12px;}
+    .hero{
+      max-width:var(--wrap); margin:0 auto; padding:32px 24px 8px;
+      display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+      gap:40px; align-items:center; text-align:left;
+    }
+    .hero h1{font-size:clamp(1.7rem, 2.3vw, 2.1rem);}
+    .hero p, .hero-note{margin-left:0; margin-right:0; max-width:34em;}
+    .hero-side{
+      background:var(--card); border-radius:var(--radius);
+      box-shadow:0 1px 3px rgba(28,36,48,0.06); padding:22px 24px;
+    }
+    body.dark .hero-side{box-shadow:0 1px 3px rgba(0,0,0,0.3);}
+    .hero-side .progress-wrap, .hero-side .cefr-meter,
+    .hero-side .continue-block, .hero-side .review-block{max-width:none;}
+    .hero-side .progress-wrap{margin-top:0;}
+  }
+  @media (min-width:1200px){
+    :root{--wrap:1120px; --cols:3;}
+    .topic-group > .cheat-cta + .test-cta{grid-column:2 / span 2;}
+    .hero{gap:56px;}
+  }
+
   /* ---------- SPEAKING: сцены с озвучкой ----------
      Сцена — разговор, где собеседник говорит первым, а дальше идёшь только
      после верного хода. Три прохода одной сцены: на слух (узнать чужую
@@ -902,12 +967,15 @@
 
 <div class="screen active" id="home">
 <header class="hero" id="top">
+ <div class="hero-main">
   <div class="eyebrow">Grammar course · A1–B2 · offline</div>
   <h1>Английская грамматика · A1–B2</h1>
   <p>От базовых времён до сложных конструкций B2 — в каждой теме правило, тексты для чтения и задания с проверкой.</p>
   <p class="hero-note">Курс для тех, кто уже читает по-английски и знает базовые слова. Алфавит, произношение и чтение с нуля сюда не входят — начинать нужно с A1-tobe и выше.</p>
   <p class="hero-note" id="totalTimeNote"></p>
   <button type="button" class="about-link" data-open="about">О приложении: что внутри и как заниматься эффективно →</button>
+ </div>
+ <div class="hero-side">
   <div class="progress-wrap">
     <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
     <div id="progressText" class="progress-text">0 / 44 тем пройдено</div>
@@ -926,6 +994,7 @@
     <div class="review-head">Стоит повторить</div>
     <div class="review-list"></div>
   </div>
+ </div>
 </header>
 
 <main>
