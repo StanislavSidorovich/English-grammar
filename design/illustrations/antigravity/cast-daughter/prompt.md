@@ -10,11 +10,11 @@ Antigravity. Фото в эту папку **не копировать**: `image
 Перед генерацией открой и используй как образцы файлы (абсолютные пути):
 
 - `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\images\daughter left part.jpeg` (ч/б коллаж: использовать ТОЛЬКО левую половину — лицо Алины)
-- `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\cast-karolina-v1.jfif` (эталон стиля и раскладки листа)
+- `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\old\cast-karolina-v1.jpg` (эталон стиля и раскладки листа)
 
 Фото чёрно-белое: цвета волос, глаз и кожи — из промпта. Пирсинг на губе не рисовать. Алине 16 — не старше.
 
-Сохрани результат как `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\cast-daughter.png` (папку `out` создай, если её нет;
+Сохрани результат как `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\cast-daughter.jpg` (папку `out` создай, если её нет;
 прежнюю версию с тем же именем перенеси в `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\archive`). Ничего не
 коммить. Не сохраняй и не копируй исходные фото внутрь репозитория.
 

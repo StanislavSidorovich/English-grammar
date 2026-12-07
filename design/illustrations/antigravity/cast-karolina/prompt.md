@@ -12,7 +12,7 @@ Antigravity. Фото в эту папку **не копировать**: `image
 - `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\images\WhatsApp Image 2026-12-07 at 10.33.57.jpeg` (анфас, улыбка; цвет кожи искажён зонтом — игнорировать)
 - `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\images\WhatsApp Image 2026-10-12 at 18.14.37.jpeg` (анфас, светло)
 - `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\images\daughter left part.jpeg` (ч/б коллаж: использовать ТОЛЬКО правую половину)
-- `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\cast-karolina-v1.jfif` (v1: эталон стиля, раскладки, поз и одежды)
+- `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\old\cast-karolina-v1.jpg` (v1: эталон стиля, раскладки, поз и одежды)
 
 Необязательно, только если похожесть не вышла:
 
@@ -20,7 +20,7 @@ Antigravity. Фото в эту папку **не копировать**: `image
 
 Не использовать: WhatsApp Image 2026-10-25 at 14.59.54.jpeg и full_body_studio_refined_HD.jpg. Если результат опять моложе 39 или лицо круглое — поправки в gemini-cards.md, карточка 1.
 
-Сохрани результат как `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\cast-karolina.png` (папку `out` создай, если её нет;
+Сохрани результат как `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\cast-karolina.jpg` (папку `out` создай, если её нет;
 прежнюю версию с тем же именем перенеси в `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\archive`). Ничего не
 коммить. Не сохраняй и не копируй исходные фото внутрь репозитория.
 

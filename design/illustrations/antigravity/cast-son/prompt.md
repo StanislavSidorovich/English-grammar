@@ -10,11 +10,11 @@ Antigravity. Фото в эту папку **не копировать**: `image
 Перед генерацией открой и используй как образцы файлы (абсолютные пути):
 
 - `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\images\WhatsApp Image 2026-11-15 at 11.04.18.jpeg` (мальчик слева)
-- `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\cast-karolina-v1.jfif` (эталон стиля и раскладки листа)
+- `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\old\cast-karolina-v1.jpg` (эталон стиля и раскладки листа)
 
-Когда будет принят cast-karolina.png (v2), можно приложить его вместо v1.
+Когда будет принят cast-karolina.jpg (v2), можно приложить его вместо v1.
 
-Сохрани результат как `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\cast-son.png` (папку `out` создай, если её нет;
+Сохрани результат как `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\cast-son.jpg` (папку `out` создай, если её нет;
 прежнюю версию с тем же именем перенеси в `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\archive`). Ничего не
 коммить. Не сохраняй и не копируй исходные фото внутрь репозитория.
 
