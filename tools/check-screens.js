@@ -31,7 +31,7 @@ const i = process.argv.indexOf('--shots');
 const SHOTS = i > 0 ? path.resolve(process.argv[i + 1]) : null;
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.woff2': 'font/woff2', '.png': 'image/png' };
-const TOPICS = ['a1-someany', 'a1-havegot', 'present-simple', 'a1-prepositions', 'a1-demonstratives'];
+const TOPICS = ['a1-someany', 'a1-havegot', 'present-simple', 'a1-prepositions', 'a1-demonstratives', 'a1-can'];
 
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]);
@@ -102,7 +102,8 @@ const server = http.createServer((req, res) => {
       await page.goBack();
       if (!(await page.$('#screen-world.active'))) problems.push(`${tag} «назад» не вернул на экран мира`);
       await page.click('.place-pin[data-place="8"]');
-      if (!(await page.textContent('#worldPanel')).includes('пока не встречается')) problems.push(`${tag} пустое место без подписи`);
+      // конюшня: сцена S5 стоит в A1 can, значит у метки есть ссылка на тему
+      if (!(await page.$('#worldPanel .place-link[data-topic-link="a1-can"]'))) problems.push(`${tag} у конюшни нет ссылки на A1 can`);
 
       for (const id of TOPICS) {
         await page.goto(url);

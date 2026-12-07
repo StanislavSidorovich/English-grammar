@@ -9,8 +9,7 @@
  *     A1, A2, B1, B2, SP (или Speaking), TK (или Talk), TEST, WORLD
  *
  * Проверки (нарушения дают код выхода 1):
- *   1. Запрещённые слова из списка FORBIDDEN_WORDS в английских строках
- *      (плюс нераскрытые токены вида {{...}}).
+ *   1. Запрещённые слова из списка FORBIDDEN_WORDS в английских строках.
  *   2. Кириллица внутри английских строк (тексты, реплики диалогов,
  *      примеры, задания, SP_SCENES, TK_DATA), без ложных срабатываний на
  *      русские переводы, подсказки (.hint) и пояснения.
@@ -19,6 +18,14 @@
  *   4. Диалоги: число английских реплик равно числу строк русского перевода
  *      (HTML <div class="dialogue"> + <p class="ru-translation">, а также
  *      пары en/ru в SP_SCENES и TK_DATA).
+ *   5. Токены имени (таблица NAME_TOKENS, design/world/plan.md, §6) по всему
+ *      файлу: неизвестный токен, сломанный синтаксис и живое имя там, где
+ *      должен стоять токен (тексты, переводы, атрибуты, данные скриптов).
+ *      Комментарии и блоки объявления имён (NAME_DEFINITIONS) не в счёт.
+ *
+ * Проверки 1–4 видят текст с подставленными именами по умолчанию, как ученица:
+ * `{{daughter}} is 15` — нарушение возраста, `{{hero.и}}` в английской строке —
+ * кириллица.
  *
  * Отдельная сводка «Проверить (незнакомые имена)» (предупреждения, не
  * блокирующие код выхода 0): имена собственные из историй и диалогов
@@ -36,6 +43,28 @@ const ROOT = path.resolve(__dirname, '..');
 const HTML_PATH = path.join(ROOT, 'index.html');
 
 /* ---------- Настраиваемые списки канона ---------- */
+
+// Токены имени: единственное место, где скрипт их знает. Новый герой (или
+// семья второго мира, design/world-mom/) — новая строка:
+//   en    — значение токена без падежа ({{hero}}); оно же «живое имя»;
+//   ru    — русские формы по порядку «и р д в т п»; сколько форм дано, столько
+//           падежных токенов разрешено ({{surname.и}} — только именительный);
+//   also  — формы, которые токеном не пишутся, но живым именем считаются.
+// Тот же список должен быть в HERO_TOKEN (index.html) и в tools/check.js.
+const NAME_TOKENS = {
+  hero: { en: 'Karolina', ru: 'Каролина Каролины Каролине Каролину Каролиной Каролине' },
+  surname: { en: 'Sokolova', ru: 'Соколова', also: 'Соколовой Соколову' },
+  spell: { en: 'S-O-K-O-L-O-V-A' },
+  daughter: { en: 'Alina', ru: 'Алина Алины Алине Алину Алиной Алине' },
+  son: { en: 'Rafael', ru: 'Рафаэль Рафаэля Рафаэлю Рафаэля Рафаэлем Рафаэле' },
+};
+const CASES = 'ирдвтп';
+
+// Где имена объявлены, а не написаны в тексте: от начала до конца (включительно)
+const NAME_DEFINITIONS = [
+  ['var HERO_DEFAULT =', '\n'],
+  ['var KIDS = {', '\n  };'],
+];
 
 // 1. Запрещённые слова в английских строках (легко расширять)
 const FORBIDDEN_WORDS = [
@@ -230,10 +259,90 @@ function addUnknownName(level, topic, line, name, context) {
 
 const RE_FORBIDDEN = new RegExp(`\\b(${FORBIDDEN_WORDS.join('|')})\\b`, 'gi');
 const RE_CYRILLIC = /[А-Яа-яЁё]/;
-const RE_TEMPLATE_TOKEN = /\{\{[^}]+\}\}/g;
 
-function checkForbiddenAndTokens(text, level, topic, line) {
+/* ---------- Токены имени ---------- */
+
+const words = (str) => (str ? str.split(' ') : []);
+const TOKEN_BASES = Object.keys(NAME_TOKENS).join('|');
+
+// Значение токена по умолчанию или null, если такого токена нет
+function tokenValue(body) {
+  const m = body.match(/^(\w+)(?:\.(.))?$/);
+  if (!m || !Object.prototype.hasOwnProperty.call(NAME_TOKENS, m[1])) return null;
+  const t = NAME_TOKENS[m[1]];
+  if (m[2] === undefined) return t.en;
+  const i = CASES.indexOf(m[2]);
+  return (i >= 0 && words(t.ru)[i]) || null;
+}
+
+function renderTokens(text) {
+  return String(text).replace(/\{\{([^{}\n]*)\}\}/g, (all, body) => tokenValue(body) ?? all);
+}
+
+// Заменяет фрагмент пробелами, сохраняя позиции и номера строк
+const blank = (str) => str.replace(/[^\n]/g, ' ');
+
+// Исходник без комментариев и объявлений имён: всё остальное — то, что увидит ученица
+function visibleSource(html) {
+  let s = html.replace(/<!--[\s\S]*?-->/g, blank);
+  s = s.replace(/<(style|script)>[\s\S]*?<\/\1>/g, (code) => code
+    .replace(/(^|\s)\/\*[\s\S]*?\*\//g, blank)
+    .replace(/(^|[ \t])\/\/(?=[ \t]).*$/gm, blank));
+  for (const [from, to] of NAME_DEFINITIONS) {
+    const a = s.indexOf(from);
+    if (a === -1) continue;
+    const b = s.indexOf(to, a);
+    if (b === -1) continue;
+    s = s.slice(0, a) + blank(s.slice(a, b + to.length)) + s.slice(b + to.length);
+  }
+  return s;
+}
+
+// Проверка 5. locate(offset) -> { level, topic } или null, если уровень отфильтрован
+function checkNameTokens(html, lineOf, locate) {
+  const src = visibleSource(html);
+  const report = (offset, kind, message) => {
+    const where = locate(offset);
+    if (!where) return;
+    const context = src.slice(Math.max(0, offset - 40), offset + 60).split('\n');
+    const text = src.slice(Math.max(0, offset - 40), offset).includes('\n') ? context[1] : context[0];
+    addViolation(where.level, where.topic, lineOf(offset), kind, message, text);
+  };
+
+  // Всё, что начинается с двух фигурных скобок, обязано быть известным токеном
+  let rest = src.replace(/(["'])\{\{\1/g, blank); // indexOf("{{") в коде подстановки
+  rest = rest.replace(/\{{2,}([^{}\n]*)(\}*)/g, (all, body, close, offset) => {
+    if (!all.startsWith('{{{') && close === '}}') {
+      if (tokenValue(body) === null) report(offset, 'token', `неизвестный токен «${all}»`);
+    } else {
+      report(offset, 'token', `сломанный синтаксис токена «${snippet(all, 30)}»`);
+    }
+    return blank(all);
+  });
+  // Потерянная скобка: {hero}, {hero}}, hero}}
+  const reLost = new RegExp(`\\{(?:${TOKEN_BASES})(?:\\.[${CASES}])?\\}+|(?<![\\w.])(?:${TOKEN_BASES})(?:\\.[${CASES}])?\\}\\}`, 'g');
+  for (const m of rest.matchAll(reLost)) {
+    report(m.index, 'token', `сломанный синтаксис токена «${m[0]}»`);
+  }
+
+  // Живое имя вместо токена
+  for (const [base, t] of Object.entries(NAME_TOKENS)) {
+    const latin = new RegExp(`(?<![A-Za-z])${t.en}(?![A-Za-z])`, 'g');
+    for (const m of rest.matchAll(latin)) {
+      report(m.index, 'name', `живое имя «${m[0]}» вместо {{${base}}}`);
+    }
+    const ruForms = [...new Set([...words(t.ru), ...words(t.also)])];
+    if (!ruForms.length) continue;
+    const cyr = new RegExp(`(?<![А-Яа-яЁё])(?:${ruForms.join('|')})(?![А-Яа-яЁё])`, 'g');
+    for (const m of rest.matchAll(cyr)) {
+      report(m.index, 'name', `живое имя «${m[0]}» вместо {{${base}.…}}`);
+    }
+  }
+}
+
+function checkForbidden(text, level, topic, line) {
   if (!text) return;
+  text = renderTokens(text);
   RE_FORBIDDEN.lastIndex = 0;
   let m;
   const seen = new Set();
@@ -243,14 +352,11 @@ function checkForbiddenAndTokens(text, level, topic, line) {
     seen.add(key);
     addViolation(level, topic, line, 'forbidden', `запрещённое слово «${m[0]}»`, text);
   }
-  RE_TEMPLATE_TOKEN.lastIndex = 0;
-  while ((m = RE_TEMPLATE_TOKEN.exec(text))) {
-    addViolation(level, topic, line, 'token', `нераскрытый шаблон «${m[0]}»`, text);
-  }
 }
 
 function checkCyrillic(text, level, topic, line, label = 'кириллица в английской строке') {
   if (!text) return;
+  text = renderTokens(text);
   if (RE_CYRILLIC.test(text)) {
     const sample = text.match(/[А-Яа-яЁё][А-Яа-яЁё\s-]*/);
     addViolation(level, topic, line, 'cyrillic', `${label} («${(sample ? sample[0] : '').trim()}»)`, text);
@@ -270,6 +376,7 @@ function isWhitelistedCap(word, atSentenceStart) {
 
 function checkProperNamesInText(text, level, topic, line, opts = {}) {
   if (!text) return;
+  text = renderTokens(text);
   const isSpeaker = Boolean(opts.isSpeaker);
   if (isSpeaker) {
     const cleaned = text.replace(/[:：]/g, '').trim();
@@ -317,6 +424,7 @@ const RE_PRONOUN_IS_AGE = new RegExp(`\\b(?:he|she)(?:'s|\\s+is|\\s+was)\\s+(\\d
 
 function checkChildAgesInText(text, level, topic, line) {
   if (!text) return;
+  text = renderTokens(text);
   const sentences = text.split(/(?<=[.!?])\s+|\n+|,\s+(?=and\b)|;\s+/);
   let lastChildRole = null; // 'Alina' | 'Rafael' | 'daughter' | 'son'
 
@@ -422,12 +530,12 @@ function checkHtmlScreen(scr, lineOf) {
 
   const isBookOrCheat = id.startsWith('screen-book1') || id.startsWith('screen-cheat') || id === 'screen-about';
 
-  // 0. Заголовок темы h2.en (проверяем только на запрещённые слова/токены: в UI заголовках допустим русский)
+  // 0. Заголовок темы h2.en (проверяем только на запрещённые слова: в UI заголовках допустим русский)
   const h2M = html.match(/<h2 class="en">([\s\S]*?)<\/h2>/);
   if (h2M) {
     const h2Text = stripTags(h2M[1]);
     const h2Line = lineOf(pos + h2M.index);
-    checkForbiddenAndTokens(h2Text, level, topic, h2Line);
+    checkForbidden(h2Text, level, topic, h2Line);
   }
 
   // 1. Cast list в screen-world
@@ -436,7 +544,7 @@ function checkHtmlScreen(scr, lineOf) {
   while ((m = reCast.exec(html))) {
     const txt = stripTags(m[1]);
     const ln = lineOf(pos + m.index);
-    checkForbiddenAndTokens(txt, level, topic, ln);
+    checkForbidden(txt, level, topic, ln);
     checkCyrillic(txt, level, topic, ln, 'кириллица в карточке мира');
     checkProperNamesInText(txt, level, topic, ln);
     checkChildAgesInText(txt, level, topic, ln);
@@ -458,7 +566,7 @@ function checkHtmlScreen(scr, lineOf) {
     const lbl = getBlockLabel(m.index);
     const isExemptStory = isBookOrCheat || /Текст 2|Did you know|Текст 4|Бонус/i.test(lbl);
 
-    checkForbiddenAndTokens(txt, level, topic, ln);
+    checkForbidden(txt, level, topic, ln);
     checkCyrillic(txt, level, topic, ln, 'кириллица в storytext');
     if (!isExemptStory) {
       checkProperNamesInText(txt, level, topic, ln);
@@ -504,11 +612,11 @@ function checkHtmlScreen(scr, lineOf) {
       if (spM) {
         const speaker = stripTags(spM[1]);
         const body = stripTags(spM[2]);
-        checkForbiddenAndTokens(speaker, level, topic, ln);
+        checkForbidden(speaker, level, topic, ln);
         checkCyrillic(speaker, level, topic, ln, 'кириллица в имени спикера диалога');
         if (!isExemptDlg) checkProperNamesInText(speaker, level, topic, ln, { isSpeaker: true });
 
-        checkForbiddenAndTokens(body, level, topic, ln);
+        checkForbidden(body, level, topic, ln);
         checkCyrillic(body, level, topic, ln, 'кириллица в реплике диалога');
         if (!isExemptDlg && !isStage) {
           checkProperNamesInText(body, level, topic, ln);
@@ -516,7 +624,7 @@ function checkHtmlScreen(scr, lineOf) {
         }
       } else {
         const body = stripTags(rawLine);
-        checkForbiddenAndTokens(body, level, topic, ln);
+        checkForbidden(body, level, topic, ln);
         checkCyrillic(body, level, topic, ln, 'кириллица в реплике диалога');
         if (!isExemptDlg && !isStage) {
           checkProperNamesInText(body, level, topic, ln);
@@ -536,7 +644,7 @@ function checkHtmlScreen(scr, lineOf) {
       const enHtml = lm[1].replace(/<span class="ru">[\s\S]*?<\/span>/g, '');
       const enText = stripTags(enHtml);
       const ln = lineOf(exStart + lm.index);
-      checkForbiddenAndTokens(enText, level, topic, ln);
+      checkForbidden(enText, level, topic, ln);
       checkCyrillic(enText, level, topic, ln, 'кириллица в примере правила');
       checkChildAgesInText(enText, level, topic, ln);
     }
@@ -569,7 +677,7 @@ function checkHtmlScreen(scr, lineOf) {
         .replace(/Переведи[^:]*:/g, '')
     );
 
-    checkForbiddenAndTokens(qText, level, topic, ln);
+    checkForbidden(qText, level, topic, ln);
     checkCyrillic(cleanForCyr, level, topic, ln, 'кириллица в задании');
     checkChildAgesInText(qText, level, topic, ln);
   }
@@ -599,7 +707,7 @@ function checkSpScenes(html, lineOf) {
     const topic = `sp:${sc.id}`;
     const scLine = lineOf(scBaseOffset);
 
-    checkForbiddenAndTokens(sc.title, 'SP', topic, scLine);
+    checkForbidden(sc.title, 'SP', topic, scLine);
     checkCyrillic(sc.title, 'SP', topic, scLine, 'кириллица в заголовке SP_SCENES');
     checkProperNamesInText(sc.title, 'SP', topic, scLine);
 
@@ -621,7 +729,7 @@ function checkSpScenes(html, lineOf) {
             addViolation('SP', topic, stepLine, 'dialogue', `шаг ${idx + 1}: npc.en (${enLines} стр.) != npc.ru (${ruLines} стр.)`, st.npc.en);
           }
         }
-        checkForbiddenAndTokens(st.npc.en, 'SP', topic, stepLine);
+        checkForbidden(st.npc.en, 'SP', topic, stepLine);
         checkCyrillic(st.npc.en, 'SP', topic, stepLine, 'кириллица в npc.en');
         checkProperNamesInText(st.npc.en, 'SP', topic, stepLine);
         checkChildAgesInText(st.npc.en, 'SP', topic, stepLine);
@@ -638,7 +746,7 @@ function checkSpScenes(html, lineOf) {
       }
 
       if (st.answer) {
-        checkForbiddenAndTokens(st.answer, 'SP', topic, stepLine);
+        checkForbidden(st.answer, 'SP', topic, stepLine);
         checkCyrillic(st.answer, 'SP', topic, stepLine, 'кириллица в answer');
         checkProperNamesInText(st.answer, 'SP', topic, stepLine);
         checkChildAgesInText(st.answer, 'SP', topic, stepLine);
@@ -646,7 +754,7 @@ function checkSpScenes(html, lineOf) {
 
       (st.wrong || []).forEach((w) => {
         if (!w || !w.t) return;
-        checkForbiddenAndTokens(w.t, 'SP', topic, stepLine);
+        checkForbidden(w.t, 'SP', topic, stepLine);
         checkCyrillic(w.t, 'SP', topic, stepLine, 'кириллица в wrong.t');
         checkProperNamesInText(w.t, 'SP', topic, stepLine);
         checkChildAgesInText(w.t, 'SP', topic, stepLine);
@@ -678,7 +786,7 @@ function checkTkData(html, lineOf) {
     const topic = `tk:${u.id}`;
     const checkEn = (txt, label) => {
       if (!txt) return;
-      checkForbiddenAndTokens(txt, 'TK', topic, tkLine);
+      checkForbidden(txt, 'TK', topic, tkLine);
       checkCyrillic(txt, 'TK', topic, tkLine, label);
       checkProperNamesInText(txt, 'TK', topic, tkLine);
       checkChildAgesInText(txt, 'TK', topic, tkLine);
@@ -708,12 +816,12 @@ function checkTkData(html, lineOf) {
 
     (u.dlgs || []).forEach((d) => {
       if (d.a) {
-        checkForbiddenAndTokens(d.a, 'TK', topic, tkLine);
+        checkForbidden(d.a, 'TK', topic, tkLine);
         checkCyrillic(d.a, 'TK', topic, tkLine, 'кириллица в имени спикера TK dlgs.a');
         checkProperNamesInText(d.a, 'TK', topic, tkLine, { isSpeaker: true });
       }
       if (d.b) {
-        checkForbiddenAndTokens(d.b, 'TK', topic, tkLine);
+        checkForbidden(d.b, 'TK', topic, tkLine);
         checkCyrillic(d.b, 'TK', topic, tkLine, 'кириллица в имени спикера TK dlgs.b');
         checkProperNamesInText(d.b, 'TK', topic, tkLine, { isSpeaker: true });
       }
@@ -731,7 +839,8 @@ function checkTkData(html, lineOf) {
 /* ---------- Печать отчёта ---------- */
 
 function printReport(filterLevel) {
-  const levelOrder = ['A1', 'A2', 'B1', 'B2', 'TEST', 'WORLD', 'SP', 'TK'];
+  // OTHER — главная, книга, «О приложении», код вне SP_SCENES и TK_DATA
+  const levelOrder = ['A1', 'A2', 'B1', 'B2', 'TEST', 'WORLD', 'SP', 'TK', 'OTHER'];
   const byLevel = new Map();
   for (const v of violations) {
     if (!byLevel.has(v.level)) byLevel.set(v.level, []);
@@ -783,7 +892,7 @@ function printReport(filterLevel) {
   // Сводка по уровням и типам
   console.log('\n' + '='.repeat(64));
   console.log('Сводка нарушений по уровням:');
-  const countsByKind = { forbidden: 0, token: 0, cyrillic: 0, age: 0, dialogue: 0, parse: 0 };
+  const countsByKind = { forbidden: 0, name: 0, token: 0, cyrillic: 0, age: 0, dialogue: 0, parse: 0 };
   for (const lvl of levelOrder) {
     const items = byLevel.get(lvl) || [];
     if (!filterLevel || filterLevel === lvl) {
@@ -796,7 +905,7 @@ function printReport(filterLevel) {
       console.log(`  ${lvl.padEnd(6)}: ${String(items.length).padStart(3)}${detail ? ` (${detail})` : ''}`);
     }
   }
-  console.log(`Всего нарушений: ${violations.length} (forbidden=${countsByKind.forbidden}, cyrillic=${countsByKind.cyrillic}, age=${countsByKind.age}, dialogue=${countsByKind.dialogue}, token=${countsByKind.token})`);
+  console.log(`Всего нарушений: ${violations.length} (forbidden=${countsByKind.forbidden}, cyrillic=${countsByKind.cyrillic}, age=${countsByKind.age}, dialogue=${countsByKind.dialogue}, name=${countsByKind.name}, token=${countsByKind.token}, parse=${countsByKind.parse})`);
   console.log(`На проверку (незнакомые имена, warning-only): ${unknownNames.length}`);
 }
 
@@ -820,6 +929,22 @@ function main() {
   if (!level || level === 'TK') {
     checkTkData(html, lineOf);
   }
+
+  // Диапазоны данных в скриптах, чтобы --level относил находки к SP и TK
+  const range = (marker, endMarker, lvl) => {
+    const a = html.indexOf(marker);
+    const b = a === -1 ? -1 : html.indexOf(endMarker, a);
+    return b === -1 ? [] : [{ pos: a, end: b, level: lvl, topic: lvl.toLowerCase() }];
+  };
+  const ranges = [
+    ...screens,
+    ...range('var SP_SCENES = [', '\n  ];', 'SP'),
+    ...range('var TK_DATA = [', '\n', 'TK'),
+  ];
+  checkNameTokens(html, lineOf, (offset) => {
+    const r = ranges.find((x) => offset >= x.pos && offset < x.end) || { level: 'OTHER', topic: 'вне тем' };
+    return !level || r.level === level ? r : null;
+  });
 
   printReport(level);
   process.exit(violations.length > 0 ? 1 : 0);
