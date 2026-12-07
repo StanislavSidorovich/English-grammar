@@ -5,13 +5,17 @@
  *
  *     node tools/embed-images.js design/illustrations/embed-1.json [--dry-run]
  *
- * Манифест: { "images": [ { id, screen, anchor, alt, position?, caption? } ] }
+ * Манифест: { "images": [ { id, screen, anchor, alt, world?, position?, caption? } ] }
  *   id       — имя файла в assets/img/ (нужны <id>.webp и <id>-640.webp,
  *              их делает tools/compress-img.py);
  *   screen   — id темы без «screen-»; якорь ищется только внутри неё;
  *   anchor   — фрагмент ОДНОЙ строки index.html (берётся первое вхождение
  *              в теме); position — "after" (по умолчанию) или "before";
- *   alt      — по-английски.
+ *   alt      — по-английски; можно с токенами имён ({{hero}}, {{gdau}}…);
+ *   world    — "karolina" или "travel": якорь ищется только в блоках
+ *              reading-block этого мира (метки «Текст 1 · Из жизни» есть у
+ *              обоих), figure получает data-world. Без поля — первое
+ *              вхождение в теме, как раньше.
  * Не найден якорь — ошибка, файл не меняется. Повторный запуск дублей не даёт.
  * После вставки: добавь -640 в IMG_PRECACHE (sw.js), потом
  * node tools/stamp-version.js && node tools/check.js
@@ -37,6 +41,19 @@ function webpSize(file) {
   if (type === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
   return die(file + ': не webp');
 }
+const WORLDS = ['karolina', 'travel'];
+// мир reading-block, внутри которого лежит каждая строка темы (null — общий блок или вне блоков)
+function blockWorlds(list, from, to) {
+  const out = [];
+  let cur = null;
+  for (let i = from; i < to; i++) {
+    const open = list[i].match(/<div class="reading-block"[^>]*>/);
+    if (open) cur = (open[0].match(/data-world="(\w+)"/) || [])[1] || null;
+    else if (list[i].includes('class="pane ')) cur = null;
+    out[i] = cur;
+  }
+  return out;
+}
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const raw = fs.readFileSync(INDEX, 'utf8');
@@ -49,9 +66,10 @@ for (const e of JSON.parse(fs.readFileSync(manifest, 'utf8')).images) {
     if (!fs.existsSync(path.join(IMG_DIR, f))) die(e.id + ': нет файла assets/img/' + f);
   }
   if (!e.alt) die(e.id + ': пустой alt');
+  if (e.world && !WORLDS.includes(e.world)) die(e.id + ': неизвестный world «' + e.world + '»');
   const [w, h] = webpSize(path.join(IMG_DIR, e.id + '.webp'));
   const base = 'assets/img/' + e.id;
-  const figure = '<figure class="scene-img"><img src="' + base + '.webp" srcset="' + base + '-640.webp 640w, ' + base + '.webp ' + w +
+  const figure = '<figure class="scene-img"' + (e.world ? ' data-world="' + e.world + '"' : '') + '><img src="' + base + '.webp" srcset="' + base + '-640.webp 640w, ' + base + '.webp ' + w +
     'w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="' + w + '" height="' + h +
     '" alt="' + esc(e.alt) + '">' + (e.caption ? '<figcaption>' + esc(e.caption) + '</figcaption>' : '') + '</figure>';
 
@@ -64,11 +82,12 @@ for (const e of JSON.parse(fs.readFileSync(manifest, 'utf8')).images) {
     console.log('= ' + e.id + ': уже есть в screen-' + e.screen);
     continue;
   }
-  const at = lines.findIndex((l, i) => i > from && i < to && l.includes(e.anchor));
-  if (at < 0) die(e.id + ': якорь «' + e.anchor + '» не найден в screen-' + e.screen);
+  const inWorld = e.world ? blockWorlds(lines, from, to) : null;
+  const at = lines.findIndex((l, i) => i > from && i < to && l.includes(e.anchor) && (!inWorld || inWorld[i] === e.world));
+  if (at < 0) die(e.id + ': якорь «' + e.anchor + '» не найден в screen-' + e.screen + (e.world ? ' (мир ' + e.world + ')' : ''));
   lines.splice(e.position === 'before' ? at : at + 1, 0, figure);
   changed++;
-  console.log('+ ' + e.id + ': screen-' + e.screen + ', строка ' + (at + 2) + ', ' + w + '×' + h);
+  console.log('+ ' + e.id + ': screen-' + e.screen + (e.world ? ', мир ' + e.world : '') + ', строка ' + (at + 2) + ', ' + w + '×' + h);
 }
 
 if (changed && !DRY) fs.writeFileSync(INDEX, lines.join(EOL));
