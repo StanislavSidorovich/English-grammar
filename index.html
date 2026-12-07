@@ -1081,14 +1081,14 @@
   }
   @media (min-width:1200px){ .hero{column-gap:56px;} }
   /* K2: рядом с панелью на 1024–1279 двум колонкам тесно — демо под текстом. */
-  @media (min-width:1024px) and (max-width:1279px){
+  @media (min-width:1024px) and (max-width:1279px), (min-width:840px) and (max-width:1023px) and (orientation:landscape){
     #home .hero{grid-template-columns:minmax(0,1fr); grid-template-rows:auto;}
     #home .hero-main, #home .hero-side, #home .hero-demo{grid-column:1; grid-row:auto;}
     #home .hero-demo{max-width:520px;}
   }
 
-  /* ---------- K2b: НОУТБУК (≥1024) — узор, разделы-панели, «Сегодня» ---------- */
-  @media (min-width:1024px){
+  /* ---------- K2b: НОУТБУК и планшет-ландшафт — узор, разделы-панели, «Сегодня» ---------- */
+  @media (min-width:1024px), (min-width:840px) and (orientation:landscape){
     /* Узор — полупрозрачный --ink поверх --bg: едва заметен на любом цвете. */
     body{--dot:color-mix(in srgb, var(--ink) 15%, transparent); --rule:color-mix(in srgb, var(--ink) 7%, transparent);}
     body.dark{--dot:color-mix(in srgb, var(--ink) 10%, transparent); --rule:color-mix(in srgb, var(--ink) 6%, transparent);}
@@ -1161,14 +1161,14 @@
   }
 
   /* =====================================================================
-     K2 · КАРКАС НОУТБУКА (≥1024), по образцу «Жалғау».
-     Всё ниже живёт только в медиазапросах: на телефоне и планшете правила
-     не срабатывают, а то, что создаёт код (панель, крошка, колонка слов),
+     K2 · КАРКАС НОУТБУКА (≥1024) и планшета-ландшафта (≥840), по образцу
+     «Жалғау». Всё ниже живёт только в медиазапросах: на телефоне и планшете
+     в портрете правила не срабатывают, а то, что создаёт код (панель, крошка, колонка слов),
      скрыто строкой ниже. Панель строится из строк главной (renderSide) —
      здесь только вид.
      ===================================================================== */
   .side, .crumb, .words-col, .hero-start{display:none;}
-  @media (min-width:1024px){
+  @media (min-width:1024px), (min-width:840px) and (orientation:landscape){
     :root{--side-w:272px; --words-w:288px; --read-w:760px;}
     body{--side-bg:color-mix(in srgb, var(--bg) 94%, var(--ink)); --side-current:var(--accent-tint); padding-left:var(--side-w);}
     body.dark{--side-bg:color-mix(in srgb, var(--bg) 72%, #000);}
@@ -1258,6 +1258,62 @@
     body.has-update{padding-bottom:72px;}
   }
 
+  /* ---------- ПЛАНШЕТ ГОРИЗОНТАЛЬНО (840–1023; MatePad 10.4 — 860×439) ----------
+     Тот же каркас в две колонки: узкий список тем и урок. Высоты мало, поэтому
+     шапки ниже, а подвал панели прокручивается вместе со списком (placeFoot).
+     Колонки слов нет: слова темы — под уроком, открываются кнопкой. */
+  @media (min-width:840px) and (max-width:1023px) and (orientation:landscape){
+    :root{--side-w:220px;}
+    .side-head{padding:8px 10px 4px 14px;}
+    .side-brand span{display:none;}
+    .side-min .side-head{padding:8px 0 4px;}
+    .side-home, .stool{width:calc(100% - 12px); margin:1px 6px;}
+    .sblk{margin:0 6px 2px;}
+    .side-sec{padding:10px 14px 4px;}
+    .slvl{padding:6px 14px 2px;}
+    .side-scroll .side-foot{margin-top:10px; padding:10px 6px 2px;}
+    body:not(.side-min) .side-foot .foot-tools{gap:2px;}
+    body:not(.side-min) .side-foot .spill{min-width:32px; padding-left:7px; padding-right:7px;}
+    .side-min .side-scroll .side-foot{padding:10px 0 2px;}
+    .color-pop{max-height:calc(100vh - 16px); overflow-y:auto;}
+
+    #home .hero{max-width:none; padding:16px 24px 24px; text-align:left;}
+    #home .hero p, #home .hero-note{margin-left:0; margin-right:0; max-width:36em;}
+    #home .hero .progress-wrap, #home .hero .cefr-meter, #home .hero .continue-block,
+    #home .hero .review-block, #home .hero-demo{margin-left:0; margin-right:0;}
+
+    .topic-screen .topic-topbar{padding-top:4px;}
+    .topic-screen .crumb{padding:2px 0 0; font-size:0.66rem;}
+    .topic-screen .back-btn{padding-top:4px; padding-bottom:4px;}
+    .topic-screen .topic-header{padding-top:2px;}
+    .topic-screen .topic-header h2{font-size:1.08rem;}
+    .topic-screen .topic-subtitle{margin-top:1px; font-size:0.8rem;}
+    .topic-screen .subnav{margin-top:2px; padding-top:0;}
+    .topic-screen .subnav-btn{padding:8px 2px 6px;}
+    .topic-screen .pane.active{width:calc(100% - 16px); margin-top:8px; margin-bottom:12px;}
+
+    body.has-words .words-col{display:block; width:calc(100% - 16px); max-width:760px; margin:0 auto 16px;
+      background:var(--card); color:var(--ink); border-radius:var(--r-lg); padding:6px 16px; box-shadow:0 1px 3px rgba(28,36,48,0.06);}
+    .words-col .wc-head{align-items:center;}
+    .words-col .wc-toggle{display:inline-block; min-height:36px; padding:0 4px;}
+    .words-col:not(.show) .wc-words{display:none;}
+    .words-col .wc-words{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px; padding-bottom:6px;}
+    .words-col .wc-group, .words-col .wc-note{grid-column:1/-1;}
+  }
+
+  /* ---------- слова темы: вид списка (колонка ≥1280 и блок на планшете) ---------- */
+  @media (min-width:1280px), (min-width:840px) and (max-width:1023px) and (orientation:landscape){
+    .wc-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-family:var(--font-en); font-size:0.7rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted);}
+    .wc-toggle{display:none; background:none; border:none; padding:0; color:var(--accent-ink); font-family:var(--font-ru); font-size:0.8rem; font-weight:700; letter-spacing:0; text-transform:none; cursor:pointer;}
+    .wc-group{font-size:0.74rem; font-weight:700; color:var(--muted); margin:14px 0 2px;}
+    .wc-row{display:flex; align-items:flex-start; gap:10px; padding:6px 0; border-bottom:1px solid var(--line);}
+    .wc-say{width:28px; height:28px; flex:none; border-radius:50%; border:none; background:var(--accent-tint); color:var(--accent-ink); display:grid; place-items:center; cursor:pointer; padding:0;}
+    .wc-say .ic{width:15px; height:15px;}
+    .wc-en{display:block; font-family:var(--font-en); font-weight:800; font-size:0.9rem; line-height:1.3;}
+    .wc-ru{display:block; font-size:0.78rem; color:var(--muted); line-height:1.35;}
+    .wc-note{font-size:0.7rem; color:var(--muted); margin-top:10px;}
+  }
+
   /* ---------- колонка слов темы (≥1280) ---------- */
   @media (min-width:1280px){
     body.has-words{
@@ -1267,17 +1323,8 @@
     body.has-words .words-col{display:flex; flex-direction:column; position:fixed; top:16px; right:var(--words-gap); width:var(--words-w);
       max-height:calc(100vh - 32px); overflow-y:auto; scrollbar-width:thin; z-index:30;
       background:var(--card); border-radius:var(--r-lg); padding:14px 16px; box-shadow:0 1px 3px rgba(28,36,48,0.06);}
-    .wc-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-family:var(--font-en); font-size:0.7rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted);}
-    .wc-toggle{display:none; background:none; border:none; padding:0; color:var(--accent-ink); font-family:var(--font-ru); font-size:0.8rem; font-weight:700; letter-spacing:0; text-transform:none; cursor:pointer;}
     .words-col.on-quiz .wc-toggle{display:inline;}
     .words-col.on-quiz:not(.show) .wc-words{display:none;}
-    .wc-group{font-size:0.74rem; font-weight:700; color:var(--muted); margin:14px 0 2px;}
-    .wc-row{display:flex; align-items:flex-start; gap:10px; padding:6px 0; border-bottom:1px solid var(--line);}
-    .wc-say{width:28px; height:28px; flex:none; border-radius:50%; border:none; background:var(--accent-tint); color:var(--accent-ink); display:grid; place-items:center; cursor:pointer; padding:0;}
-    .wc-say .ic{width:15px; height:15px;}
-    .wc-en{display:block; font-family:var(--font-en); font-weight:800; font-size:0.9rem; line-height:1.3;}
-    .wc-ru{display:block; font-size:0.78rem; color:var(--muted); line-height:1.35;}
-    .wc-note{font-size:0.7rem; color:var(--muted); margin-top:10px;}
   }
 </style>
 </head>
@@ -7771,7 +7818,9 @@
   /* ---------- K2b: скорость речи, цвет и узор фона ---------- */
   var SLOW_KEY = "egSpeechSlowV1", COLORS_KEY = "egColorsV1", BGP_KEY = "egBgPatV1";
   var BGP_LIST = [["dots", "Точки"], ["lines", "Линейка"], ["grid", "Клетка"], ["solid", "Сплошной"]];
-  var laptopMq = window.matchMedia("(min-width:1024px)");
+  // каркас с боковой панелью: ноутбук и планшет-ландшафт; tabletMq — только планшет
+  var laptopMq = window.matchMedia("(min-width:1024px), (min-width:840px) and (orientation:landscape)");
+  var tabletMq = window.matchMedia("(min-width:840px) and (max-width:1023px) and (orientation:landscape)");
   function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
   function speechRate(r){ r = r || 0.95; return lsGet(SLOW_KEY) === "1" ? r * 0.75 : r; }
@@ -11011,7 +11060,7 @@
     if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", tkOnVoices);
   }
 
-  /* ================= K2: НОУТБУК (≥1024) =================
+  /* ================= K2: НОУТБУК (≥1024) и планшет-ландшафт =================
      Левая панель, крошка, колонка слов и клавиши. Всё собирается из того,
      что уже есть в разметке (строки главной, BLOCKS, тексты тем), — своих
      списков тем и слов здесь нет, поэтому правка текстов (миры, шаг W)
@@ -11173,9 +11222,12 @@
     }
   }
 
-  // подвал: на ноутбуке — в панели, ниже 1024 — на своём месте внизу главной
+  // подвал: с боковой панелью — в ней, на телефоне — на своём месте внизу главной.
+  // На планшете панель низкая: подвал едет внутрь прокрутки списка.
   function placeFoot(){
     var home = document.querySelector(".site-foot"), side = sideEl.querySelector(".side-foot");
+    var box = tabletMq.matches ? sideEl.querySelector(".side-scroll") : sideEl;
+    if(side.parentNode !== box) box.appendChild(side);
     var to = laptopMq.matches ? side : home;
     var tools = document.querySelector(".foot-tools"), meta = document.querySelector(".foot-meta");
     if(tools.parentNode !== to){ to.appendChild(tools); to.appendChild(meta); }
@@ -11267,8 +11319,11 @@
   // на «Заданиях» слова свёрнуты, чтобы не подсказывали
   function syncWordsPane(){
     if(!wordsEl) return;
-    var quiz = !!document.querySelector(".topic-screen.active .pane-quiz.active");
-    if(!quiz) wordsEl.classList.remove("show");
+    var pane = document.querySelector(".topic-screen.active .pane.active");
+    var quiz = !!pane && pane.classList.contains("pane-quiz");
+    // сменили вкладку или тему — список снова свёрнут
+    var key = (wordsEl.dataset.screen || "") + " " + (pane ? pane.className : "");
+    if(wordsEl.dataset.pane !== key){ wordsEl.dataset.pane = key; wordsEl.classList.remove("show"); }
     wordsEl.classList.toggle("on-quiz", quiz);
     var t = wordsEl.querySelector(".wc-toggle");
     if(t){
@@ -11305,7 +11360,9 @@
     if(e.target.closest(".wc-toggle")){ wordsEl.classList.toggle("show"); syncWordsPane(); }
   });
   placeFoot();
-  if(laptopMq.addEventListener) laptopMq.addEventListener("change", function(){ placeFoot(); updateShell(); });
+  [laptopMq, tabletMq].forEach(function(mq){
+    if(mq.addEventListener) mq.addEventListener("change", function(){ placeFoot(); applyColors(); updateShell(); });
+  });
 
   // клавиши — только на ноутбуке: Ctrl+\ панель, ←/→ вкладки, Enter проверить
   document.addEventListener("keydown", function(e){
@@ -11351,7 +11408,7 @@
 
 <script>
 /* Версию пишет tools/stamp-version.js — руками не править. */
-var APP_VERSION = "2026-12-07.14";
+var APP_VERSION = "2026-12-07.15";
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
