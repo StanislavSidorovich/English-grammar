@@ -74,13 +74,16 @@
 | 12 | some / any | `mom-a1-someany.png` | `granddaughter.jpeg`, P1 |
 | 13 | past of be | `mom-a1-pastbe.png` | `granddaughter.jpeg`, C4, P2 |
 
-**Решить хозяину:**
+**Решено хозяином (07.12):**
 
-- **Машина героини** в каноне мамы не описана (у Karolina — светло-серый
-  универсал). Предложение: **компактный городской кроссовер тёмно-вишнёвого
-  цвета** [предл.]. Другой тип или цвет — поправить в C5 до генерации.
-- **Платье внучки** на концерт (от внучки Веры) — сливовое бархатное
-  [предл.].
+- **Машина героини** — новый среднеразмерный кроссовер цвета «мокрый
+  асфальт» (тёмно-серый металлик), силуэт — как у кроссовера, на который она,
+  скорее всего, пересядет. Марку и значки не рисуем. Запас, если пересадка
+  не случится: старый чёрный внедорожник середины 2000-х — тогда переделать
+  только C5.
+- **Платье внучки** на концерт (от внучки Веры) — сливовое бархатное с белым
+  воротничком: принято.
+- **Ярмарка** — фрукты и овощи с прилавков; лист P4 так и описан.
 - Где Вера в A1 за рулём, а где героиня: в тексте темы 4 на строительный
   рынок едут **на машине героини**, на ярмарку — на машине Веры. Машина
   Веры в A1 в кадр не попадает, листа для неё нет.
@@ -190,7 +193,7 @@ In the top-right corner: a large head-and-shoulders portrait, three-quarter view
 
 ---
 
-## C5. CAR-MOM — машина героини [предл.]
+## C5. CAR-MOM — машина героини: кроссовер «мокрый асфальт»
 
 - **Файл:** `car-mom.png`, 3:2.
 - **Приложить:** только образец стиля.
@@ -200,7 +203,7 @@ STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark
 
 Vehicle reference sheet, aspect ratio 3:2 landscape. The attached image is a style reference only: take only the drawing style from it; there are no people on this sheet.
 
-THE HEROINE'S CAR — a modern compact five-door city crossover, rounded friendly shape, dark cherry-red metallic paint, black roof rails, silver-grey alloy wheels, slightly tinted windows. No brand, no emblems, no badges, no licence plates (the plate places are simply empty and smooth).
+THE HEROINE'S CAR — a new mid-size five-door crossover SUV with a sporty, sharp-edged modern shape: a large dark grille, slim LED headlights, a sloping roofline, a slightly raised body, black roof rails, large two-tone alloy wheels, tinted rear windows. Paint: dark grey metallic, the colour of wet asphalt, with a soft sheen. No brand, no emblems, no badges, no licence plates (the plate places are simply empty and smooth).
 
 On a plain warm off-white background with soft floor shadows, no scenery, no names, no labels. The same car, four views:
 1. Front three-quarter view.
@@ -290,7 +293,7 @@ STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark
 
 Location reference sheet, aspect ratio 3:2 landscape, one wide view, no main characters, only a few small distant strangers. The attached image is a style reference only: take only the drawing style and palette from it, not the content.
 
-A WEEKEND FOOD FAIR in Almaty on a sunny Saturday morning in autumn: an open-air market on a big paved square; two long rows of simple stalls under striped awnings in sage, amber and raspberry (blank, no writing); crates of red and yellow apples, sacks of potatoes, onions, pumpkins, carrots in boxes, jars of honey without labels, piles of tomatoes; farmers' small trucks parked behind the stalls with their backs open; yellow poplars around the square and the snowy mountains behind.
+A WEEKEND FOOD FAIR in Almaty on a sunny Saturday morning in autumn: an open-air market on a big paved square; two long rows of simple stalls under striped awnings in sage, amber and raspberry (blank, no writing); crates of red and yellow apples, sacks of potatoes, onions, pumpkins, carrots, cabbages and beetroot in boxes, piles of tomatoes, cucumbers and peppers, bunches of greens, pears, grapes and persimmons, jars of honey without labels; farmers' small trucks parked behind the stalls with their backs open; yellow poplars around the square and the snowy mountains behind.
 ```
 
 ---
@@ -395,7 +398,7 @@ Joyful, proud, "a kitchen from a magazine" mood. Aspect ratio 4:3 landscape. No 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: Almaty, Kazakhstan, in autumn — the snowy peaks of the Trans-Ili Alatau visible behind the city, poplars in yellow and orange. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, writing on boxes or licence plates; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
 
-Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: THE HEROINE (a woman in her late fifties with straight medium chestnut-brown hair just below the shoulders; images 1 and 2 — her face sheet and her wardrobe sheet); VERA (her neighbour, about 66, short silver-white hair, slim and sporty; image 3). Image 4 is the sheet of the heroine's car: a dark cherry-red compact crossover with no badges and no licence plates — draw exactly this car. Keep every face, hair colour, age and body exactly as on the sheets. The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content; the woman on it is NOT in this scene. Only these characters appear; all other people are small strangers.
+Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: THE HEROINE (a woman in her late fifties with straight medium chestnut-brown hair just below the shoulders; images 1 and 2 — her face sheet and her wardrobe sheet); VERA (her neighbour, about 66, short silver-white hair, slim and sporty; image 3). Image 4 is the sheet of the heroine's car: a dark grey metallic ("wet asphalt") mid-size crossover with no badges and no licence plates — draw exactly this car. Keep every face, hair colour, age and body exactly as on the sheets. The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content; the woman on it is NOT in this scene. Only these characters appear; all other people are small strangers.
 
 The car park of a big building market in Almaty on a sunny October afternoon. CAMERA: at eye level, a little behind and to the side of the car, so we see the open boot and both women.
 
@@ -406,7 +409,7 @@ The car park of a big building market in Almaty on a sunny October afternoon. CA
 Funny, lively friendship mood. Aspect ratio 4:3 landscape. No text, no signs with writing, no licence plates, no logos.
 ```
 
-- **alt:** `At a building market, Vera happily carries two lamps to a red car while a tired {{hero}} pushes long shelf boxes into the open boot; poplars and mountains behind`
+- **alt:** `At a building market, Vera happily carries two lamps to a dark grey car while a tired {{hero}} pushes long shelf boxes into the open boot; poplars and mountains behind`
 
 ---
 
@@ -722,7 +725,7 @@ Magical, glowing, unforgettable mood. Aspect ratio 4:3 landscape. No text, no se
    "world": "travel",
    "screen": "a1-plurals",
    "anchor": "Текст 1 · Из жизни",
-   "alt": "At a building market, Vera happily carries two lamps to a red car while a tired {{hero}} pushes long shelf boxes into the open boot; poplars and mountains behind"
+   "alt": "At a building market, Vera happily carries two lamps to a dark grey car while a tired {{hero}} pushes long shelf boxes into the open boot; poplars and mountains behind"
   },
   {
    "id": "mom-a1-pronouns",
