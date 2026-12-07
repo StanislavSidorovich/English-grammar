@@ -107,7 +107,8 @@ console.log('4. версия');
 /* 5. токены имени: опечатка в токене показала бы ученице фигурные скобки */
 const tokens = [...html.matchAll(/\{\{[^{}\n]*\}\}/g)];
 tokens.forEach((t) => {
-  if (!/^\{\{(spell|surname(\.и)?|(hero|daughter|son)(\.[ирдвтп])?)\}\}$/.test(t[0])) fail(`токен ${t[0]} в строке ${lineOf(t.index)} неизвестен`);
+  // семья мира Karolina (daughter, son) и мира travel (design/world-mom/plan.md §7)
+  if (!/^\{\{(spell|surname(\.и)?|(hero|daughter|son|son1|son2|dil|dau|gdau|gson|cous1|cous2)(\.[ирдвтп])?)\}\}$/.test(t[0])) fail(`токен ${t[0]} в строке ${lineOf(t.index)} неизвестен`);
 });
 console.log(`5. токены имени: ${tokens.length}`);
 

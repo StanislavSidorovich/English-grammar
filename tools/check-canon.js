@@ -49,7 +49,8 @@ const HTML_PATH = path.join(ROOT, 'index.html');
 //   en    — значение токена без падежа ({{hero}}); оно же «живое имя»;
 //   ru    — русские формы по порядку «и р д в т п»; сколько форм дано, столько
 //           падежных токенов разрешено ({{surname.и}} — только именительный);
-//   also  — формы, которые токеном не пишутся, но живым именем считаются.
+//   also  — формы, которые токеном не пишутся, но живым именем считаются;
+//   not   — формы, совпадающие с обычным словом («Любой»): живым именем не считаются.
 // Тот же список должен быть в HERO_TOKEN (index.html) и в tools/check.js.
 const NAME_TOKENS = {
   hero: { en: 'Karolina', ru: 'Каролина Каролины Каролине Каролину Каролиной Каролине' },
@@ -57,13 +58,21 @@ const NAME_TOKENS = {
   spell: { en: 'S-O-K-O-L-O-V-A' },
   daughter: { en: 'Alina', ru: 'Алина Алины Алине Алину Алиной Алине' },
   son: { en: 'Rafael', ru: 'Рафаэль Рафаэля Рафаэлю Рафаэля Рафаэлем Рафаэле' },
+  // мир travel: публичные условные имена (design/world-mom/plan.md §7)
+  son1: { en: 'Mark', ru: 'Марк Марка Марку Марка Марком Марке' },
+  son2: { en: 'Anton', ru: 'Антон Антона Антону Антона Антоном Антоне' },
+  dil: { en: 'Polina', ru: 'Полина Полины Полине Полину Полиной Полине' },
+  dau: { en: 'Sonya', ru: 'Соня Сони Соне Соню Соней Соне' },
+  gdau: { en: 'Amira', ru: 'Амира Амиры Амире Амиру Амирой Амире' },
+  gson: { en: 'Leo', ru: 'Лео Лео Лео Лео Лео Лео' },
+  cous1: { en: 'Lyuba', ru: 'Люба Любы Любе Любу Любой Любе', not: 'Любой' },
+  cous2: { en: 'Nadya', ru: 'Надя Нади Наде Надю Надей Наде' },
 };
 const CASES = 'ирдвтп';
 
 // Где имена объявлены, а не написаны в тексте: от начала до конца (включительно)
 const NAME_DEFINITIONS = [
-  ['var HERO_DEFAULT =', '\n'],
-  ['var KIDS = {', '\n  };'],
+  ['var WORLDS = {', '\n  };'],   // канон обоих миров: героини и семьи (index.html, «МИРЫ»)
 ];
 
 // 1. Запрещённые слова в английских строках (легко расширять)
@@ -331,7 +340,7 @@ function checkNameTokens(html, lineOf, locate) {
     for (const m of rest.matchAll(latin)) {
       report(m.index, 'name', `живое имя «${m[0]}» вместо {{${base}}}`);
     }
-    const ruForms = [...new Set([...words(t.ru), ...words(t.also)])];
+    const ruForms = [...new Set([...words(t.ru), ...words(t.also)])].filter((w) => !words(t.not).includes(w));
     if (!ruForms.length) continue;
     const cyr = new RegExp(`(?<![А-Яа-яЁё])(?:${ruForms.join('|')})(?![А-Яа-яЁё])`, 'g');
     for (const m of rest.matchAll(cyr)) {

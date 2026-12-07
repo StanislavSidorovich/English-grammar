@@ -1055,6 +1055,15 @@
   .hero-acts button{min-height:42px; padding:9px 22px; border-radius:var(--r-sm); font:inherit; font-weight:700; cursor:pointer;}
   .hero-go{background:var(--accent); color:#fff; border:1.5px solid var(--accent);}
   .hero-cancel{background:transparent; color:var(--muted); border:1.5px solid var(--line-strong);}
+  /* ---------- миры: выбор и заглушка «скоро» ---------- */
+  .world-pick{display:grid; gap:10px;}
+  .world-opt{display:block; width:100%; text-align:left; padding:14px 16px; border:1.5px solid var(--line-strong); border-radius:var(--radius);
+    background:var(--bg); color:var(--ink); font:inherit; cursor:pointer;}
+  .world-opt:hover{border-color:var(--accent);}
+  .world-opt.on{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset;}
+  .world-opt b{display:block; font-family:var(--font-en); font-weight:800; font-size:1.02rem; margin-bottom:4px;}
+  .world-opt span{display:block; font-size:0.85rem; color:var(--muted); line-height:1.45;}
+  .world-soon{margin:0; padding:14px 16px; border:1.5px dashed var(--line-strong); border-radius:var(--radius); color:var(--muted); font-size:0.9rem;}
 
   /* ---------- K2b: версия и плашка «Обновить» (на телефоне тоже) ---------- */
   .app-meta{font-size:0.85rem; color:var(--muted); margin:10px 0 6px;}
@@ -1224,6 +1233,7 @@
     .side-foot{border-top:1px solid var(--line); padding:10px 14px 12px;}
     .side-foot .foot-tools{justify-content:flex-start; gap:4px;}
     .side-foot .spill[data-foot="speed"]{padding:6px 8px;}
+    .side-foot [data-foot="world"]{display:none;}   /* в узкой панели не помещается; смена мира — в «О приложении» */
     .side-foot .spill{min-height:34px; min-width:34px; padding:5px 10px;}
     .side-foot .spill .ic{width:15px; height:15px;}
     .side-foot .foot-reset{padding:4px 0; font-size:0.72rem; flex-basis:100%; text-align:left;}
@@ -1399,9 +1409,12 @@
   <p class="hero-note" id="totalTimeNote"></p>
   <button type="button" class="btn btn-go hero-start" data-open="a1-tobe">Начать с темы 1.1 →</button>
   <button type="button" class="about-link" data-open="about">О приложении: что внутри и как заниматься эффективно →</button>
-  <button type="button" class="world-card" data-open="world">
+  <button type="button" class="world-card" data-open="world" data-world="karolina">
     <img src="assets/img/world-map-640.webp" width="640" height="357" alt="" decoding="async">
     <span><b>{{hero}}'s world</b><small>Мир {{hero.р}}: кто есть кто и карта мест из текстов →</small></span>
+  </button>
+  <button type="button" class="world-card" data-open="world" data-world="travel">
+    <span><b>{{hero}}'s world</b><small>Мир {{hero.р}}: дом в Алматы, дети в Европе →</small></span>
   </button>
  </div>
  <div class="hero-side">
@@ -1902,6 +1915,7 @@
       <button type="button" class="spill icon laptop-only" data-foot="colors" title="Цвет и узор фона" aria-label="Цвет и узор фона"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></button>
       <button type="button" class="spill icon" data-foot="theme" title="Тёмная тема" aria-label="Тёмная тема"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
       <button type="button" class="spill icon" data-foot="hero" title="Имя героини" aria-label="Имя героини"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></button>
+      <button type="button" class="spill icon" data-foot="world" title="Мир курса" aria-label="Мир курса"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></button>
       <button id="resetBtn" type="button" class="foot-reset">Сбросить прогресс</button>
     </div>
     <div class="foot-meta">Версия <span class="app-ver"></span> · Создано: <a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener">Станислав Сидорович</a></div>
@@ -1909,16 +1923,21 @@
 </main>
 </div>
 
-<!-- ============ KAROLINA'S WORLD ============
-     Экран без data-tense: в счётчик тем не входит. Метки карты — PLACES в JS. -->
+<!-- ============ ЭКРАН МИРА ============
+     Экран без data-tense: в счётчик тем не входит. Метки карты — PLACES в JS.
+     Свой блок у каждого мира: data-world (см. «МИРЫ» в главном скрипте). -->
 <div class="screen topic-screen a1" id="screen-world">
   <div class="topic-topbar"><button type="button" class="back-btn" data-back>← Все темы</button></div>
   <div class="topic-header">
     <span class="marker" style="background:var(--a1)"></span>
     <h2 class="en">{{hero}}'s world</h2>
   </div>
-  <div class="topic-subtitle">Мир {{hero.р}}: одни и те же люди и места в Алматы.</div>
-  <div class="pane active">
+  <div class="topic-subtitle" data-world="karolina">Мир {{hero.р}}: одни и те же люди и места в Алматы.</div>
+  <div class="topic-subtitle" data-world="travel">Мир {{hero.р}}: дом в Алматы, дети в Европе.</div>
+  <div class="pane active" data-world="travel">
+    <p class="world-soon">Листы героев и карта этого мира скоро появятся.</p>
+  </div>
+  <div class="pane active" data-world="karolina">
     <div class="reading-block">
       <div class="text-label">Who is who · кто есть кто</div>
       <figure class="scene-img"><img src="assets/img/cast-karolina.webp" srcset="assets/img/cast-karolina-640.webp 640w, assets/img/cast-karolina.webp 1600w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1600" height="1073" alt="Character sheet of {{hero}}: in a green work jacket, in a lilac jumper, in sportswear with a gym bag, and a close-up of her face"></figure>
@@ -2026,6 +2045,7 @@
     <div class="tip">Если что-то непонятно или нашлась ошибка — просто продолжай пользоваться: приложение растёт по одной теме за раз, и обратная связь всегда учитывается в следующем спринте.</div>
     <p style="font-size:0.82rem; color:var(--muted); margin-top:20px;">Сделано <a href="https://www.linkedin.com/in/stanislavsidorovich" target="_blank" rel="noopener" style="color:var(--tint-ink, var(--b1-ink)); font-weight:700; text-decoration:none;">Stanislav Sidorovich</a> · Алматы · <span class="en">2026</span></p>
     <p class="app-meta">Героиня курса: <b class="en">{{hero}} {{surname}}</b> · <button type="button" data-foot="hero">Изменить имя</button></p>
+    <p class="app-meta">Мир курса: <b class="world-name"></b> · <button type="button" data-foot="world">Сменить мир</button></p>
     <p class="app-meta">Версия <span class="app-ver"></span> · <button type="button" id="updCheck">Проверить обновления</button><span id="updStatus" role="status"></span></p>
   </div>
 </div>
@@ -2263,7 +2283,7 @@
 <div class="trap"><b>you — всегда are, даже про одного человека:</b> в русском «ты» — единственное число, и хочется сказать <span class="en">you is</span>. Но в английском <span class="en">you</span> грамматически ведёт себя как «they» — всегда <span class="en">are</span>, один человек перед тобой или несколько. <span class="en">Are you ready?</span> — и одному коллеге, и всей команде.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">Hello! My name is {{hero}}, and I am a key account manager at Avena Pharma. I am thirty-nine years old, and I am from Almaty. My children are wonderful — my daughter {{daughter}} is sixteen, and my son {{son}} is eight. My job is busy, but it is also interesting. On weekends, I am usually more relaxed. My favorite hobbies are swimming and hiking in the mountains. Life is good, even when it's busy.</p>
@@ -2273,7 +2293,7 @@
 </div>
 </div><div class="reading-block">
 <div class="text-label">Текст 2 · Did you know? · Города — факты о Дубае</div>
-<p class="story-frame">{{hero.и}} летала туда на конференцию.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} летала туда на конференцию.</p>
 <div class="mini-text">
 <p class="storytext">Dubai is a city in the United Arab Emirates. It is famous for its tall buildings, and the Burj Khalifa is the tallest building in the world. The weather there is very hot in summer, but winters are mild and pleasant. Many people from different countries live and work in the city — some are engineers, some are teachers, and some are business owners. The airport is one of the busiest in the world, and shopping malls are everywhere. Dubai is also a popular place for tourists who are interested in modern architecture.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2281,7 +2301,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность is/are, что в сказке про поросят, но на фактах о Дубае — is для единственного числа (город, здание, аэропорт), are для множественного (зимы, люди, центры).</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — знакомство на конференции</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -2298,7 +2318,7 @@
 </div>
   <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — «Три поросёнка» (та же грамматика в сказочной подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">Once upon a time, there are three little pigs. The first pig is lazy, and his house is made of straw. The second pig is a little smarter, and his house is made of sticks. The third pig is the wisest — his house is made of bricks, and it is very strong. One day, a hungry wolf is near the village. He is big, and his teeth are sharp. The first two pigs are not worried at all. Only the third pig is careful, and that decision is very important later.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2363,9 +2383,9 @@
 <div class="trap"><b>got без have/has — ошибка:</b> <span class="en">got</span> сам по себе не работает как «иметь» — нужен <span class="en">have</span> или <span class="en">has</span> перед ним. Неверно: <span class="en">She got a meeting</span>. Верно: <span class="en">She has got a meeting</span>. И в вопросе не добавляется отдельное <span class="en">do</span> — вопрос строится прямо через <span class="en">Have/Has</span>: <span class="en">Have you got time?</span>, а не <span class="en">Do you have got time?</span>.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
-<figure class="scene-img"><img src="assets/img/scene-football.webp" srcset="assets/img/scene-football-640.webp 640w, assets/img/scene-football.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="Boys play football on a pitch in autumn; {{son}} in a green shirt runs after the ball while {{hero}} waves from the side line; poplars and snowy mountains behind"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-football.webp" srcset="assets/img/scene-football-640.webp 640w, assets/img/scene-football.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="Boys play football on a pitch in autumn; {{son}} in a green shirt runs after the ball while {{hero}} waves from the side line; poplars and snowy mountains behind"></figure>
 <div class="mini-text">
 <p class="storytext">I have got a lot to do this week. I have got three client visits and two reports to finish. My son {{son}} has got football training on Tuesday, and my daughter {{daughter}} has got an exam on Monday. We haven't got much free time these days, but we always find a moment for dinner together. My sister Natasha has got a day off on Friday, and she always helps with the kids. That helps a lot. Have you got a busy week too?</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2381,7 +2401,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность have/has got, что в диалоге с волком, но в рассказе про переезд в Лиссабон — обычная разговорная форма обладания.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — в аптеке, перед встречей</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -2398,7 +2418,7 @@
 </div>
   <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — «Красная Шапочка» (та же грамматика в сказочной подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">Little Red Riding Hood looks at her grandmother carefully. "Grandmother, you have got such big eyes!" she says. "All the better to see you with, my dear," says the wolf. "Grandmother, you have got such big ears!" "All the better to hear you with!" "Grandmother, you have got such big teeth!" "All the better to eat you with!" the wolf shouts, and he jumps out of the bed.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2456,7 +2476,7 @@
 <div class="trap"><b>без артикля — тоже правильно:</b> с неисчисляемыми и множественным числом «в общем смысле» артикль не нужен вообще. <span class="en">I like coffee</span> (кофе вообще, не конкретная чашка), <span class="en">I need new laptops</span> (ноутбуки в целом). Добавлять <span class="en">a</span> перед неисчисляемым (<span class="en">a coffee</span> в смысле «кофе-напиток вообще») — частая ошибка, хотя <span class="en">a coffee</span> «одна чашка» в кафе — нормально.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">I work for a big pharma company, Avena Pharma. The company has an office in Almaty and a warehouse near the airport. Every week, I visit a new client or an important partner. Yesterday, I met a doctor who works at the city hospital. The doctor asked me a lot of questions about a new medicine. I gave her the information she needed, and she was very happy with the answer.</p>
@@ -2473,7 +2493,7 @@
 <p class="why-note"><b>Почему так:</b> Тот же принцип a/an/the, что и в сказке: a/an — когда предмет упоминается впервые (a country, an engineer), the — когда речь о чём-то уже известном или единственном в своём роде (the electricity, the system).</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — в кофейне</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -2490,7 +2510,7 @@
 </div>
   <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — «Лиса и виноград» (та же грамматика в сказочной подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">A hungry fox is walking through a garden. He sees a bunch of grapes hanging from a vine. The grapes look sweet and juicy, and the fox wants them very much. He jumps once, but the grapes are too high. He jumps again, but he still can't reach them. After a few tries, the tired fox gives up. "The grapes are probably sour anyway," he says, and he walks away.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2548,7 +2568,7 @@
 <div class="trap"><b>-y → -ies работает не всегда:</b> если перед «y» согласная — меняем на <span class="en">-ies</span> (<span class="en">city → cities</span>). Но если перед «y» гласная — просто добавляем <span class="en">-s</span>, буква не меняется: <span class="en">day → days</span>, не <span class="en">daies</span>. Проверка простая: посмотри на букву прямо перед «y».</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">I have two children, three important clients this month, and many emails to answer every day. My son {{son}} collects small toy cars, and he has more than fifty cars in his room. My daughter {{daughter}} has many books on her shelf — she reads two or three books every month. We have two pets too: a cat and a dog. On weekends, we sometimes visit our friends' houses, and their children play with mine for hours. Life with kids means a lot of shoes by the door and many questions every day!</p>
@@ -2565,9 +2585,9 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность форм множественного числа, что в сказке про поросят, но на реальных фактах о музеях — обычные -s/-es и неправильные формы (children, mice, geese, people) вперемешку.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — в супермаркете</div>
-<figure class="scene-img"><img src="assets/img/scene-supermarket.webp" srcset="assets/img/scene-supermarket-640.webp 640w, assets/img/scene-supermarket.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="In a supermarket, {{hero}} with a trolley holds two tomatoes and {{daughter}} fills a paper bag at the vegetable stand"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-supermarket.webp" srcset="assets/img/scene-supermarket-640.webp 640w, assets/img/scene-supermarket.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="In a supermarket, {{hero}} with a trolley holds two tomatoes and {{daughter}} fills a paper bag at the vegetable stand"></figure>
 <div class="mini-text">
 <div class="dialogue">
 <p class="dline"><span class="speaker">{{hero}}:</span> Do we need any more boxes of tea?</p>
@@ -2582,7 +2602,7 @@
 </div>
   <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — «Три поросёнка» (та же грамматика в сказочной подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">Three little pigs leave their mother's house to build their own homes. They collect different materials: straw, sticks, and bricks. Soon, three small houses stand in a row near the forest. One day, a hungry wolf appears near the houses — and he has very big teeth! He blows down the houses made of straw and sticks easily. Only the house made of bricks survives, because bricks are much stronger than sticks or straw.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2639,7 +2659,7 @@
 <div class="trap"><b>its — для предметов, даже если в русском у слова «свой» род:</b> в русском «стол» мужского рода, «дверь» женского, и хочется сказать <span class="en">his table</span> или <span class="en">her door</span> по аналогии. В английском у предметов и животных без пола — только <span class="en">its</span>: <span class="en">The company changed its logo</span>, <span class="en">The car lost its keys</span>. <span class="en">His/her</span> — только про людей (и иногда любимых животных).</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">Our house is small, but it is always busy. I have my job, my daughter {{daughter}} has her school and her riding lessons, and my son {{son}} has his football team. Even our cat Busya has her own schedule — she sleeps on my laptop every morning! We all have our own lives, but we share our evenings together. {{daughter}} often helps {{son}} with his homework, which I really appreciate. In return, he helps her carry her heavy bag sometimes. We take care of each other, in our own way.</p>
@@ -2656,7 +2676,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность my/her/its, что в сказке про Золушку, но на истории реальной изобретательницы — притяжательные местоимения при описании человека, робота и компании.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — чьи это вещи в офисе</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -2672,7 +2692,7 @@
 </div>
   <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — «Золушка» (та же грамматика в сказочной подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">Cinderella lives with her stepmother and her two stepsisters. Her stepsisters have beautiful dresses, but her own dress is old and simple. One evening, the prince sends his invitation to every house in the kingdom. Her stepsisters get ready for their big evening, but nobody thinks about her. With her fairy godmother's help, Cinderella finally gets her own beautiful dress and her glass shoes. She dances with the prince all night, but at midnight, she loses one of her shoes on the palace stairs.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2730,9 +2750,9 @@
 <div class="trap"><b>this/that работают и с временем, не только с расстоянием:</b> <span class="en">this morning</span> — сегодня утром, «близко» по времени. <span class="en">that day</span> — «в тот день», уже отдалённое время, часто в рассказе о прошлом. Логика та же, что с предметами: this/these — рядом (в пространстве или во времени), that/those — на расстоянии.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
-<figure class="scene-img"><img src="assets/img/scene-office.webp" srcset="assets/img/scene-office-640.webp 640w, assets/img/scene-office.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{hero}} at her desk with a laptop, a pile of folders, a phone and a cup; coloured binders on the shelf behind her, the city and mountains in the window"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-office.webp" srcset="assets/img/scene-office-640.webp 640w, assets/img/scene-office.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{hero}} at her desk with a laptop, a pile of folders, a phone and a cup; coloured binders on the shelf behind her, the city and mountains in the window"></figure>
 <div class="mini-text">
 <p class="storytext">Let me show you my desk at Avena Pharma. This laptop is new — I bought it last month. That old phone over there still works, but I rarely use it. These reports on my desk are for today's meeting, and those files on the shelf are for next week. This pen is my favorite; that one doesn't write well anymore. I like keeping things organized — these little details actually save me time.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2748,7 +2768,7 @@
 <p class="why-note"><b>Почему так:</b> Та же логика this/that/these/those, что у Златовласки — сравнение предметов рядом и вдали, только на реальном рыночном диалоге.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — на рынке</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -2764,7 +2784,7 @@
 </div>
   <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — «Златовласка и три медведя» (та же грамматика в сказочной подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">Goldilocks walks into the house and sees three bowls of porridge on the table. "This porridge is too hot," she says about the first one. "That porridge is too cold," she says about the last one. "This porridge is just right!" she says happily, and she eats it all. Then she sees three chairs. "This chair is too big, that chair is too big too, but this small chair is just right!" Finally, she finds three beds and falls asleep in the smallest one — these three bears will be very surprised.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2821,7 +2841,7 @@
 <div class="trap"><b>there используется, даже когда по-русски слова «там» нет:</b> «Сегодня есть встреча» переводится не как <span class="en">Today is a meeting</span>, а как <span class="en">There is a meeting today</span> — <span class="en">there</span> здесь не про место, а служебное слово, без которого фраза не строится.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">There is a big conference next month, and there are many companies attending. There is a lot of preparation to do before then. In our office, there are three new colleagues this year, which is nice. There isn't much free time before the conference, but there is always coffee, which helps! At home, there are always questions from the kids about my trips. There is something exciting about a busy season, even when it's tiring.</p>
@@ -2838,7 +2858,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность there is / there are, что в сказке про лес, но на фактах о Сахаре — сообщаем о существовании вещей, а не описываем уже известные.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — на ресепшене отеля, в командировке</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -2854,7 +2874,7 @@
 </div>
   <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — лесная сцена (та же грамматика в сказочной подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">There is a big, dark forest far from the village. There are tall trees everywhere, and there is very little light on the ground. There is a small, hidden path through the trees. There are strange sounds at night, and there is a light in the distance — a small house. There isn't anyone else nearby for many miles. There is only one house, one path, and one girl who is brave enough to walk there alone.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2911,9 +2931,9 @@
 <div class="trap"><b>по умолчанию тянет на «in»:</b> в русском «в офисе», «в понедельник», «в пять» — везде «в», поэтому хочется везде ставить <span class="en">in</span>. В английском для точного времени и конкретных точек нужен <span class="en">at</span>: <span class="en">at the office</span>, <span class="en">at 5 pm</span>, <span class="en">at the conference</span> — а не <span class="en">in</span>.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
-<figure class="scene-img"><img src="assets/img/scene-lake.webp" srcset="assets/img/scene-lake-640.webp 640w, assets/img/scene-lake.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{hero}} and {{daughter}} with backpacks stand on a rock by a small mountain lake among fir trees; {{hero}} points at the snowy peaks"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-lake.webp" srcset="assets/img/scene-lake-640.webp 640w, assets/img/scene-lake.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{hero}} and {{daughter}} with backpacks stand on a rock by a small mountain lake among fir trees; {{hero}} points at the snowy peaks"></figure>
 <div class="mini-text">
 <p class="storytext">I work at a pharma company in Almaty. My office is on the fifth floor of a big building. My laptop is always on my desk, and my important files are in the top drawer. I usually meet clients at their office or at a nearby café. In the mountains, our favorite spot is at a small lake, among tall trees. I often go there with my daughter {{daughter}}. At home, my kids' shoes are always on the floor, never in the closet, and our cat Busya is always on the sofa!</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2929,7 +2949,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность in/on/at, что в сказке про Златовласку, но на реальном маршруте по Сингапуру — at для точки, in для внутри/города, on для поверхности.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — поиск ключей дома</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -2945,7 +2965,7 @@
 </div>
   <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — «Златовласка и три медведя» (та же грамматика в сказочной подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">Goldilocks is walking in the forest when she sees a small house. She knocks on the door, but nobody answers, so she goes inside. In the kitchen, she finds three bowls on the table. She sits on a small chair and eats the porridge. Later, she goes upstairs and lies down on a small bed. She falls asleep in the bed, and she doesn't hear the bears coming home. When she wakes up, three bears are standing right there — in the doorway.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3002,9 +3022,9 @@
 <div class="trap"><b>вопросительное слово не заменяет вспомогательный глагол:</b> в русском «Где ты работаешь?» — просто слово + глагол. В английском после вопросительного слова всё равно нужен вспомогательный глагол: <span class="en">Where do you work?</span>, а не <span class="en">Where you work?</span>. Вопросительное слово не отменяет обычный порядок вопроса, а добавляется перед ним.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
-<figure class="scene-img"><img src="assets/img/scene-alina-books.webp" srcset="assets/img/scene-alina-books-640.webp 640w, assets/img/scene-alina-books.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{daughter}} packs a pile of textbooks into a bag at the dining table; {{hero}} stands by the kitchen with a cup, and a cat lies on the sofa"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-alina-books.webp" srcset="assets/img/scene-alina-books-640.webp 640w, assets/img/scene-alina-books.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{daughter}} packs a pile of textbooks into a bag at the dining table; {{hero}} stands by the kitchen with a cup, and a cat lies on the sofa"></figure>
 <div class="mini-text">
 <p class="storytext">"Where are you going?" I ask my daughter {{daughter}}. "To the library, to study for my exam," she says. "When is your exam?" "Next Monday." "Who is going with you?" "My friend Amina." "How are you getting there?" "By bus, like always." "Why don't you study at home?" "Because the library is quieter, Mom!" I smile — she always has a good answer.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3020,7 +3040,7 @@
 <p class="why-note"><b>Почему так:</b> Тот же набор вопросительных слов, что в диалоге с волком, но в формате настоящего интервью — where/why/when/how/who вперемешку.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — новый коллега в офисе</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -3037,7 +3057,7 @@
 </div>
   <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — «Красная Шапочка» (та же грамматика в сказочной подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">"Where are you going, little girl?" asks the wolf. "I'm going to my grandmother's house," she answers. "Why are you carrying that basket?" "Because it's full of food for her." "How far is her house?" "Not far — just past the old oak tree." "Who lives there with her?" "Nobody, she lives alone." The wolf smiles a strange smile and quickly runs ahead through the forest.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3107,9 +3127,9 @@
 <div class="trap"><b>отрицание — только через Don't:</b> перед начальной формой глагола нельзя просто поставить <span class="en">not</span> или изменить глагол. Неверно: <span class="en">Not send the email</span> или <span class="en">Don't sending</span>. Верно: <span class="en">Don't send the email</span> — <span class="en">Don't</span> + глагол в начальной форме, без -ing и без изменений.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
-<figure class="scene-img"><img src="assets/img/scene-morning.webp" srcset="assets/img/scene-morning-640.webp 640w, assets/img/scene-morning.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="Morning at home: {{son}} and {{daughter}} have breakfast at a wooden table while {{hero}}, in a green jacket with a cup, gives instructions; a cat on the sofa and a dog in the yard"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-morning.webp" srcset="assets/img/scene-morning-640.webp 640w, assets/img/scene-morning.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="Morning at home: {{son}} and {{daughter}} have breakfast at a wooden table while {{hero}}, in a green jacket with a cup, gives instructions; a cat on the sofa and a dog in the yard"></figure>
 <div class="mini-text">
 <p class="storytext">Before I leave for a client meeting, I always give quick instructions at home. "Please finish your homework before dinner," I tell {{son}}. "Don't forget to charge your phone," I remind {{daughter}}. "Feed Bars, and don't give your breakfast to Busya!" I say to both of them. "Call me if anything happens." At work, it's the same — "Please send the report by 5 pm," I ask my assistant Dana. "Don't hesitate to ask questions," I tell new colleagues. Clear instructions save everyone time.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3118,7 +3138,7 @@
 </div>
 </div><div class="reading-block">
 <div class="text-label">Текст 2 · Полезное — инструктаж перед полётом</div>
-<p class="story-frame">Это {{hero.и}} слышит в самолёте, когда летит в Астану.</p>
+<p class="story-frame" data-world="karolina">Это {{hero.и}} слышит в самолёте, когда летит в Астану.</p>
 <div class="mini-text">
 <p class="storytext">Before the flight takes off, listen carefully to the safety instructions. "Fasten your seatbelt," the flight attendant says, "and keep it fastened during the flight." "Don't use your phone during takeoff," she adds, "and don't block the aisle with your bags." "Put your tray table up, and keep your seat in the upright position." "In case of an emergency, follow the lights on the floor, and don't stop to collect your belongings." Passengers nod and put their phones away — everyone wants a safe, smooth flight.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3126,7 +3146,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность команд/запретов, что в наставлениях мамы Красной Шапочки, но в формате реального инструктажа перед полётом.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — как пройти до вокзала</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -3142,7 +3162,7 @@
 </div>
   <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — «Красная Шапочка» (та же грамматика в сказочной подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">Before Little Red Riding Hood leaves the house, her mother gives her clear instructions. "Go straight to Grandmother's house," she says. "Don't stop on the way, and don't talk to strangers." "Stay on the main path through the forest," she adds. "Don't pick flowers, and don't be late." "Give Grandmother this basket, and come straight home after." Little Red Riding Hood promises to remember everything — but forests are full of surprises.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3199,9 +3219,9 @@
 <div class="trap"><b>can — никогда не с to, и без -s:</b> после <span class="en">can</span> глагол идёт в начальной форме без <span class="en">to</span>: <span class="en">I can swim</span>, не <span class="en">I can to swim</span>. И даже с he/she/it окончание -s не добавляется: <span class="en">she can</span>, не <span class="en">she cans</span> — модальные глаголы вообще не меняются по лицам.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
-<figure class="scene-img"><img src="assets/img/scene-stables.webp" srcset="assets/img/scene-stables-640.webp 640w, assets/img/scene-stables.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{daughter}} rides a chestnut horse in a sand arena by a wooden stable while a coach and {{hero}} watch; snowy mountains behind"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-stables.webp" srcset="assets/img/scene-stables-640.webp 640w, assets/img/scene-stables.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{daughter}} rides a chestnut horse in a sand arena by a wooden stable while a coach and {{hero}} watch; snowy mountains behind"></figure>
 <div class="mini-text">
 <p class="storytext">My son {{son}} can swim very well now — he learned this summer. My daughter {{daughter}} can ride a horse — she's really good at it. Sometimes I watch her at the stables in the hills. I can speak Russian, and I can speak a little English — I'm learning more every day. Can you imagine how proud I am of my kids? At work, I can usually solve problems quickly, but sometimes I can't answer every question immediately. On weekends, we can finally relax — we can go to the mountains or just stay home together.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3217,7 +3237,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность can/can't, что в сказке про гадкого утёнка, но на фактах об осьминогах — умения и способности, только реальные, а не сказочные.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — собеседование</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -3233,7 +3253,7 @@
 </div>
   <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — «Гадкий утёнок» (та же грамматика в сказочной подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">The little duckling looks different from his brothers and sisters. "I can't swim as well as you," he says sadly. "Of course you can," says his mother. "Everyone can learn." The other ducklings laugh: "You can't be one of us — you look too strange!" Months later, the duckling discovers something amazing: he can fly higher than any duck, because he isn't a duckling at all — he is a swan.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3291,9 +3311,9 @@
 <div class="trap"><b>some — и в вопросах тоже, когда это предложение/просьба:</b> если вопрос на самом деле не спрашивает «есть или нет», а предлагает/просит — используют <span class="en">some</span>, а не <span class="en">any</span>: <span class="en">Would you like some tea?</span> (предложение угощения, а не проверка наличия чая), <span class="en">Can I have some water?</span> (вежливая просьба). Правило «вопрос → any» — не абсолютное, а про смысл вопроса.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
-<figure class="scene-img"><img src="assets/img/scene-pharmacy.webp" srcset="assets/img/scene-pharmacy-640.webp 640w, assets/img/scene-pharmacy.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="In a pharmacy, {{hero}} in a green jacket shows a tablet to a pharmacist in a white coat behind the counter; shelves with boxes, autumn trees and mountains outside"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-pharmacy.webp" srcset="assets/img/scene-pharmacy-640.webp 640w, assets/img/scene-pharmacy.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="In a pharmacy, {{hero}} in a green jacket shows a tablet to a pharmacist in a white coat behind the counter; shelves with boxes, autumn trees and mountains outside"></figure>
 <div class="mini-text">
 <p class="storytext">Today I have a meeting at a big pharmacy in the city centre. Before a client meeting, I always prepare some materials in advance. Do we have any samples left in the office? I need some brochures and some price lists too. At the pharmacy, the pharmacist has some questions about a new medicine, so I show her some information on my tablet. I don't have any free time today, so I'm working quickly. In the evening, {{son}} asks, "Is there any juice in the fridge?" "There's some juice, but not much," I answer. Some days are simply busier than others — and today is definitely one of them.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3309,7 +3329,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность some/any, что у Златовласки с кашей, но в реальных сборах на поход — some в утверждениях, any в вопросах и отрицаниях.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — на кухне</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -3325,7 +3345,7 @@
 </div>
   <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — «Златовласка и три медведя» (та же грамматика в сказочной подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">Goldilocks is very hungry when she enters the house. "Is there any porridge?" she wonders, looking around the kitchen. She finds some porridge in three different bowls on the table. She doesn't want any of the hot porridge, and she doesn't like any of the cold porridge either. But there is some porridge that is just right, and she eats every last bit of it. Later, she wonders if there are any chairs to rest in — and, of course, there are.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3383,7 +3403,7 @@
 <div class="trap"><b>you — всегда were, даже про одного человека:</b> тот же случай, что и с <span class="en">are</span> в настоящем: <span class="en">you</span> грамматически ведёт себя как множественное число. <span class="en">Were you at the meeting?</span> — и одному коллеге, и всей команде, никогда <span class="en">was you</span>.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">Last week was very busy for me. I was at work every day, and my children were mostly on their own after school. {{daughter}} was responsible and cooked dinner twice. {{son}} wasn't very happy about doing his homework alone, but he managed. On Friday, my sister Natasha was with them all day. On Saturday, I was finally free, and we were all together again. It wasn't the easiest week, but we were proud of how we handled it.</p>
@@ -3400,7 +3420,7 @@
 <p class="why-note"><b>Почему так:</b> та же плотность was/were, что и в сказке, но на реальном факте — история Венеции даёт много поводов описывать прошлое состояние города и его жителей.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — в офисе в понедельник утром</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -3416,7 +3436,7 @@
 </div>
 <div class="reading-block">
 <div class="text-label">Текст 4 · Бонус — сказочная версия (та же грамматика в игровой подаче, можно и с детьми)</div>
-<p class="story-frame">{{hero.и}} читает это {{son.д}} перед сном.</p>
+<p class="story-frame" data-world="karolina">{{hero.и}} читает это {{son.д}} перед сном.</p>
 <div class="mini-text">
 <p class="storytext">Once upon a time, there was an old king who ruled a small kingdom. He was very rich, but he wasn't happy, because he was always alone. His three daughters were kind, but they were often busy with their own lives. The kingdom was peaceful, and the people were content, but something was still missing. One day, a strange visitor was standing at the palace gate. Nobody was expecting him, and nobody knew who he was.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3478,9 +3498,9 @@
 </div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
-<figure class="scene-img"><img src="assets/img/scene-august.webp" srcset="assets/img/scene-august-640.webp 640w, assets/img/scene-august.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="A summer evening by a mountain lake: {{hero}} cooks over a campfire, {{son}} points at the stars and {{daughter}} takes a photo; a tent and a car behind them"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-august.webp" srcset="assets/img/scene-august-640.webp 640w, assets/img/scene-august.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="A summer evening by a mountain lake: {{hero}} cooks over a campfire, {{son}} points at the stars and {{daughter}} takes a photo; a tent and a car behind them"></figure>
 <div class="mini-text">
 <p class="storytext">Last August, we went to the mountains for a short holiday. We packed our bags early and drove for three hours. My son swam in the lake, and my daughter took a lot of photos. In the evening, we cooked dinner outside and watched the stars. On the second day, we walked up a small hill and saw the whole valley. My daughter didn't want to leave — she loved the fresh air. We finally returned home on Sunday, tired but happy. It was one of our best trips together.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3506,7 +3526,7 @@
 </div>
 
   </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — вечер в кино</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -3584,9 +3604,9 @@
 <div class="trap"><b>while → continuous, when → simple:</b> <span class="en">while</span> обычно вводит длинное фоновое действие (<span class="en">while I was talking</span>), а <span class="en">when</span> — короткое, которое его прерывает (<span class="en">when my boss called</span>). Ещё частая ошибка — забыть <span class="en">was/were</span> и оставить только <span class="en">-ing</span>: неверно <span class="en">I talking to a client</span>, верно <span class="en">I was talking to a client</span>.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
-<figure class="scene-img"><img src="assets/img/scene-blackout.webp" srcset="assets/img/scene-blackout-640.webp 640w, assets/img/scene-blackout.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="A dark kitchen lit by candles: {{daughter}} and {{son}} laugh at the table while {{hero}} looks for something in a drawer with a flashlight"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-blackout.webp" srcset="assets/img/scene-blackout-640.webp 640w, assets/img/scene-blackout.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="A dark kitchen lit by candles: {{daughter}} and {{son}} laugh at the table while {{hero}} looks for something in a drawer with a flashlight"></figure>
 <div class="mini-text">
 <p class="storytext">Yesterday at 8 pm, I was still finishing my report when my phone rang. While I was talking to the client, my son was doing his homework at the kitchen table. My daughter was studying in her room, and she wasn't paying attention to the noise around her. Around 9 pm, the electricity suddenly went off while we were having dinner. Everyone was laughing in the dark, looking for candles. While I was searching for a flashlight, my son was telling jokes to keep everyone calm. It was chaotic, but it was also a nice family moment. By the time the lights came back, we were all sitting together, still laughing.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3602,7 +3622,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность прошедшего длительного, что у Золушки на кухне, но на реальном солнечном затмении — действия в процессе, прерванные моментом полной темноты.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — алиби</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -3682,9 +3702,9 @@
 </div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
-<figure class="scene-img"><img src="assets/img/scene-pool.webp" srcset="assets/img/scene-pool-640.webp 640w, assets/img/scene-pool.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{hero}} in a swimming cap and {{son}} with goggles swim and laugh in an indoor pool; big windows show snowy trees and mountains"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-pool.webp" srcset="assets/img/scene-pool-640.webp 640w, assets/img/scene-pool.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{hero}} in a swimming cap and {{son}} with goggles swim and laugh in an indoor pool; big windows show snowy trees and mountains"></figure>
 <div class="mini-text">
 <p class="storytext">I work as a key account manager in the pharma industry. Every Monday, I plan my week and check my emails. I usually visit two or three clients every week. My assistant prepares the reports, and I present them to the team. In the evening, I usually help my children with homework. My son plays football on Tuesdays, and my daughter studies for her exams. On Saturday mornings, we often go swimming together. Life is busy, but I like my routine.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3700,7 +3720,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность Present Simple, что в сказке про муравья и кузнечика, но на фактах о пчёлах — привычные, повторяющиеся действия и общие истины.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — утро с соседкой по квартире</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -3779,7 +3799,7 @@
 <div class="trap"><b>глаголы состояния почти никогда не бывают в Continuous:</b> <span class="en">like, want, know, believe, have</span> (в значении «обладать») описывают состояние, а не процесс, поэтому обычно остаются в Present Simple: <span class="en">I like it</span>, не <span class="en">I am liking it</span>; <span class="en">I know the answer</span>, не <span class="en">I am knowing</span>. Даже если действие происходит «прямо сейчас», такие глаголы форму на -ing не берут.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">It's Tuesday morning, and I am sitting at my desk right now. I am preparing a presentation for tomorrow's client meeting. My phone is ringing — it's probably my daughter. She is studying for a big exam this week, and she is feeling a little nervous. Meanwhile, my son is playing football in the yard with his friends. Outside, it is raining, but he doesn't care. I am not worrying about the weather — I'm focusing on my report. This week, everyone in our house is busy with something important.</p>
@@ -3796,7 +3816,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность Present Continuous, что в сказке про Красную Шапочку в лесу, но в реальном центре управления полётами — действия, происходящие прямо сейчас.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — видеозвонок с другом</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -3874,7 +3894,7 @@
 <div class="trap"><b>после when/before/after — обычное настоящее, не will:</b> в придаточных времени будущее выражается через Present Simple, даже если по смыслу это будущее: <span class="en">I'll call you when I arrive</span>, не <span class="en">when I will arrive</span>. Та же логика с <span class="en">before, after, as soon as</span>.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">Next month is going to be busy. I am going to attend a big pharma conference in Astana, and I will present our new product line there. After that, I will have a few days off, so we are going to visit the mountains as a family. My son says he will bring his football, and my daughter is going to bring her camera again. I think the weather will be perfect for hiking. If everything goes well, we won't need to change our plans. I will also start my online course next month — I've already decided. It's going to be a busy but exciting month.</p>
@@ -3891,7 +3911,7 @@
 <p class="why-note"><b>Почему так:</b> Та же связка will/going to, что в сказке про муравья и кузнечика — going to для заранее решённых планов (запуск, реклама), will для предсказаний и решений на месте.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — планируем день рождения</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -3967,9 +3987,9 @@
 <div class="trap"><b>be нельзя пропускать:</b> формула — <span class="en">will be + V-ing</span>, оба слова обязательны. Неверно: <span class="en">I will swimming</span>. Верно: <span class="en">I will be swimming</span>.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
-<figure class="scene-img"><img src="assets/img/scene-astana.webp" srcset="assets/img/scene-astana-640.webp 640w, assets/img/scene-astana.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="At a conference in Astana, {{hero}} checks her laptop at the company booth while two colleagues set up panels and unpack a box; city towers behind the glass"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-astana.webp" srcset="assets/img/scene-astana-640.webp 640w, assets/img/scene-astana.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="At a conference in Astana, {{hero}} checks her laptop at the company booth while two colleagues set up panels and unpack a box; city towers behind the glass"></figure>
 <div class="mini-text">
 <p class="storytext">This time next week, I will be flying to the conference in Astana. At 10 am, I will probably be checking in at the registration desk. My colleagues will be setting up our booth while I am preparing my slides one last time. Back home, my son will be having his football training, as usual on Wednesdays. My daughter will be studying — her exams are getting closer. In the evening, my husband will be picking up the kids from school. I know everyone will be managing just fine without me for a few days. And by Friday night, I will already be flying back home.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3978,7 +3998,7 @@
 </div>
 </div><div class="reading-block">
 <div class="text-label">Текст 2 · Культура — новогодняя ночь в городе</div>
-<figure class="scene-img"><img src="assets/img/scene-newyear.webp" srcset="assets/img/scene-newyear-640.webp 640w, assets/img/scene-newyear.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{hero}}, {{son}} and {{daughter}} watch fireworks from the snowy yard; {{daughter}} holds a sparkler and the dog sits by the kennel"></figure>
+<figure class="scene-img" data-world="karolina"><img src="assets/img/scene-newyear.webp" srcset="assets/img/scene-newyear-640.webp 640w, assets/img/scene-newyear.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{hero}}, {{son}} and {{daughter}} watch fireworks from the snowy yard; {{daughter}} holds a sparkler and the dog sits by the kennel"></figure>
 <div class="mini-text">
 <p class="storytext">Next New Year's Eve, at midnight, fireworks will be lighting up the sky over the city. Thousands of people will be standing in the main square, counting down together. Restaurants will be serving special dinners all evening, and bands will be playing live music on every corner. While most people will be celebrating outside, some will be watching the show from their apartment windows. At exactly midnight, everyone will be hugging strangers and shouting "Happy New Year!" — a scene that repeats every single year in cities around the world.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3986,7 +4006,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность will be + -ing, что в сказке про муравья и кузнечика, но на новогодней ночи — действие, которое будет идти в конкретный момент будущего.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — день марафона</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -4093,7 +4113,7 @@
 <div class="trap"><b>Главная ловушка:</b> Present Perfect никогда не встречается с конкретным временем. <span class="en">I have seen him yesterday</span> — ошибка. Только <span class="en">I saw him yesterday</span>. Увидела <span class="en">yesterday, last week, in 2020, ago</span> — сразу забудь про <span class="en">have/has</span>.</div><div class="trap"><b>Вопрос:</b> в Present Perfect вопрос начинается с <span class="en">Have/Has</span>, а не с <span class="en">Do/Does</span>: <span class="en">Have you finished the report?</span> (не <span class="en">Do you have finished</span>).</div><div class="trap"><b>V3, не V2:</b> после <span class="en">have/has</span> всегда 3-я форма, а не Past Simple. <span class="en">I have saw</span> — ошибка, нужно <span class="en">I have seen</span>. Если сомневаешься, какая форма третья — загляни в Шпаргалку · Неправильные глаголы.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">This morning has been busy. I have already sent two reports to my manager, but I haven't finished the third one yet. Yesterday, I visited two clients and discussed the new contract with them. I have never worked with such a difficult client before — he changes his mind every day! Last week, my daughter passed her exam, and she was very happy. She hasn't told her grandmother the news yet. Have you ever had a week like this?</p>
@@ -4109,7 +4129,7 @@
 <p class="ru-translation">Интернет полностью изменил мир, но начинался он вовсе не как что-то для всех. Учёные создали первую рабочую версию в 1969 году, соединив всего несколько университетских компьютеров. В 1991 году кто-то опубликовал первый сайт, и число пользователей росло медленно на протяжении многих лет. С тех пор интернет превратился в нечто, чего почти никто не предполагал, и изменил то, как люди работают, делают покупки и общаются. Вы когда-нибудь задумывались о том дне, когда вы ещё не пользовались интернетом? Для большинства людей сегодня этот день почти невозможно вспомнить.</p>
 <p class="why-note"><b>Почему так:</b> Та же связка Present Perfect / Past Simple, что у Золушки на балу — has changed/has grown для результата, важного сейчас, built/published/grew для конкретных дат в прошлом.</p>
 </div>
-</div><div class="reading-block">
+</div><div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — рабочий созвон</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -4193,7 +4213,7 @@
 </div><div class="trap"><b>Главная ловушка:</b> Past Perfect ставят на единственное действие в рассказе «для важности» — это ошибка. Он появляется только в паре, когда нужно показать очерёдность: что было раньше. Если действие одно — только Past Simple.</div><div class="trap"><b>Не путать:</b> <span class="en">had + V3</span> (Past Perfect, только о прошлом) и <span class="en">have/has + V3</span> (Present Perfect, связь с настоящим) — разные времена, разная логика.</div><div class="trap"><b>V3 снова:</b> и Past Perfect, и Present Perfect используют 3-ю форму. <span class="en">had went</span> — ошибка, нужно <span class="en">had gone</span>. Группы неправильных глаголов — в Шпаргалке · Неправильные глаголы на главном экране.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">Yesterday was a strange day. When I arrived at the office, my assistant had already sent the report to the client — without checking it with me first! I was surprised because we hadn't discussed it yet. Before the meeting started, I had quickly read through the whole document. Luckily, I had found only two small mistakes. By the time my manager called, I had already fixed them. My daughter had finished her exam by the time I got home, and she told me all about it over dinner.</p>
@@ -4210,7 +4230,7 @@
 <p class="why-note"><b>Почему так:</b> Та же логика Past Perfect / Past Simple, что у Белоснежки в домике гномов — had sunk/had hit для более раннего события, found/arrived/realized для второго, более позднего.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — опоздание в аэропорт</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -4303,7 +4323,7 @@
 </div><div class="trap"><b>Главная ловушка:</b> глаголы состояния (<span class="en">know, want, believe, love, understand</span>) не используются в Continuous — даже в Perfect Continuous. <span class="en">I have been knowing her for five years</span> — ошибка. Только <span class="en">I have known her for five years</span>.</div><div class="trap"><b>Число есть — Continuous не нужен:</b> если указано, сколько раз или сколько штук (<span class="en">three reports, two clients</span>), нужен обычный Present Perfect, а не Continuous.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">It's been a long morning. I've been answering emails since eight, and I still haven't had breakfast. I've already sent three reports to the team, but I haven't heard back from the client yet. My daughter has been studying for her exam all week — she's been staying up late every night. My son, on the other hand, has been playing computer games since he woke up, and he hasn't done his homework yet! How long has this day been going, honestly? It feels like it's already evening.</p>
@@ -4320,7 +4340,7 @@
 <p class="why-note"><b>Почему так:</b> Та же связка Present Perfect Continuous / Present Perfect, что у спящей красавицы — has been studying/melting для процесса, has lost/collected/published для результата и цифр.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — как продвигается проект</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -4468,7 +4488,7 @@
 </table>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">This month has been busier than last month. My biggest client asked for a bigger contract, and now I have more work than ever before. My daughter is becoming more independent every year — she's definitely more responsible than she was at ten. My son, on the other hand, is still the loudest person in our house! Yesterday we went to the mountains, and the view was even more beautiful than I remembered. Swimming is still the easiest way for me to relax after a long day. Is there anything more relaxing than water?</p>
@@ -4485,7 +4505,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность сравнительной и превосходной степени, что в сказке про трёх поросят, но на реальном сравнении Токио с другими городами.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — выбираем квартиру</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -4566,7 +4586,7 @@
 </div><div class="trap"><b>После предлога — только -ing:</b> <span class="en">interested to learn</span> — ошибка. Только <span class="en">interested in learning</span>.</div><div class="trap"><b>to — это не предлог здесь:</b> после <span class="en">want to / decide to / hope to</span> идёт базовая форма глагола, а не <span class="en">-ing</span>. <span class="en">want to going</span> — ошибка.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">I really enjoy working with international clients, even though it's not always easy. Yesterday I decided to finish the report early, so I stopped checking my emails for two hours and just focused. My daughter has started to plan her university applications — she wants to study abroad, and she's already begun preparing her documents. My son still avoids doing his homework until the last minute! In the evenings, I love swimming — it helps me stop thinking about work. Did you remember to send the invoice, by the way? I keep forgetting things lately.</p>
@@ -4583,7 +4603,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность герундия и инфинитива, что в сказке про русалочку, но на истории о том, как хобби превратилось в бизнес — enjoy/keep/avoid/stop + -ing, decide/plan/agree/expect + to.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — учим испанский</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -4684,7 +4704,7 @@
 <div class="trap"><b>mustn't ≠ don't have to:</b> <span class="en">mustn't</span> — запрет, «нельзя» (<span class="en">You mustn't share this password</span> — делиться паролем запрещено). <span class="en">don't have to</span> — отсутствие обязательства, «можно не» (<span class="en">You don't have to attend the meeting</span> — идти на встречу не обязательно, но можно). Это две противоположные идеи, а не синонимы.</div><div class="trap"><b>must vs have to — разница в источнике:</b> <span class="en">must</span> чаще звучит как личное решение говорящего (<span class="en">I must call her</span> — я сама так решила), <span class="en">have to</span> — как правило со стороны (<span class="en">I have to call her, it's company policy</span> — так требует регламент). В повседневной речи носители часто смешивают их, но разница в оттенке остаётся.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">At work, I have to submit my reports by Friday — it's company policy, not my choice. But this week, I must finish the Almaty contract early, because the client is travelling next week. My assistant should double-check all the numbers before I send anything — I always remind her about that. At home, my son must clean his room before football practice; it's a house rule, not a suggestion! My daughter doesn't have to help with dinner every night, but she often does anyway. Honestly, we could all use a quieter weekend soon.</p>
@@ -4701,7 +4721,7 @@
 <p class="why-note"><b>Почему так:</b> Та же связка must/have to/should/could, что в сказке про муравья и кузнечика, но в реальных советах для поездки в Японию — сильное правило, совет и мягкое предложение вперемешку.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — готовимся к визиту клиента</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -4801,7 +4821,7 @@
 <div class="trap"><b>must be ≠ must (обязательство):</b> одно и то же слово <span class="en">must</span> означает две разные вещи. <span class="en">She must be tired</span> — вывод, догадка (после <span class="en">must</span> идёт прилагательное/существительное). <span class="en">She must finish the report</span> — обязательство (после <span class="en">must</span> идёт глагол действия). Проверяй по тому, что стоит сразу после <span class="en">must</span>.</div><div class="trap"><b>could/might/may здесь равны:</b> в значении догадки эти три слова взаимозаменяемы — разница в оттенке минимальна. Не путай с <span class="en">could</span> в значении «умел» (прошлое от <span class="en">can</span>) — там это совсем другая история.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">My phone hasn't stopped ringing all morning — it must be an important client. My assistant isn't at her desk; she might be in the printing room, or she could be getting coffee. Actually, she can't be far — I saw her five minutes ago. My daughter texted "call me later," so she must be busy at school right now. My son didn't finish his lunch today — he can't be feeling well. I'll check on him after work.</p>
@@ -4818,7 +4838,7 @@
 <p class="why-note"><b>Почему так:</b> та же связка might/could/must be/can't be, что в сцене с медведями в сказке — только здесь детектив делает выводы по уликам, а не по чужой спальне.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Бонус — «Златовласка и три медведя» (та же грамматика в сказочной подаче, можно и с детьми)</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -4905,7 +4925,7 @@
 <div class="trap"><b>V3, не V2:</b> пассив всегда строится через 3-ю форму (<span class="en">be + written</span>), а не через 2-ю. <span class="en">The letter was wrote</span> — ошибка, нужно <span class="en">The letter was written</span>. Если сомневаешься, какая форма третья — загляни в Шпаргалку · Неправильные глаголы.</div><div class="trap"><b>Пассив есть только у переходных глаголов:</b> глаголы вроде <span class="en">happen, arrive, sleep</span> не могут стоять в пассиве — им просто некого/нечего "получать на себя". <span class="en">The meeting happened</span> — можно; <span class="en">The meeting was happened</span> — ошибка, такого не бывает.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">At work, reports are usually written every Friday. Yesterday, my report was reviewed by my manager before it was sent to the client. The new contract wasn't signed yet — it's still being checked by the legal team. Every year, our performance is evaluated in December. Last month, two new colleagues were hired for the sales department. I don't know who wrote the original proposal — it was written before I joined the company.</p>
@@ -4921,7 +4941,7 @@
 <p class="ru-translation">Каждый год Лувр в Париже принимает миллионы туристов. Музей изначально построили как крепость в двенадцатом веке, а позже превратили в королевский дворец. Сегодня тысячи произведений искусства выставлены по всем его залам, и новые выставки открываются несколько раз в год. Самая знаменитая картина защищена пуленепробиваемым стеклом и круглосуточно находится под наблюдением камер. Билеты продаются заранее онлайн, потому что музей посещает так много людей, что очереди могут быть очень длинными.</p>
 <p class="why-note"><b>Почему так:</b> Та же плотность страдательного залога, что у Белоснежки (is raised/is told/is found), но на фактах о Лувре — важен сам процесс (выставлено, защищено, продаётся), а не то, кто именно это делает.</p>
 </div>
-</div><div class="reading-block">
+</div><div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — на планёрке</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -5010,7 +5030,7 @@
 <div class="trap"><b>were, а не was:</b> в аккуратной/письменной речи во Втором Conditional для всех лиц (включая I/he/she/it) традиционно используют <span class="en">were</span>: <span class="en">If I were you...</span> В устной речи часто говорят и <span class="en">was</span> — это не ошибка, но <span class="en">were</span> звучит более "правильно" на письме и в формальной речи.</div><div class="trap"><b>will не ставится после if:</b> в самом условии (после if) в Первом Conditional всегда Present Simple, а не will. <span class="en">If it will rain</span> — ошибка, нужно <span class="en">If it rains</span>. Will появляется только во второй части.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">If the client confirms the contract this week, we will start the project on Monday. If I finish my report early today, I'll have time for a coffee break. But if I won a big lottery, I would probably stop working and travel with my family. If my daughter studied abroad, I would miss her every day — but I would also be very proud. If I had more free time, I would learn to paint.</p>
@@ -5027,7 +5047,7 @@
 <p class="why-note"><b>Почему так:</b> та же связка First/Second Conditional, что в сказке про рыбака и рыбку — реальное условие на будущее (if you save, you will have) и гипотеза (if I won, I would recommend).</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — планы на выходные</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -5119,7 +5139,7 @@
 <div class="trap"><b>few ≠ a few, little ≠ a little:</b> артикль полностью меняет оттенок, хотя слово то же самое. <span class="en">few/little</span> (без артикля) — «почти нет, мало» (негативно). <span class="en">a few/a little</span> (с артиклем) — «немного, но есть» (нейтрально-позитивно). Это одна из самых частых ошибок — пропустить артикль там, где он меняет смысл на противоположный.</div><div class="trap"><b>much в утверждениях звучит формально:</b> в обычной разговорной речи <span class="en">much/many</span> в положительных утверждениях часто заменяют на <span class="en">a lot of</span>: не <span class="en">I have much work</span>, а <span class="en">I have a lot of work</span>. Much/many в утверждениях типичны для формального/письменного стиля. В вопросах и отрицаниях much/many звучат абсолютно нормально: <span class="en">Do you have much time? I don't have many options.</span></div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">This week, I don't have much free time — too many meetings and too little sleep! At home, we've got a few apples left, but very little milk. My son has many toys, but he always says he has few good ones. My daughter doesn't have much homework today, which is a nice change. Honestly, I need a lot of coffee to get through this week.</p>
@@ -5136,7 +5156,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность much/many/few/little/a lot of, что в сказке про Джека и бобовый стебель, но на фактах о пищевых отходах — исчисляемые и неисчисляемые существительные вперемешку.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — сборы в поездку</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -5217,7 +5237,7 @@
 <div class="trap"><b>that не ставится после запятой:</b> в дополнительных описаниях (через запятую) вместо <span class="en">that</span> используют <span class="en">who/which</span>. <span class="en">My car, that is old,</span> — ошибка. Нужно <span class="en">My car, which is old,</span>. Без запятой <span class="en">that</span> — абсолютно нормальный вариант.</div><div class="trap"><b>who's vs whose:</b> <span class="en">who's</span> = who is/who has (сокращение), <span class="en">whose</span> = чей (принадлежность). <span class="en">The man who's car is red</span> — ошибка, нужно <span class="en">The man whose car is red</span>.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">I work with a client who always pays on time — that's rare! My assistant, who has been here for two years, is very reliable. The report which I sent yesterday was approved immediately. This is the office where I had my first meeting five years ago. My colleague, whose desk is next to mine, is moving to a new department next month. I'll miss the person who always brings good coffee to our team meetings.</p>
@@ -5248,7 +5268,7 @@
 </div>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — рекомендуем врача</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -5324,7 +5344,7 @@
 <div class="trap"><b>say vs tell:</b> после <span class="en">tell</span> обязательно нужен человек (<span class="en">tell me, tell her</span>), после <span class="en">say</span> — нельзя ставить человека напрямую, нужен предлог <span class="en">to</span>: <span class="en">She told me she was busy</span> (верно), <span class="en">She said me she was busy</span> — ошибка, нужно <span class="en">She said to me</span> или просто <span class="en">She said she was busy</span>.</div><div class="trap"><b>that можно пропустить:</b> <span class="en">She said (that) she was tired</span> — <span class="en">that</span> после <span class="en">said/told</span> необязателен, оба варианта верны.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">This morning, my assistant told me she had finished the report. My manager said he would call the client later that day. Yesterday, my daughter said she was studying for her exam. She told me she hadn't had time for lunch. My son said he wanted to play football after school. When I asked if he had finished his homework, he said he would do it later.</p>
@@ -5341,7 +5361,7 @@
 <p class="why-note"><b>Почему так:</b> Та же логика сдвига времени, что в сказке про пастушка и волка, но на реальном примере — пресс-релиз после сбоя в компании: said/told/asked/replied/promised с обычным backshift.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — пересказ слов начальника</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -5419,7 +5439,7 @@
 <div class="trap"><b>would не работает для состояний:</b> глаголы состояния — <span class="en">be, like, have (в значении «обладать»), know, live, want</span> — не сочетаются с <span class="en">would</span> в этом значении. <span class="en">I would live in Almaty</span> (про прошлое место жительства) — ошибка. Нужно только <span class="en">I used to live in Almaty</span>.</div><div class="trap"><b>used to ≠ be used to:</b> <span class="en">I used to work late</span> (раньше я работала допоздна, а сейчас нет) — совсем другое, чем <span class="en">I am used to working late</span> (я привыкла работать допоздна, это происходит и сейчас). Разные конструкции, разный смысл.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">When I was younger, I used to live in a small apartment near the city center. Every summer, my family would travel to the mountains for a week. I used to be much shyer than I am now. My grandmother would always bake bread on Sundays, and the whole house would smell wonderful. I used to have a lot more free time before the children were born!</p>
@@ -5436,7 +5456,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность used to/would, что в сказке про русалочку, но в рассказе бабушки о жизни без телефонов — used to для состояний (жила, был один телевизор), would для повторяющихся действий.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — школьные воспоминания</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -5523,7 +5543,7 @@
 <div class="trap"><b>I am → aren't I?:</b> единственное исключение из правил — хвостик к <span class="en">I am</span> звучит как <span class="en">aren't I?</span>, а не <span class="en">amn't I?</span> (такого слова просто нет). <span class="en">I'm right, aren't I?</span></div><div class="trap"><b>Хвостик — то же вспомогательное, не любое:</b> если в предложении <span class="en">will</span>, хвостик тоже про <span class="en">will</span> (<span class="en">won't</span>), а не <span class="en">don't</span>. <span class="en">You will call me, won't you?</span> — верно; <span class="en">You will call me, don't you?</span> — ошибка.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">You've finished the report, haven't you? The meeting starts at three, doesn't it? You didn't forget to call the client, did you? He's coming to the conference, isn't he? We can still change the date, can't we? I'm right about the deadline, aren't I?</p>
@@ -5551,7 +5571,7 @@
 <p class="why-note"><b>Почему так:</b> та же плотность вопросов-хвостиков, что у волка с поросёнком, но в обычном рабочем разговоре перед встречей с клиентом — haven't you/isn't it/aren't you/did you/can we.</p>
 </div>
 </div>
-<div class="reading-block">
+<div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Бонус — «Три поросёнка» (та же грамматика в сказочной подаче, можно и с детьми)</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -5623,7 +5643,7 @@
 <div class="trap"><b>so не встаёт прямо перед существительным:</b> <span class="en">so good idea</span> — ошибка, так не говорят. Либо <span class="en">such a good idea</span> (с существительным), либо <span class="en">so good</span> (без существительного, просто прилагательное).</div><div class="trap"><b>too ≠ very:</b> <span class="en">too</span> всегда означает избыток, проблему — «слишком, больше чем нужно» (<span class="en">too hot to drink</span> — нельзя пить, горячо). <span class="en">very</span> — просто высокая степень, без негатива (<span class="en">very hot</span> — просто горячий, пить можно). Путать их — частая ошибка.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">This week has been so busy — I don't have enough time for anything! The new project is such a challenge, but my team is too tired to work overtime again. My daughter says her exam was too difficult, but she was well-prepared enough to pass anyway. Honestly, I need such a long vacation soon. Is that too much to ask?</p>
@@ -5640,7 +5660,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность so/such/too/enough, что в сказке про принцессу на горошине, но в отзыве об отеле — so+прилагательное, such+существительное, too для избытка, enough для достаточности.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — примерка перед свадьбой</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -6083,7 +6103,7 @@
 <div class="trap"><b>would have + V3 ≠ would + V0:</b> в Third оба глагола смотрят в прошлое (<span class="en">had + V3</span> и <span class="en">would have + V3</span>). В Mixed условие — в прошлом (<span class="en">had + V3</span>), а результат — в настоящем, поэтому без <span class="en">have</span>: <span class="en">would + базовый глагол</span>.</div><div class="trap"><b>would после if — по-прежнему ошибка:</b> <span class="en">If I would have known</span> — так говорят в неформальной речи, но по стандарту это неверно. Нужно <span class="en">If I had known</span> — без <span class="en">would</span> в условии.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">Looking back, if I had chosen a different university, my whole career would have been different. If I hadn't met my husband at that conference, we wouldn't have moved to Almaty together. Sometimes I wonder — if I had studied law instead of business, would I be happier now? If we had bought that apartment five years ago, we would own our home outright today. But I don't really regret my choices. If I had done everything differently, I wouldn't have the wonderful children I have now.</p>
@@ -6100,7 +6120,7 @@
 <p class="why-note"><b>Почему так:</b> Та же цепочка Third/Mixed Conditional, что в сказке про Гензеля и Гретель — нереальное прошлое (hadn't met → would never have existed) и смешанный вариант с результатом в настоящем (hadn't taken that risk → would look different now).</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — развилки в карьере</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -6197,7 +6217,7 @@
 <div class="trap"><b>must — без формы прошедшего времени:</b> для обязательства в прошлом используется <span class="en">had to</span> (<span class="en">I had to leave early</span>), а не <span class="en">must have</span>. <span class="en">Must have done</span> — это всегда вывод о прошлом, а не обязательство.</div><div class="trap"><b>should have ≠ must have:</b> <span class="en">must have done</span> — уверенный вывод («судя по фактам, так и было»). <span class="en">should have done</span> — сожаление или критика («нужно было сделать, но не сделали») — совсем другая идея, хотя формы похожи.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">The conference room was locked, but someone must have used it — the whiteboard still has notes on it. My assistant can't have been here; she was on a call with me until six. Someone might have borrowed the projector too, because it's missing from the cupboard. The cleaner could have moved it while tidying up, or maybe a colleague took it for another meeting. I should have labeled the equipment properly a long time ago — now nobody knows whose it is!</p>
@@ -6219,7 +6239,7 @@
 </div>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — пропавшая посылка</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -6288,7 +6308,7 @@
 <div class="trap"><b>Не путать с Past Perfect:</b> <span class="en">I had cut my hair</span> (Past Perfect, активный залог — я сама уже подстригла волосы до какого-то момента) — это совсем другое предложение, чем <span class="en">I had my hair cut</span> (каузатив — кто-то другой это сделал для меня). Разница всего в одном слове, а смысл противоположный.</div><div class="trap"><b>have ≠ get здесь не строго взаимозаменяемы:</b> в большинстве случаев оба варианта работают одинаково, но <span class="en">get something done</span> иногда подчёркивает усилие или то, что это наконец-то случилось: <span class="en">I finally got my car fixed</span> звучит естественнее, чем формальное <span class="en">had</span>, в разговорной речи.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">We're renovating our apartment this month. We had the kitchen redesigned by a local company, and we're getting the bathroom tiled next week. I don't have time to paint the walls myself, so we're having them painted by professionals too. Last year, we got our old furniture repaired instead of buying new pieces — it saved us a lot of money. Next month, I want to get my car serviced before the winter starts.</p>
@@ -6305,7 +6325,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность have/get + предмет + V3, что в сказке про Красавицу и Чудовище, но на реальных свадебных приготовлениях — кто-то другой делает работу вместо героев.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — подготовка к юбилею</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -6388,7 +6408,7 @@
 <div class="trap"><b>despite/in spite of — никогда с подлежащим и глаголом:</b> <span class="en">Despite it was raining</span> — ошибка. Нужно <span class="en">Despite the rain</span> (существительное) или <span class="en">Despite the fact that it was raining</span> (формально, с fact that). Для полноценного предложения — только although/even though.</div><div class="trap"><b>however не соединяет два предложения запятой:</b> <span class="en">It was raining, however we went</span> — так часто говорят неформально, но по стандарту нужна точка или точка с запятой перед however, а не запятая. В отличие от <span class="en">but</span>, которое как раз соединяется запятой.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">Although the project deadline was very tight, our team managed to finish on time. Despite working late every night that week, everyone stayed positive. The client was initially unhappy with the first draft. However, after we made the changes, they were very satisfied. Even though we had almost no budget for extra help, we found creative solutions. In spite of all the challenges, this was one of our most successful projects.</p>
@@ -6405,7 +6425,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность although/despite/however, что в сказке про кота в сапогах, но на реальном примере — экономика Сингапура вопреки её размеру и ресурсам.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — переезд в другой город</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -6489,7 +6509,7 @@
 <div class="trap"><b>wish + would — только про чужое поведение, не про себя:</b> нельзя сказать <span class="en">I wish I would...</span> о собственном желании — эта конструкция работает, только когда хочешь, чтобы ДРУГОЙ человек или ситуация изменились: <span class="en">I wish you would stop smoking</span> (ты хочешь, чтобы курить бросил ОН), а не сам говорящий.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">I wish I had more time to spend with my family. Work takes up almost all my day, and by the time I get home, I'm too tired to do anything. I wish I had planned my schedule better last year — now I'm stuck with back-to-back meetings every day. My colleague keeps interrupting me during calls, and I wish he would stop doing that. If only I had said something about it months ago, things might be different now.</p>
@@ -6506,7 +6526,7 @@
 <p class="why-note"><b>Почему так:</b> Та же связка wish/if only + Past Simple/Past Perfect/would, что в сказке про Золушку у камина, но в реальном разговоре о работе, языках и путешествиях.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — упущенная должность</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -6590,7 +6610,7 @@
 <div class="trap"><b>После инверсии — порядок в точности как в вопросе:</b> нельзя просто переставить наречие вперёд, оставив остальное как в утверждении. Неверно: <span class="en">Never I have seen...</span> Верно: <span class="en">Never have I seen...</span> — вспомогательный глагол выходит перед подлежащим, ровно как в <span class="en">Have I seen...?</span>, просто без вопросительного знака.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">Never have I worked with such a dedicated team. Not only did we finish the project early, but we also stayed under budget. No sooner had we submitted the report than the client called with more praise. Rarely do projects go this smoothly, so we celebrated properly. Little did we know that this success would lead to an even bigger contract next month.</p>
@@ -6607,7 +6627,7 @@
 <p class="why-note"><b>Почему так:</b> Та же связка инверсионных конструкций, что в сказке про Белоснежку — Never had/Not only... but also/No sooner had... than/Little did/Rarely does, только на истории про ложную космическую сенсацию.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — неожиданные результаты квартала</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -6690,7 +6710,7 @@
 <div class="trap"><b>What-cleft не выделяет человека напрямую:</b> нельзя сказать <span class="en">What called me was John</span> — так не работает. Для акцента на человеке нужен It-cleft: <span class="en">It was John who called me.</span> What-cleft — про действия, идеи и вещи, а не про то, КТО это сделал.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">It was our new manager who suggested working from home twice a week. At first, I was skeptical, but it was the extra time with my family that really changed my mind. What surprised me most was how much more productive I became. It wasn't the commute that bothered me before — it was the constant interruptions at the office. What I need now is to convince my team to try the same thing.</p>
@@ -6707,7 +6727,7 @@
 <p class="why-note"><b>Почему так:</b> Та же структура It is/was... who/that и What... is/was, что в сказке про Джека и бобовый стебель, но на реальном споре об изобретении телефона — акцент на конкретном человеке или идее.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — кто виноват в задержке</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -6790,7 +6810,7 @@
 <div class="trap"><b>Подлежащее причастного оборота должно совпадать с подлежащим главного предложения:</b> <span class="en">Walking to the station, the rain started</span> — ошибка: не дождь идёт пешком. Нужно: <span class="en">Walking to the station, I got caught in the rain.</span> Если подлежащие разные — причастный оборот использовать нельзя, нужны два отдельных предложения.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">Having worked at the company for ten years, she knew every department well. Feeling confident about the presentation, she walked into the meeting room. Asked about the budget cuts, she explained the situation calmly. Having listened to all the questions, she thanked the team for their patience. Exhausted after the long meeting, she finally went home to rest.</p>
@@ -6807,7 +6827,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность причастных оборотов, что в сказке про гадкого утёнка, но в описании дня спортсменки — V-ing, Having + V3 и V3 (пассив) вперемешку.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — утро перед важной встречей</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -6890,7 +6910,7 @@
 <div class="trap"><b>was going to почти всегда подразумевает «но не случилось»:</b> используя эту форму, ты как будто уже намекаешь на срыв плана, даже без явного «but». Если хочешь нейтрально описать будущее из прошлого без этого оттенка — используй <span class="en">would</span>, а не <span class="en">was going to</span>.</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">I was going to finish the project last week, but the client changed the requirements. My manager promised that the new schedule would give us more time. I was going to complain about it, but I decided to stay calm instead. We all knew this delay would affect the whole team. I was going to email the client myself, but my colleague offered to handle it.</p>
@@ -6907,7 +6927,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность was/were going to и would, что в сказке про Пиноккио, но в истории о смене профессии — планы из прошлого, которые сбылись не так, как задумывались.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — несостоявшиеся планы</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -6990,7 +7010,7 @@
 <div class="trap"><b>emphatic do — только в утверждениях, не с be:</b> нельзя сказать <span class="en">I do am tired</span> — глагол <span class="en">be</span> вообще не использует do-поддержку, даже для акцента. Правильно усилить <span class="en">be</span> просто ударением: <span class="en">I AM tired</span> (произносится с нажимом на am, без отдельного do).</div>
   </div>
   <div class="pane pane-texts">
-    <div class="reading-block">
+    <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
 <p class="storytext">"You never listen to my ideas," she said. "I do listen," he replied, "I just don't always agree." "You didn't even read my report," she continued. "I did read it," he said, "I just haven't replied yet." "Well, I do appreciate you saying that." "And I do want this project to succeed, believe me."</p>
@@ -7007,7 +7027,7 @@
 <p class="why-note"><b>Почему так:</b> Та же плотность эмфатического do/does/did, что в сказке про Питера Пэна, но в реальном споре о диете — усиление утверждения вопреки сомнению собеседника.</p>
 </div>
 </div>
-  <div class="reading-block">
+  <div class="reading-block" data-world="karolina">
 <div class="text-label">Текст 3 · Диалог — спор о домашних делах</div>
 <div class="mini-text">
 <div class="dialogue">
@@ -7203,24 +7223,157 @@
 
 <script>
 (function(){
-  /* ---------- ГЕРОИНЯ: имя — переменная ----------
-     В разметке и данных стоят токены, имя подставляется один раз при запуске,
-     смена имени — перезагрузка. Токены и правило для авторов текстов —
-     design/world/plan.md, §6. Дети постоянные (канон), героиню задаёт ученица. */
-  var HERO_KEY = "egHeroV1";
+  /* ---------- МИРЫ: одно приложение, два сюжета ----------
+     ROADMAP §6а, design/world-mom/plan.md §0. Общие у миров: правила, задания,
+     тесты, Тексты 2 и 4, интерфейс. Своё у мира: Текст 1 «Из жизни», Текст 3
+     (диалог), рамки Текстов 2 и 4 (.story-frame), картинки сюжета, экран мира,
+     сцены Speaking, темы Talk, героиня и её семья.
+
+     Почему data-world, а не перенос текстов в объект: тексты тем — готовая
+     разметка, её рисуют, проверяют и правят скриптами как HTML. Признак на
+     блоке ничего не переписывает, а мир добавляется соседним блоком.
+     При запуске (до подстановки имён, тап-перевода и слов темы) элементы
+     чужого мира удаляются из DOM — чужой текст никуда не попадает.
+
+     КАК ВСТРОИТЬ ТЕКСТ МИРА travel. Рядом с блоком karolina той же темы, в той
+     же .pane-texts, поставить свой блок с той же внутренней разметкой:
+       <div class="reading-block" data-world="travel">
+       <div class="text-label">Текст 1 · Из жизни</div>
+       <div class="mini-text">
+       <p class="storytext">… {{son1}} …</p>
+       <button class="btn btn-translate" type="button">Показать перевод</button>
+       <p class="ru-translation">… {{son1.и}} …</p>
+       <p class="why-note"><b>Почему так:</b> …</p>
+       </div>
+       </div>
+     Диалог — так же, «Текст 3 · Диалог — …», реплики <p class="dline"><span
+     class="speaker">{{hero}}:</span> …</p>. Рамка Текста 2 или 4 —
+     <p class="story-frame" data-world="travel">…</p> сразу после рамки karolina.
+     Картинка — <figure class="scene-img" data-world="travel">…</figure>.
+     Пока в теме нет ни одного блока своего мира, вместо сюжета стоит строка
+     «Глава этого мира скоро появится». Сцена Speaking и тема Talk другого
+     мира — объект в SP_SCENES / TK_DATA с полем world:"travel" (без поля —
+     karolina), картинки к ним — SP_FIG_W / TK_FIG_W. Имена — только токены
+     (plan.md §7), руками не писать. */
+  var WORLD_KEY = "egWorldV1", CAST_KEY = "egCastV1";
   function ruForms(list){ var a = list.split(" "); return {"и":a[0], "р":a[1], "д":a[2], "в":a[3], "т":a[4], "п":a[5]}; }
-  var HERO_DEFAULT = {en:"Karolina", ru:ruForms("Каролина Каролины Каролине Каролину Каролиной Каролине"), surname:"Sokolova", surnameRu:"Соколова"};
-  var KIDS = {
-    daughter:{en:"Alina", ru:ruForms("Алина Алины Алине Алину Алиной Алине")},
-    son:{en:"Rafael", ru:ruForms("Рафаэль Рафаэля Рафаэлю Рафаэля Рафаэлем Рафаэле")}
+  var WORLDS = {
+    karolina: {
+      title: "Karolina's world", who: "Каролина, 39 лет, Алматы: работа в фармкомпании, дочь и сын-школьники, кошка, собака и горы.",
+      heroKey: "egHeroV1",
+      hero: {en:"Karolina", ru:ruForms("Каролина Каролины Каролине Каролину Каролиной Каролине"), surname:"Sokolova", surnameRu:"Соколова"},
+      cast: {
+        daughter:{en:"Alina", ru:ruForms("Алина Алины Алине Алину Алиной Алине")},
+        son:{en:"Rafael", ru:ruForms("Рафаэль Рафаэля Рафаэлю Рафаэля Рафаэлем Рафаэле")}
+      }
+    },
+    // ключ нейтральный: мир не про конкретного человека, а про героиню, чьи дети в Европе
+    travel: {
+      title: "Four countries", who: "Героиня живёт в Алматы, дети учатся и работают в Европе: перелёты, визы, внуки и свой дизайн интерьеров.",
+      heroKey: "egHeroV1.travel",
+      hero: null,   // имени по умолчанию нет: вводит ученица (или приходит в семейной ссылке)
+      // публичные условные имена (plan.md §7); семейная версия заменяет их из #cast=
+      cast: {
+        son1:{en:"Mark", ru:ruForms("Марк Марка Марку Марка Марком Марке")},
+        son2:{en:"Anton", ru:ruForms("Антон Антона Антону Антона Антоном Антоне")},
+        dil:{en:"Polina", ru:ruForms("Полина Полины Полине Полину Полиной Полине")},
+        dau:{en:"Sonya", ru:ruForms("Соня Сони Соне Соню Соней Соне")},
+        gdau:{en:"Amira", ru:ruForms("Амира Амиры Амире Амиру Амирой Амире")},
+        gson:{en:"Leo", ru:ruForms("Лео Лео Лео Лео Лео Лео")},
+        cous1:{en:"Lyuba", ru:ruForms("Люба Любы Любе Любу Любой Любе")},
+        cous2:{en:"Nadya", ru:ruForms("Надя Нади Наде Надю Надей Наде")}
+      }
+    }
   };
   // Только буквы, пробел, дефис и апостроф: имя уходит и в разметку.
-  var NAME_EN = /^[A-Za-z\u00C0-\u024F][A-Za-z\u00C0-\u024F' \-]{0,29}$/;
-  var NAME_RU = /^[\u0400-\u04FF][\u0400-\u04FF' \-]{0,29}$/;
+  var NAME_EN = /^[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ' \-]{0,29}$/;
+  var NAME_RU = /^[Ѐ-ӿ][Ѐ-ӿ' \-]{0,29}$/;
   function cleanName(v, re){
     v = String(v || "").replace(/’/g, "'").replace(/\s+/g, " ").trim();
     return re.test(v) ? v.charAt(0).toUpperCase() + v.slice(1) : "";
   }
+  function cleanForms(ru){
+    var out = {}, ok = true;
+    "и р д в т п".split(" ").forEach(function(k){ out[k] = cleanName(ru && ru[k], NAME_RU); if(!out[k]) ok = false; });
+    return ok ? out : null;
+  }
+
+  // Семейная ссылка: …?world=travel#cast=<base64url JSON>. Фрагмент не уходит
+  // на сервер; имена сохраняются здесь, и фрагмент сразу стирается из адреса.
+  // Формат и сборка ссылки — tools/make-family-link.js.
+  (function(){
+    var m = /[#&]cast=([A-Za-z0-9_\-]+)/.exec(location.hash), q = /[?&]world=([a-z]+)/.exec(location.search);
+    if(m){
+      try{
+        var b = m[1].replace(/-/g, "+").replace(/_/g, "/"), bin = atob(b + "===".slice((b.length + 3) % 4));
+        var data = JSON.parse(decodeURIComponent(escape(bin))), cast = {};
+        Object.keys(WORLDS.travel.cast).forEach(function(k){
+          var p = data[k], en = p && cleanName(p.en, NAME_EN), ru = p && cleanForms(p);
+          if(en && ru) cast[k] = {en:en, ru:ru};
+        });
+        lsSet(CAST_KEY, JSON.stringify(cast));
+        var h = data.hero, hEn = h && cleanName(h.en, NAME_EN), hRu = h && cleanForms(h);
+        if(hEn && hRu){
+          var s = data.surname || {};
+          lsSet(WORLDS.travel.heroKey, JSON.stringify({en:hEn, ru:hRu, surname:cleanName(s.en, NAME_EN), surnameRu:cleanName(s["и"], NAME_RU)}));
+        }
+        lsSet(WORLD_KEY, "travel");
+      }catch(e){}
+    }
+    if(q && WORLDS[q[1]]) lsSet(WORLD_KEY, q[1]);
+    if(m || q){
+      var rest = location.search.replace(/([?&])world=[a-z]*&?/, "$1").replace(/[?&]$/, "");
+      try{ history.replaceState(history.state, "", location.pathname + rest); }catch(e){}
+    }
+  })();
+  var WORLD = lsGet(WORLD_KEY);
+  if(!WORLDS[WORLD]){
+    // у кого уже было имя или прогресс — это мир Karolina, выбирать заново не просим
+    WORLD = lsGet("egHeroV1") !== null || lsGet("tensesProgressV1") !== null ? "karolina" : null;
+    if(WORLD) lsSet(WORLD_KEY, WORLD);
+  }
+  var WORLD_CHOSEN = !!WORLD;
+  WORLD = WORLD || "karolina";
+  var W = WORLDS[WORLD];
+  document.body.setAttribute("data-cur-world", WORLD);
+
+  // чужой мир — из DOM; где своих блоков в теме нет, на месте первого — строка-заглушка
+  (function(){
+    var foreign = [].filter.call(document.querySelectorAll("[data-world]"), function(el){ return el.getAttribute("data-world") !== WORLD; });
+    var stubbed = [];
+    foreign.forEach(function(el){
+      var pane = el.parentNode;
+      if(el.classList.contains("reading-block") && pane.classList.contains("pane-texts") && stubbed.indexOf(pane) === -1 &&
+         !pane.querySelector('.reading-block[data-world="' + WORLD + '"]')){
+        stubbed.push(pane);
+        var stub = document.createElement("div");
+        stub.className = "reading-block world-soon-block";
+        stub.innerHTML = '<p class="world-soon">Глава этого мира скоро появится</p>';
+        el.parentNode.replaceChild(stub, el);
+      } else if(el.parentNode) el.parentNode.removeChild(el);
+    });
+    document.querySelectorAll(".world-name").forEach(function(el){ el.textContent = W.title; });
+  })();
+
+  /* ---------- ГЕРОИНЯ: имя — переменная ----------
+     В разметке и данных стоят токены, имя подставляется один раз при запуске,
+     смена имени — перезагрузка. Токены и правило для авторов текстов —
+     design/world/plan.md, §6 (мир travel — design/world-mom/plan.md, §7).
+     Семью задаёт канон мира (WORLDS.*.cast), героиню — ученица; имя хранится
+     у каждого мира своё (W.heroKey). */
+  var HERO_KEY = W.heroKey;
+  var HERO_DEFAULT = W.hero || {en:"", ru:ruForms("     "), surname:"", surnameRu:""};
+  // токены обоих миров разрешаются всегда: чужих блоков в DOM уже нет
+  var KIDS = {};
+  Object.keys(WORLDS).forEach(function(w){ Object.keys(WORLDS[w].cast).forEach(function(k){ KIDS[k] = WORLDS[w].cast[k]; }); });
+  (function(){
+    var own = null;
+    try{ own = JSON.parse(lsGet(CAST_KEY)); }catch(e){}
+    if(own) Object.keys(WORLDS.travel.cast).forEach(function(k){
+      var p = own[k], en = p && cleanName(p.en, NAME_EN), ru = p && cleanForms(p.ru);
+      if(en && ru) KIDS[k] = {en:en, ru:ru};
+    });
+  })();
   // Женские имена на -а/-я склоняются по правилу, остальные не склоняются.
   function declineRu(n){
     var s = n.slice(0, -1), last = n.slice(-1).toLowerCase(), prev = n.slice(-2, -1).toLowerCase();
@@ -7257,7 +7410,7 @@
   function spellName(s){
     return s.toUpperCase().split(/[ '\-]+/).map(function(w){ return w.split("").join("-"); }).join(" ");
   }
-  var HERO_TOKEN = /\{\{(hero|surname|spell|daughter|son)(?:\.([ирдвтп]))?\}\}/g;
+  var HERO_TOKEN = /\{\{(hero|surname|spell|daughter|son1|son2|son|dil|dau|gdau|gson|cous1|cous2)(?:\.([ирдвтп]))?\}\}/g;
   function heroText(s){
     if(s.indexOf("{{") === -1) return s;
     return s.replace(HERO_TOKEN, function(all, who, form){
@@ -7309,7 +7462,8 @@
     var d = document.createElement("dialog");
     d.id = "heroDlg"; d.className = "hero-dlg"; d.setAttribute("aria-labelledby", "heroTitle");
     d.innerHTML = '<form novalidate><h2 id="heroTitle" tabindex="-1" autofocus>Как зовут героиню?</h2>' +
-      '<p>Курс рассказывает о ней: тексты, диалоги и сцены. Впиши своё имя или оставь как есть.</p>' +
+      '<p>Курс рассказывает о ней: тексты, диалоги и сцены. ' + (W.hero ? 'Впиши своё имя или оставь как есть.' :
+        'Имени по умолчанию нет — впиши его. Фамилию можно оставить пустой.') + '</p>' +
       '<div class="hero-fields">' +
         field("en", "Имя латиницей", HERO.en, "en") + field("ru", "Имя по-русски", HERO.ru["и"], "ru") +
         field("surname", "Фамилия латиницей", HERO.surname, "en") + field("surnameRu", "Фамилия по-русски", HERO.surnameRu, "ru") +
@@ -7352,7 +7506,9 @@
       e.preventDefault();
       var next = {en:cleanName(el.en.value, NAME_EN), ru:{"и":cleanName(el.ru.value, NAME_RU)},
         surname:cleanName(el.surname.value, NAME_EN), surnameRu:cleanName(el.surnameRu.value, NAME_RU)};
-      var bad = !next.en ? "en" : !next.ru["и"] ? "ru" : !next.surname ? "surname" : !next.surnameRu ? "surnameRu" : "";
+      // в мире без героини по умолчанию фамилия не обязательна, но если начата — целиком
+      var needSur = !!W.hero || el.surname.value.trim() || el.surnameRu.value.trim();
+      var bad = !next.en ? "en" : !next.ru["и"] ? "ru" : needSur && !next.surname ? "surname" : needSur && !next.surnameRu ? "surnameRu" : "";
       if(bad){
         d.querySelector(".hero-err").textContent = el[bad].parentNode.firstChild.textContent + ": нужны " +
           (bad === "en" || bad === "surname" ? "латинские" : "русские") + " буквы.";
@@ -7371,6 +7527,38 @@
     if(cancel) cancel.addEventListener("click", close);
     d.addEventListener("cancel", function(e){ e.preventDefault(); if(!first) close(); });
     sample();
+    if(d.showModal) d.showModal(); else d.setAttribute("open", "");
+  }
+
+  // ----- выбор мира: при первом запуске и из настроек; смена — перезагрузка -----
+  function worldDialog(first){
+    if(document.getElementById("worldDlg")) return;
+    var d = document.createElement("dialog");
+    d.id = "worldDlg"; d.className = "hero-dlg world-dlg"; d.setAttribute("aria-labelledby", "worldTitle");
+    d.innerHTML = '<h2 id="worldTitle" tabindex="-1" autofocus>' + (first ? "С кем будем учить английский?" : "Мир курса") + '</h2>' +
+      '<p>Правила и задания одни и те же. Мир — это героиня и её жизнь в текстах, диалогах и сценах.</p>' +
+      '<div class="world-pick">' + Object.keys(WORLDS).map(function(k){
+        var on = WORLD_CHOSEN && k === WORLD;
+        return '<button type="button" class="world-opt' + (on ? ' on' : '') + '" data-pick="' + k + '" aria-pressed="' + on + '">' +
+          '<b class="en">' + spEsc(WORLDS[k].title) + '</b><span>' + spEsc(WORLDS[k].who) + '</span></button>';
+      }).join("") + '</div>' +
+      '<div class="hero-acts">' + (first ? '<span>Мир можно сменить позже в настройках. Прогресс по темам общий.</span>' :
+        '<button type="button" class="hero-cancel">Отмена</button>') + '</div>';
+    document.body.appendChild(d);
+    function close(){ d.close(); d.remove(); }
+    d.addEventListener("click", function(e){
+      var b = e.target.closest("[data-pick]");
+      if(b){
+        var was = lsGet(WORLD_KEY);
+        lsSet(WORLD_KEY, b.dataset.pick);
+        if(lsGet(WORLD_KEY) !== was) location.reload();
+        else if(!first) close();
+        else { close(); if(lsGet(HERO_KEY) === null) heroDialog(true); }   // хранилища нет — дальше без перезагрузки
+        return;
+      }
+      if(e.target.closest(".hero-cancel")) close();
+    });
+    d.addEventListener("cancel", function(e){ e.preventDefault(); if(!first) close(); });
     if(d.showModal) d.showModal(); else d.setAttribute("open", "");
   }
 
@@ -7914,6 +8102,7 @@
     else if(act === "speed") lsSet(SLOW_KEY, lsGet(SLOW_KEY) === "1" ? "0" : "1");
     else if(act === "colors") toggleColorPop(b);
     else if(act === "hero") heroDialog(false);
+    else if(act === "world") worldDialog(false);
     syncFoot();
   });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeColorPop(); });
@@ -8438,9 +8627,13 @@
   };
   // имя и фамилия героини переводятся по тапу; чужие значения словаря не трогаем
   var HERO_WORDS = {};
-  [[HERO.en, HERO.ru["и"], "имя"], [HERO.surname, HERO.surnameRu, "фамилия"]].forEach(function(x){
+  var heroNames = [[HERO.en, HERO.ru["и"], "имя"], [HERO.surname, HERO.surnameRu, "фамилия"]];
+  // в мире travel по тапу переводятся и имена семьи (в мире Karolina — как было)
+  if(WORLD !== "karolina") Object.keys(W.cast).forEach(function(k){ heroNames.push([KIDS[k].en, KIDS[k].ru["и"], "имя", KIDS[k].ru["р"]]); });
+  heroNames.forEach(function(x){
     var key = x[0].toLowerCase();
-    [[key, x[1] + " (" + x[2] + ")"], [key + "'s", (x[2] === "имя" ? HERO.ru["р"] : x[1]) + " (" + x[2] + ", притяж.)"]].forEach(function(y){
+    if(!key) return;
+    [[key, x[1] + " (" + x[2] + ")"], [key + "'s", (x[2] === "имя" ? x[3] || HERO.ru["р"] : x[1]) + " (" + x[2] + ", притяж.)"]].forEach(function(y){
       if(VOCAB_DICT.hasOwnProperty(y[0])) return;
       VOCAB_DICT[y[0]] = y[1];
       HERO_WORDS[y[0]] = 1;
@@ -8650,6 +8843,7 @@
   var placeSel = -1;
   function renderWorld(){
     var pins = document.getElementById("worldPins"), chips = document.getElementById("worldChips");
+    if(!pins) return;   // у мира пока нет карты (заглушка экрана мира)
     if(!pins.children.length){
       PLACES.forEach(function(p, i){
         var name = p.en + " — " + p.ru;
@@ -10107,6 +10301,8 @@
       ]
     }
   ];
+  // мир: сцена с полем world — своего мира, без поля — karolina (см. «МИРЫ»)
+  SP_SCENES = SP_SCENES.filter(function(sc){ return (sc.world || "karolina") === WORLD; });
   heroFill(SP_SCENES);
 
   function spEl(id){ return document.getElementById(id); }
@@ -10198,16 +10394,19 @@
       label+(done ? '<span class="sp-done">✓</span>' : "")+'</button>';
   }
   // Картинки к сценам: готовыми тегами, чтобы tools/check.js видел их как обычные.
-  var SP_FIG = {
+  // По миру: SP_FIG_W.<мир>.<id сцены>.
+  var SP_FIG_W = {karolina: {
     client: '<figure class="scene-img"><img src="assets/img/scene-client.webp" srcset="assets/img/scene-client-640.webp 640w, assets/img/scene-client.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{hero}} shows a chart and a white box to a buyer in glasses across a meeting table; snowy roofs and mountains outside"></figure>',
     call: '<figure class="scene-img"><img src="assets/img/scene-call.webp" srcset="assets/img/scene-call-640.webp 640w, assets/img/scene-call.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="A split picture of a phone call: {{hero}} at her office desk on the left, an assistant with a headset writing a note on the right"></figure>'
-  };
+  }};
+  var SP_FIG = SP_FIG_W[WORLD] || {};
   heroFill(SP_FIG);
 
   function spRenderScenes(){
     var box = spEl("spScenes");
     if(!box) return;
     if(spRun){ box.innerHTML = ""; return; }
+    if(!SP_SCENES.length){ box.innerHTML = '<p class="world-soon">Сцены этого мира скоро появятся.</p>'; return; }   // счётчики на кнопках — ниже, у TK_DATA
     var prog = spLoad();
     var html = spVoice ? "" :
       '<p class="sp-note">В этом браузере нет английского голоса, поэтому «На слух» и кнопки 🔊 скрыты. Они появятся там, где в системе установлена английская озвучка.</p>';
@@ -10521,6 +10720,12 @@
     3: { t: "Собеседование", d: "Рассказ о себе, истории STAR, пробное интервью." }
   };
   var TK_DATA = [{"id":1,"block":1,"t":"About me","ru":"Знакомство: о себе","gr":["Present Simple","to be","have got / have"],"warm":["What's your name? Where are you from?","Where do you live now? How long have you lived there?","Who do you live with?","Do you have any brothers, sisters or kids? What are they like?","What do you do?","What do you like doing in your free time?","What are you good at? What are you not very good at?","What do you like about your city?"],"ph":[["I'm from … , but now I live in …","Я из …, но сейчас живу в …"],["I've lived here for ten years.","Я живу здесь десять лет."],["I live with my family.","Я живу с семьёй."],["I have a younger sister. She goes to school.","У меня есть младшая сестра. Она ходит в школу."],["She's really into music.","Она очень увлекается музыкой."],["I work for a food company.","Я работаю в пищевой компании."],["I'm an account manager.","Я менеджер по работе с клиентами."],["I work with big supermarket chains.","Я работаю с крупными сетями супермаркетов."],["In my free time I like walking and reading.","В свободное время я люблю гулять и читать."],["I'm not very good at cooking.","Готовка у меня не очень получается."],["To be honest, I don't have much free time.","Честно говоря, свободного времени у меня немного."],["What about you?","А вы? / А ты?"],["Nice to meet you.","Приятно познакомиться."]],"box":{"t":"Частые ошибки этого урока","h":"<table><tr><td>I have 40 years</td><td><b>I'm 40.</b></td></tr><tr><td>I live here since 2015</td><td><b>I've lived here since 2015.</b></td></tr><tr><td>I work in food company</td><td><b>in <u>a</u> food company</b></td></tr><tr><td>He like football</td><td><b>He like<u>s</u> football.</b></td></tr><tr><td>Where you live?</td><td><b>Where <u>do</u> you live?</b></td></tr></table>"},"model":{"t":"Образец: {{hero.и}} рассказывает о себе","lines":[["Hi! My name is {{hero}}.","Привет! Меня зовут {{hero.и}}."],["I'm from a small town near the sea, but now I live in a big city with my family.","Я из маленького городка у моря, но сейчас живу в большом городе с семьёй."],["I've lived here for ten years.","Я живу здесь десять лет."],["I have a younger sister. She's still at school, and she's really into music.","У меня есть младшая сестра. Она ещё учится в школе и очень увлекается музыкой."],["I work for a food company.","Я работаю в пищевой компании."],["I'm an account manager, so I work with big supermarket chains.","Я менеджер по работе с клиентами, поэтому работаю с крупными сетями супермаркетов."],["My job is interesting, but it's quite busy.","Работа интересная, но довольно напряжённая."],["In my free time I like walking in the park and reading.","В свободное время я люблю гулять в парке и читать."],["To be honest, I don't have much free time!","Честно говоря, свободного времени у меня немного!"],["On weekends we usually visit my parents or go to the mountains.","По выходным мы обычно ездим к моим родителям или в горы."]]},"fu":["Why?","How long …?","What do you like most about …?","Can you tell me more about …?","Really? Why is that?"],"my":[["Расскажи о себе 6–8 предложениями","Кто, откуда, где живёшь, семья, работа, хобби. Сначала по-английски, русский — только если застрял(а)."],["Три вопроса новому знакомому","Те, что ты сама задашь, а не только ответишь."]],"s432":"Расскажи о себе","tasks":["Каждый день 1 минута на диктофон: «About me». К концу недели — без бумажки.","Включить фразы урока 🔊 и повторять одновременно с диктором (shadowing), 5 минут.","Написать 5 предложений о близком человеке: что любит, что умеет, чем занимается."],"roles":[{"t":"Кофе-брейк на конференции","a":{"goal":"Познакомься, расскажи о себе 4–5 предложениями и задай собеседнику минимум 3 вопроса.","hints":["Nice to meet you.","Where are you from?","What do you do?","What about you?"]},"b":{"brief":"Вы коллега из зарубежного офиса. Отвечайте коротко, чтобы партнёр сам задавал вопросы. Спросите про семью и работу.","moves":["Hi! I don't think we've met. I'm Tom.","So, where are you based?","Do you have any brothers or sisters?"],"twist":"Неожиданный вопрос: «Why did you choose your job?»"}},{"t":"Новый сосед","a":{"goal":"Расскажи о себе и семье, спроси про район: где магазин, хорошая ли школа или парк рядом.","hints":["We live on the third floor.","Is there a good café near here?","Where's the nearest supermarket?"]},"b":{"brief":"Вы только что въехали. Спросите, сколько партнёр здесь живёт и чем занимается.","moves":["Hi, I'm your new neighbour. We moved in yesterday.","How long have you lived here?","What do you do in your free time?"],"twist":"Пригласите на кофе в субботу — партнёру нужно вежливо согласиться или отказаться."}}],"dlgs":[{"t":"Знакомство на конференции","a":"Tom","b":"Anna","lines":[["a","Hi! I don't think we've met. I'm Tom.","Привет! Кажется, мы не знакомы. Я Том."],["b","Nice to meet you, Tom. I'm Anna.","Приятно познакомиться, Том. Я Анна."],["a","Nice to meet you too. So, where are you from, Anna?","Мне тоже. Так откуда вы, Анна?"],["b","I'm from a small town near the sea, but now I live in Berlin.","Я из маленького городка у моря, но сейчас живу в Берлине."],["a","Oh, nice. How long have you lived there?","О, здорово. Как давно вы там живёте?"],["b","For about six years. I moved here for work. And you?","Около шести лет. Переехала по работе. А вы?"],["a","I'm local, born and raised here. What do you do?","Я местный, здесь родился и вырос. Чем вы занимаетесь?"],["b","I work for a software company. I'm a project manager. What about you?","Я работаю в IT-компании, менеджер проектов. А вы?"],["a","I'm a designer. Do you have any free time with a job like that?","Я дизайнер. А у вас есть свободное время при такой работе?"],["b","To be honest, not much. But I like walking and reading.","Честно говоря, немного. Но я люблю гулять и читать."],["a","Same here! Well, it was great talking to you.","Я тоже! Что ж, было приятно поговорить."],["b","You too. See you around!","Взаимно. Увидимся!"]]}]},{"id":2,"block":1,"t":"My day","ru":"Мой день: обычный и вчерашний","gr":["Present Simple — обычно","Past Simple — вчера","неправильные глаголы"],"warm":["What time do you usually get up?","How do you get to work? How long does it take?","What did you do yesterday?","What time did you get home?","Who did you talk to in the evening?","What did you have for dinner?","What did you do in the evening?","Was yesterday a good day? Why?"],"ph":[["I usually get up at seven.","Обычно я встаю в семь."],["I wake up at half past six, but I get up at seven.","Просыпаюсь в полседьмого, а встаю в семь."],["First I make breakfast, then I go to work.","Сначала готовлю завтрак, потом еду на работу."],["I drive to work. It takes me about thirty minutes.","Я езжу на работу на машине. Это занимает около 30 минут."],["I had a lot of meetings.","У меня было много встреч."],["I had lunch with a colleague.","Я пообедал(а) с коллегой."],["I left work at six.","Я закончил(а) работу в шесть."],["I picked up some groceries on my way home.","По дороге домой я заехал(а) в магазин за продуктами."],["We had dinner at home.","Мы поужинали дома."],["I called my parents.","Я позвонил(а) родителям."],["It was a long day. I was exhausted.","Был длинный день. Я страшно устала."],["After that … / Then … / Finally …","После этого… / Потом… / Наконец…"],["Nothing special.","Ничего особенного."],["How was your day?","Как прошёл твой день?"]],"box":{"t":"Неправильные глаголы этого урока","h":"<table><tr><th>сейчас</th><th>вчера</th><th></th></tr><tr><td>get up</td><td><b>got up</b></td><td>вставать</td></tr><tr><td>wake up</td><td><b>woke up</b></td><td>просыпаться</td></tr><tr><td>take</td><td><b>took</b></td><td>отвозить, занимать (время)</td></tr><tr><td>drive</td><td><b>drove</b></td><td>ехать за рулём</td></tr><tr><td>have</td><td><b>had</b></td><td>иметь, есть (еду)</td></tr><tr><td>leave</td><td><b>left</b></td><td>уходить</td></tr><tr><td>go</td><td><b>went</b></td><td>идти, ехать</td></tr><tr><td>make</td><td><b>made</b></td><td>делать, готовить</td></tr></table><p>Отрицание и вопрос — через <b>did</b>, а глагол снова простой: <i>I didn't <b>go</b>. Did you <b>go</b>?</i></p>"},"model":{"t":"Образец: вчерашний день","lines":[["Yesterday was a busy day.","Вчера был насыщенный день."],["I woke up at half past six, but I got up at seven.","Я проснулся(ась) в полседьмого, но встала в семь."],["I made breakfast and took the dog for a walk.","Я приготовил(а) завтрак и погулял(а) с собакой."],["Then I drove to the office. It took me forty minutes because of the traffic.","Потом поехала в офис. Дорога заняла 40 минут из-за пробок."],["In the morning I had two online meetings.","Утром у меня было две онлайн-встречи."],["After lunch I visited the office of a client.","После обеда я съездил(а) в офис клиента."],["I finished work at six and picked up some groceries on the way home.","Закончил(а) работу в шесть и по дороге домой заехал(а) в магазин."],["I had dinner at home, and I called my parents.","Я поужинал(а) дома и позвонил(а) родителям."],["I went to bed at eleven.","Легла спать в одиннадцать."],["I was tired, but it was a good day.","Я устал(а), но день был хороший."]]},"fu":["What happened next?","How long did it take?","Who were you with?","How did you feel?","Is it always like this?"],"my":[["Мой обычный будний день","Present Simple: I get up… I take… I usually…"],["Мой вчерашний день","Past Simple: I got up… I took… I had…"]],"s432":"Мой вчерашний день","tasks":["Каждый вечер неделю: 1 минута на диктофон «Today I…». Это главная домашка блока.","Выписать 10 глаголов, которые ты чаще всего говоришь о своём дне, и их формы прошедшего времени.","Тема в приложении: Past Simple (если ошибки с did / went)."],"roles":[{"t":"Вечерний звонок другу","a":{"goal":"Расскажи про свой день минимум 6 предложениями со связками first / then / after that. В конце спроси: How was your day?","hints":["First I …","Then I …","After that …","In the evening …"]},"b":{"brief":"Вы друг. Слушайте и задавайте уточнения.","moves":["Hi! How was your day?","What time did you finish?","Why so late?"],"twist":"«Did anything funny happen today?» — нужно что-то придумать на ходу."}},{"t":"Детектив: алиби","a":{"goal":"Тебя подозревают. Докажи, где ты был(а) вчера с утра до вечера, называя точное время.","hints":["At nine o'clock I was …","I was at the office from … to …","I can prove it. My colleague saw me."]},"b":{"brief":"Вы детектив. Спрашивайте про конкретное время.","moves":["Where were you yesterday at three p.m.?","Who were you with?","What did you do after that?"],"twist":"Перепутайте деталь: «So you left the office at five?» — партнёр должен поправить: «No, I left at six.»"}}],"dlgs":[{"t":"Вечерний звонок другу","a":"Sam","b":"Kate","lines":[["a","Hi, Kate! How was your day?","Привет, Кейт! Как прошёл день?"],["b","Long, but good. I got up at six because of an early meeting.","Долгий, но хороший. Встала в шесть из-за ранней встречи."],["a","Wow, that's early. What time did you finish?","Ого, рано. Во сколько закончила?"],["b","At seven. I left the office late and got home at eight.","В семь. Ушла из офиса поздно, дома была в восемь."],["a","Did you have dinner?","Ты поужинала?"],["b","Yes, I made pasta and then I watched a series.","Да, приготовила пасту, а потом смотрела сериал."],["a","Sounds nice. Was it a good episode?","Звучит здорово. Серия хорошая?"],["b","Not really. I fell asleep halfway.","Не очень. Я заснула на середине."],["a","Ha! You must have been exhausted.","Ха! Ты, наверное, совсем вымоталась."],["b","I was. Tomorrow I'm going to bed earlier.","Да. Завтра лягу пораньше."]]}]},{"id":3,"block":1,"t":"Weekends and plans","ru":"Выходные, хобби, планы","gr":["Past Simple","going to / Present Continuous для планов","like / enjoy + -ing"],"warm":["What did you do last weekend?","What are you doing this weekend?","Do you prefer staying at home or going out?","What's your favourite place in your city?","What do you enjoy doing on Sundays?","What are you going to do on your next holiday?"],"ph":[["Last weekend we went to the mountains.","В прошлые выходные мы ездили в горы."],["We stayed at home and relaxed.","Мы остались дома и отдохнули."],["This Saturday I'm meeting a friend.","В эту субботу я встречаюсь с подругой (уже договорились)."],["I'm going to clean the flat.","Я собираюсь убраться в квартире (план)."],["I'm not sure yet. Maybe we'll go to the cinema.","Ещё не знаю. Может, сходим в кино."],["It depends on the weather.","Зависит от погоды."],["I prefer staying at home to going out.","Я предпочитаю сидеть дома, а не ходить куда-то."],["I enjoy cooking. / I can't stand shopping.","Я люблю готовить. / Терпеть не могу шопинг."],["Any plans for the weekend?","Есть планы на выходные?"],["Why don't we meet on Sunday?","Почему бы нам не встретиться в воскресенье?"],["Sounds great! / That works for me.","Звучит отлично! / Мне подходит."],["I'm afraid I can't. I'm busy on Saturday.","Боюсь, не смогу. В субботу я занята."],["Really? Wow! / Lucky you! / That's a pity.","Правда? Ого! / Везёт тебе! / Жаль."]],"box":null,"model":{"t":"Образец: прошлые и следующие выходные","lines":[["Last weekend was really nice.","Прошлые выходные были очень приятными."],["On Saturday morning I went to a football match with a friend. Our team won!","В субботу утром я ходил(а) с другом на футбольный матч. Наша команда выиграла!"],["In the afternoon we stayed at home and relaxed.","Днём мы остались дома и отдыхали."],["On Sunday we went to the mountains with friends. The weather was great.","В воскресенье поехали в горы с друзьями. Погода была отличная."],["This weekend I'm going to clean the flat — not very exciting!","В эти выходные я собираюсь убраться — не очень захватывающе!"],["On Saturday evening I'm meeting an old friend from university.","В субботу вечером встречаюсь со старой подругой из университета."],["We're having dinner at a new Italian restaurant.","Ужинаем в новом итальянском ресторане."],["On Sunday I'm not sure yet. Maybe we'll go to the cinema. It depends on the weather.","Насчёт воскресенья ещё не знаю. Может, пойдём в кино. Зависит от погоды."]]},"fu":["Who did you go with?","Did you enjoy it?","Would you do it again?","What's your perfect weekend?"],"my":[["Мои прошлые выходные","6 предложений в Past Simple."],["Мой идеальный выходной","I'd like to… / I'd love to…"]],"s432":"Мои прошлые выходные","tasks":["В понедельник: 1 минута на диктофон «Last weekend I…».","В пятницу: 3 предложения о планах (I'm going to… / I'm meeting…).","Выучить 5 реакций: Really? / Wow! / Lucky you! / That's a pity. / Me too."],"roles":[{"t":"Договориться о встрече","a":{"goal":"Найдите время и место для встречи. Твоё расписание: суббота утро — спортзал; суббота вечер — свободно; воскресенье — у родителей.","hints":["Are you free on …?","How about …?","I'm afraid I'm busy then.","That works for me."]},"b":{"brief":"Вы свободны только в субботу вечером и в воскресенье днём. Сначала предложите воскресенье.","moves":["Let's meet this weekend!","How about Sunday afternoon?"],"twist":"Предложите место, которое партнёру не понравится («a sushi bar») — ему нужно предложить другое: Why don't we …?"}},{"t":"Понедельник в офисе","a":{"goal":"Расскажи, как прошли выходные, и спроси в ответ. Реагируй на то, что услышишь.","hints":["It was great / quiet / busy.","What about you?","Really? What was it like?"]},"b":{"brief":"Вы коллега у кофемашины.","moves":["Morning! How was your weekend?","Did you do anything special?"],"twist":"Скажите что-то неожиданное: «I went skydiving!» — нужно отреагировать и задать 2 вопроса."}}],"dlgs":[{"t":"Планы на выходные","a":"{{hero}}","b":"Jack","lines":[["a","Hi Jack! Any plans for the weekend?","Привет, Джек! Есть планы на выходные?"],["b","Not yet. I'm free on Saturday. What about you?","Пока нет. В субботу свободен. А у тебя?"],["a","I'm going to the cinema on Saturday afternoon. Do you want to come?","В субботу днём иду в кино. Хочешь пойти?"],["b","Sounds great! What's on?","Звучит отлично! Что идёт?"],["a","A new comedy. The show starts at four.","Новая комедия. Сеанс в четыре."],["b","That works for me. How about dinner afterwards?","Мне подходит. Как насчёт ужина после?"],["a","I'm afraid I can't. I'm meeting my parents in the evening.","Боюсь, не получится. Вечером я встречаюсь с родителями."],["b","No problem. Let's meet at the cinema at quarter to four.","Не проблема. Встретимся у кинотеатра без четверти четыре."],["a","Perfect. See you on Saturday!","Отлично. До субботы!"]]}]},{"id":4,"block":1,"t":"Travel and experience","ru":"Поездки и жизненный опыт","gr":["Present Perfect: have you ever …?","Past Simple: когда именно","сравнение"],"warm":["Have you ever been abroad?","Where did you go on your last holiday?","What's the most beautiful place you've ever seen?","Have you ever travelled for work?","Do you prefer the sea or the mountains? Why?","Where would you like to go next?"],"ph":[["Have you ever been to Turkey?","Ты когда-нибудь была в Турции?"],["Yes, I have. I went there in 2019.","Да. Я ездил(а) туда в 2019-м."],["No, I've never been there.","Нет, никогда там не была."],["I've been to Georgia twice.","Я был(а) в Грузии дважды."],["We stayed in a small hotel near the sea.","Мы жили в маленьком отеле у моря."],["We flew there. It was a four-hour flight.","Мы летели самолётом, перелёт четыре часа."],["The food was amazing.","Еда была потрясающая."],["The best part was … / The worst part was …","Лучшее было … / Хуже всего было …"],["I've always wanted to go to Italy.","Я всегда хотел(а) поехать в Италию."],["I've never tried …","Я никогда не пробовала …"],["I went on a business trip to Istanbul.","Я ездил(а) в командировку в Стамбул."],["I'd definitely go back.","Я бы точно вернулась туда."],["I'm afraid there's a problem with my room.","Боюсь, с моим номером проблема."],["Could you … , please?","Не могли бы вы … ?"]],"box":{"t":"Present Perfect или Past Simple?","h":"<p><b>Have you ever been…?</b> — опыт вообще, когда — неважно. <b>When did you go?</b> — как только появилось «когда», переходим в Past Simple.</p><p><i>I've been to Turkey. — I went there <u>in 2019</u>.</i></p><p>Ошибка: <s>I have been there last year</s> → <b>I was there last year.</b></p>"},"model":{"t":"Образец: моё путешествие","lines":[["I love travelling, but I don't travel very often.","Я люблю путешествовать, но езжу нечасто."],["I've been to Turkey twice and to Georgia once.","Я был(а) в Турции дважды и в Грузии один раз."],["Last summer we went to Georgia with my family.","Прошлым летом мы ездили в Грузию всей семьёй."],["We flew to Tbilisi, and then we went to Batumi by train.","Мы прилетели в Тбилиси, а потом поехали в Батуми на поезде."],["We stayed in a small hotel near the sea.","Жили в маленьком отеле у моря."],["The food was amazing — I've never eaten so much cheese in my life!","Еда была потрясающая — я никогда в жизни не ела столько сыра!"],["The best part was the mountains. The worst part was the heat.","Лучше всего были горы. Хуже всего — жара."],["I've also been on a business trip to Istanbul for a conference.","Ещё я ездил(а) в командировку в Стамбул на конференцию."],["I've always wanted to go to Italy. Maybe next year!","Всегда хотела в Италию. Может, в следующем году!"]]},"fu":["When was that?","Who did you go with?","What was the best part?","Would you go there again?"],"my":[["Моё лучшее путешествие","Куда, когда, с кем, что было лучше и хуже всего."],["Где я был(а) и где не была","5 предложений: I've been to… / I've never been to… / I've always wanted to…"]],"s432":"Моё лучшее путешествие","tasks":["1 минута на диктофон: моё лучшее путешествие.","Составить 5 вопросов Have you ever…? и задать их партнёру или себе вслух.","Тема в приложении: Present Perfect vs Past Simple."],"roles":[{"t":"Турагентство","a":{"goal":"Ты клиент. Нужен отпуск: лето, море, 7 дней, бюджет ограничен. Объясни, что хочешь, и задай минимум 3 вопроса.","hints":["I'm looking for a holiday by the sea.","How much is it?","Is breakfast included?","How far is it from the beach?"]},"b":{"brief":"Вы турагент. Предложите два варианта: Турция (дороже, всё включено) и Грузия (дешевле, только завтраки).","moves":["How can I help you?","When would you like to go?","What's your budget?"],"twist":"После выбора: «I'm sorry, that hotel is fully booked in July.» — клиенту нужно решить, что делать."}},{"t":"Проблема при заселении","a":{"goal":"В номере две отдельные кровати и вид на парковку, а ты бронировал(а) вид на море. Вежливо, но настойчиво добейся другого номера.","hints":["I'm afraid there's a problem with my room.","I booked a room with a sea view.","Could you check, please?","Is there anything you can do?"]},"b":{"brief":"Вы администратор отеля. Сначала говорите, что свободных номеров нет.","moves":["Good evening. How can I help?","I'm sorry, the hotel is full tonight."],"twist":"Если гость вежлив и настойчив — предложите номер получше завтра или бесплатный ужин."}}],"dlgs":[{"t":"Рассказ о поездке","a":"Ben","b":"Lena","lines":[["a","Have you ever been to Italy?","Ты когда-нибудь была в Италии?"],["b","Yes, I have. I went to Rome two years ago.","Да. Два года назад я ездила в Рим."],["a","How was it?","Как там?"],["b","Amazing. The food was great and the weather was perfect.","Потрясающе. Еда была отличная, а погода идеальная."],["a","Did you stay in a hotel?","Ты жила в отеле?"],["b","Yes, a small one near the centre. The best part was the old streets in the evening.","Да, в маленьком, недалеко от центра. Лучше всего были старые улочки вечером."],["a","I've never been there. Would you go back?","Я там никогда не был. Ты бы вернулась?"],["b","Definitely. I've always wanted to see Venice too.","Обязательно. Я всегда хотела увидеть и Венецию."],["a","Then maybe we should plan a trip together!","Тогда, может, спланируем поездку вместе!"],["b","Ha, why not?","Ха, почему бы и нет?"]]}]},{"id":5,"block":2,"t":"My job","ru":"Моя работа: должность и обязанности","gr":["Present Simple","Present Perfect: I've been … for …","лексика работы"],"warm":["What do you do?","What kind of company do you work for?","What are your main responsibilities?","Who are your clients or customers?","How long have you worked there?","What do you like about your job?","What's the most difficult part?"],"ph":[["I work as an account manager at a food company.","Я работаю менеджером по работе с клиентами в пищевой компании."],["I'm responsible for our work with supermarket chains.","Я отвечаю за работу с сетями супермаркетов."],["I manage relationships with key clients — big chains and distributors.","Я веду отношения с ключевыми клиентами — крупными сетями и дистрибьюторами."],["My main task is to …","Моя главная задача — …"],["I negotiate annual agreements and marketing contracts.","Я веду переговоры по годовым соглашениям и маркетинговым договорам."],["I make sure our products are on the shelves.","Я слежу, чтобы наши продукты были на полках."],["I analyse sales data every month.","Каждый месяц я анализирую данные продаж."],["I work closely with the marketing team and the sales reps.","Я тесно работаю с маркетингом и торговыми представителями."],["I report to the head of sales.","Я подчиняюсь руководителю отдела продаж."],["I've been in this role for four years.","Я на этой должности четыре года."],["What I like most about my job is …","Больше всего в работе мне нравится …"],["The most challenging part is …","Самое сложное — …"]],"box":{"t":"Рабочая лексика: продажи и клиенты","h":"<table><tr><td>retail chain</td><td>торговая сеть</td></tr><tr><td>distributor</td><td>дистрибьютор</td></tr><tr><td>listing, to list a product</td><td>ввод в ассортимент</td></tr><tr><td>shelf space</td><td>место на полке</td></tr><tr><td>promotion</td><td>акция</td></tr><tr><td>sell-in / sell-out</td><td>отгрузки в сеть / продажи покупателям</td></tr><tr><td>target, to hit / miss a target</td><td>план, выполнить / не выполнить</td></tr><tr><td>trade terms, discount, bonus</td><td>коммерческие условия, скидка, бонус</td></tr><tr><td>buyer / purchasing manager</td><td>закупщик</td></tr><tr><td>margin</td><td>маржа</td></tr></table><p>Работа другая — меняйте слова на свои. Не работаете сейчас? Рассказывайте о прошлой работе или об учёбе.</p>"},"model":{"t":"Образец: моя работа","lines":[["I work as an account manager at a food company.","Я работаю менеджером по работе с клиентами в пищевой компании."],["I've been in this role for four years.","Я на этой должности четыре года."],["I'm responsible for our work with big supermarket chains in my region.","Я отвечаю за работу с крупными сетями супермаркетов в моём регионе."],["My main task is to make sure that our products are on the shelves and that the chains buy enough of them.","Моя главная задача — чтобы наши продукты были на полках и сети закупали их достаточно."],["I negotiate annual agreements, plan promotions and analyse sales data every month.","Я веду переговоры по годовым соглашениям, планирую акции и ежемесячно анализирую продажи."],["I work closely with the marketing team and our sales reps.","Я тесно работаю с маркетингом и нашими торговыми представителями."],["I report to the head of sales.","Я подчиняюсь руководителю отдела продаж."],["What I like most about my job is working with people.","Больше всего мне нравится работать с людьми."],["The most challenging part is the targets — they grow every year!","Самое сложное — планы: они растут каждый год!"]]},"fu":["What does an account manager do exactly?","How many clients do you have?","What's a typical day like?","What would you change in your job?"],"my":[["Моя работа","Должность, сколько лет, клиенты, задачи, с кем работаешь, что нравится. 6–8 предложений."],["Как объяснить мою работу человеку из другой сферы","3–4 простых предложения, без терминов."]],"s432":"Моя работа","tasks":["1 минута на диктофон: «My job».","Выбрать 8 слов из рабочей лексики, которые реально нужны, и составить с каждым предложение про свою работу.","Сравнить ответ в «Моей версии» с образцом: что у тебя по-другому и как это сказать."],"roles":[{"t":"Объяснить работу человеку из другой сферы","a":{"goal":"Гость на вечеринке ничего не знает о твоей работе. Объясни простыми словами, чем ты занимаешься и зачем это нужно.","hints":["It's a bit like …","Basically, I …","For example, …","No, I'm not a … I …"]},"b":{"brief":"Вы англоязычный гость на вечеринке. Задавайте наивные вопросы.","moves":["So, what do you do?","So you sell things? Are you a shop assistant?","Is it a boring job?"],"twist":"«Sounds a bit boring. Is it?» — партнёру нужно объяснить, что в работе интересного."}},{"t":"Нетворкинг на конференции","a":{"goal":"Ты говоришь с коллегой из другой страны. Опиши клиентов, команду и одну типичную проблему. Задай ему 2 вопроса о его рынке.","hints":["My biggest client has about … stores.","In our market …","How does it work in your country?"]},"b":{"brief":"Вы коллега из Польши. Сравнивайте рынки, рассказывайте про свои сети.","moves":["In Poland, chains are getting bigger every year. Is it the same in your country?","How many clients do you have?","What's your biggest challenge right now?"],"twist":"«Would you like to work abroad one day?»"}}],"dlgs":[{"t":"Разговор на вечеринке","a":"Guest","b":"{{hero}}","lines":[["a","So, what do you do?","Так чем вы занимаетесь?"],["b","I work as an account manager at a food company.","Я менеджер по работе с клиентами в пищевой компании."],["a","Oh, interesting. What does that mean exactly?","О, интересно. А что именно это значит?"],["b","Basically, I work with big supermarket chains. I make sure our products are on their shelves.","По сути, я работаю с крупными сетями супермаркетов. Слежу, чтобы наши продукты были у них на полках."],["a","Is it a busy job?","Работа напряжённая?"],["b","Quite. I negotiate contracts, plan promotions and check sales every month.","Вполне. Веду переговоры по контрактам, планирую акции и ежемесячно проверяю продажи."],["a","How long have you been doing it?","Как давно вы этим занимаетесь?"],["b","For four years now. I really like working with people.","Уже четыре года. Мне очень нравится работать с людьми."],["a","And what's the hardest part?","А что самое сложное?"],["b","The targets. They grow every year!","Планы. Они растут каждый год!"]]}]},{"id":6,"block":2,"t":"My working week","ru":"Рабочая неделя, планы и текущие проекты","gr":["частотность: usually, twice a week","Present Continuous: сейчас работаю над …","have to / don't have to"],"warm":["What does a typical working week look like for you?","How often do you meet clients or colleagues?","Do you work from home sometimes?","What are you working on at the moment?","Which day is the busiest? Why?","What do you spend most of your time on?"],"ph":[["On Mondays we usually have a team call.","По понедельникам у нас обычно созвон команды."],["I visit clients two or three times a week.","Я встречаюсь с клиентами два-три раза в неделю."],["I work from home on Fridays.","По пятницам я работаю из дома."],["At the moment I'm working on a promotion with one of our chains.","Сейчас я работаю над акцией с одной из наших сетей."],["We're launching a new product next month.","В следующем месяце у нас запуск нового продукта."],["I spend a lot of time on emails and in the car.","Я много времени трачу на почту и в машине."],["I have to send a report every Friday.","Каждую пятницу я должен(на) отправлять отчёт."],["I don't have to be in the office every day.","Мне не обязательно быть в офисе каждый день."],["The busiest time is the end of the quarter.","Самое горячее время — конец квартала."],["We're on track. / I'm a bit behind schedule.","Идём по плану. / Я немного отстаю."],["I try to plan my week in advance.","Я стараюсь планировать неделю заранее."],["Are you free on Wednesday afternoon?","Вы свободны в среду после обеда?"],["I'm afraid I'm busy then. How about Thursday?","Боюсь, я тогда занят(а). Может, в четверг?"]],"box":{"t":"Как часто","h":"<p><b>always → usually → often → sometimes → rarely → never</b></p><p>Эти слова стоят перед глаголом: <i>I usually visit…</i>, но после am / is / are: <i>I'm always busy on Mondays.</i></p><p>Точная частота — в конце: <i>twice a week, every Friday, once a month.</i></p>"},"model":{"t":"Образец: моя рабочая неделя","lines":[["My working week is quite busy.","Моя рабочая неделя довольно насыщенная."],["On Monday mornings we have a team call, where we discuss plans and results.","По понедельникам утром у нас созвон команды: обсуждаем планы и результаты."],["From Tuesday to Thursday I usually visit clients — two or three meetings a day.","Со вторника по четверг я обычно езжу к клиентам — две-три встречи в день."],["I work from home on Fridays and prepare reports.","По пятницам я работаю из дома и готовлю отчёты."],["I spend a lot of time on emails and in the car.","Много времени уходит на почту и дорогу."],["At the moment I'm working on a promotion with one of our biggest chains.","Сейчас я занимаюсь акцией с одной из крупнейших сетей."],["We're also launching a new product next month, so I'm preparing a presentation.","В следующем месяце у нас ещё запуск нового продукта, поэтому я готовлю презентацию."],["The busiest time is the end of the quarter — everybody is checking the numbers!","Самое горячее время — конец квартала: все проверяют цифры!"],["I try to plan my week in advance, but plans often change.","Я стараюсь планировать неделю заранее, но планы часто меняются."]]},"fu":["What do you do first on Monday morning?","What takes most of your time?","What would you delegate if you could?","Is this week typical?"],"my":[["Моя рабочая неделя по дням","On Mondays I… From Tuesday to Thursday…"],["Над чем я работаю сейчас","At the moment I'm working on… / We're launching…"]],"s432":"Моя рабочая неделя","tasks":["1 минута на диктофон: «This week I'm working on…».","Записать 5 своих рабочих дел с частотой: I … twice a week, I … every month.","Повторить тему в приложении: Present Simple и Present Continuous."],"roles":[{"t":"Найти время для встречи","a":{"goal":"Найдите час для встречи на следующей неделе. Не показывайте друг другу календари — только спрашивайте.","hints":["Are you free on …?","How about … at …?","I'm afraid I have a meeting then.","That works for me. See you on …"],"table":"<table><tr><td>Пн</td><td>9–11 созвон команды, после — свободно</td></tr><tr><td>Вт</td><td>весь день у клиентов</td></tr><tr><td>Ср</td><td>свободно 14:00–16:00</td></tr><tr><td>Чт</td><td>свободно 10:00–12:00</td></tr><tr><td>Пт</td><td>из дома, свободно весь день</td></tr></table>"},"b":{"brief":"Ваш календарь ниже. Подходит только одно время: среда 15:00–16:00. Не подсказывайте.","moves":["We need to meet next week to discuss the launch.","Are you free on Monday?"],"table":"<table><tr><td>Mon</td><td>busy all day</td></tr><tr><td>Tue</td><td>busy</td></tr><tr><td>Wed</td><td>free 15:00–17:00</td></tr><tr><td>Thu</td><td>busy until 13:00</td></tr><tr><td>Fri</td><td>day off</td></tr></table>","twist":"Когда договорились: «Oh no, I've just got a message — can we make it online instead?»"}},{"t":"Вопросы нового коллеги","a":{"goal":"Новый сотрудник спрашивает, как всё устроено. Объясни и дай 2–3 совета.","hints":["We usually …","You have to … / You don't have to …","You should …","My advice is …"]},"b":{"brief":"Вы новичок, у вас первая неделя.","moves":["How often do we report to the manager?","What tools do you use for sales data?","What's the hardest part of the week?"],"twist":"«Could you help me prepare for my first client meeting?» — партнёр даёт советы."}}],"dlgs":[{"t":"Назначаем встречу","a":"Chris","b":"Dana","lines":[["a","We need to meet next week to discuss the launch. Are you free on Monday?","Нам нужно встретиться на следующей неделе и обсудить запуск. Вы свободны в понедельник?"],["b","I'm afraid I have a team call in the morning. How about Tuesday?","Боюсь, утром у меня созвон команды. Как насчёт вторника?"],["a","I'm with a client all day on Tuesday. What about Wednesday afternoon?","Во вторник я весь день у клиента. А среда после обеда?"],["b","Wednesday works for me. Is three o'clock OK?","Среда подходит. Три часа нормально?"],["a","Three is perfect. Shall we do it in the office?","Три — отлично. Проведём в офисе?"],["b","I work from home on Wednesdays. Could we do it online?","По средам я работаю из дома. Можно онлайн?"],["a","Sure. I'll send you the link.","Конечно. Пришлю ссылку."],["b","Great, thanks. Speak on Wednesday.","Отлично, спасибо. Созвонимся в среду."]]}]},{"id":7,"block":2,"t":"Meeting a client","ru":"Встреча с клиентом и звонок","gr":["вежливые просьбы: could, would","will для обещаний","вопросы"],"warm":["How do you usually start a meeting with a client?","What do you talk about before business?","How do you prepare for an important meeting?","What do clients usually ask for?","Do you prefer meetings in person or online? Why?"],"ph":[["Thank you for finding the time to meet.","Спасибо, что нашли время встретиться."],["How's business? / How are things?","Как бизнес? / Как дела?"],["Shall we start?","Начнём?"],["The purpose of today's meeting is to discuss …","Цель сегодняшней встречи — обсудить …"],["I'd like to show you our proposal.","Мне хотелось бы показать наше предложение."],["We're ready to offer …","Мы готовы предложить …"],["How does that sound?","Как вам такое?"],["Could you tell me more about …?","Расскажите подробнее о …?"],["That's a good point.","Справедливое замечание."],["I'll check and come back to you by Friday.","Я уточню и вернусь к вам до пятницы."],["Let's summarise what we've agreed.","Давайте подведём итог."],["I'll send you an email with the details.","Я пришлю письмо с деталями."],["Hello, this is … from … . I'm calling about …","Здравствуйте, это … из … . Я звоню по поводу …"],["Could I leave a message?","Могу я оставить сообщение?"],["Could you spell that, please?","Продиктуйте по буквам, пожалуйста."]],"box":{"t":"Вежливо: could / would вместо can / want","h":"<p><b>Can you send it?</b> — прямо, для коллеги. <b>Could you send it, please?</b> — вежливо, для клиента.</p><p><b>I want to show you…</b> звучит резко → <b>I'd like to show you…</b></p><p>Обещание в момент речи — <b>will</b>: <i>I'll check and come back to you.</i> Договорённость по плану — <i>I'm sending it tomorrow.</i></p>"},"model":{"t":"Образец: как я провожу встречу","lines":[["I always start with a little small talk.","Я всегда начинаю с небольшого разговора ни о чём."],["I say thank you for the time and ask how business is going.","Благодарю за время и спрашиваю, как идёт бизнес."],["Then I say, «Shall we start?» and explain the purpose of the meeting.","Потом говорю: «Начнём?» — и объясняю цель встречи."],["I make a short proposal and ask, «How does that sound?»","Делаю короткое предложение и спрашиваю: «Как вам такое?»"],["If the client has a question I can't answer, I say, «That's a good point. I'll check and come back to you.»","Если на вопрос клиента я не могу ответить, говорю: «Справедливое замечание. Я уточню и вернусь к вам»."],["At the end I summarise what we've agreed.","В конце подвожу итог договорённостей."],["After the meeting I send an email with the details.","После встречи отправляю письмо с деталями."]]},"fu":["Why should we choose you?","What exactly will you do to support the promotion?","When can you send the details?"],"my":[["Как я начинаю встречу","3–4 фразы: приветствие, small talk, переход к делу."],["Моё типичное предложение клиенту","Что я предлагаю и что прошу взамен."]],"s432":"Моя последняя встреча с клиентом","tasks":["Проговорить вслух начало и конец встречи (фразы 1–4 и 10–12) три раза за неделю.","1 минута на диктофон: последняя встреча с клиентом — что обсуждали, о чём договорились.","Написать короткое письмо по итогам встречи: Thank you for … / As agreed, … / I'll …"],"roles":[{"t":"Звонок, чтобы назначить встречу","a":{"goal":"Позвони в офис закупщика. Его нет — оставь сообщение и договорись, когда он перезвонит.","hints":["Hello, this is … from …","Could I speak to …?","Could I leave a message?","He can reach me on …"]},"b":{"brief":"Вы ассистент закупщика. Он на совещании до вечера.","moves":["Good morning, Fresh Market, how can I help you?","I'm afraid he's in a meeting right now.","Can I take a message?"],"twist":"Попросите продиктовать фамилию и email по буквам: «Could you spell that, please?»"}},{"t":"Переговоры об акции","a":{"goal":"Договорись об акции на лето. Можешь дать до 10% скидки; 12% — только если сеть даст дополнительную полку. В конце — следующий шаг.","hints":["The purpose of today's meeting is …","We're ready to offer …","We could go up to … if you …","Let's summarise."]},"b":{"brief":"Вы закупщик. Хотите 15% и не уверены насчёт полки.","moves":["What's in it for us?","Ten percent is not enough.","What if the sales don't grow?"],"twist":"«Your competitor offered us fifteen percent.» — нужно ответить, не соглашаясь сразу: I understand, but …"}}],"dlgs":[{"t":"Встреча с закупщиком","a":"{{hero}}","b":"Mr Novak","lines":[["a","Good morning, Mr Novak. Thank you for finding the time to meet.","Доброе утро, г-н Новак. Спасибо, что нашли время."],["b","Good morning. Please, have a seat. How are you?","Доброе утро. Присаживайтесь. Как дела?"],["a","Fine, thanks. How's business?","Хорошо, спасибо. Как бизнес?"],["b","Not bad. It's a busy season.","Неплохо. Сейчас горячий сезон."],["a","I can imagine. Shall we start? The purpose of today's meeting is to discuss our summer promotion.","Представляю. Начнём? Цель сегодняшней встречи — обсудить летнюю акцию."],["b","OK. What do you suggest?","Хорошо. Что вы предлагаете?"],["a","We're ready to support it with a discount of ten percent, plus a bonus for your chain if you reach the target.","Мы готовы поддержать её скидкой 10% и бонусом для вашей сети при выполнении плана."],["b","Hmm. We'll need more shelf space for that.","Хм. Для этого нам понадобится больше места на полке."],["a","That's a good point. I'll check and come back to you by Friday.","Справедливое замечание. Я уточню и вернусь к вам до пятницы."],["b","Good.","Хорошо."],["a","Let me summarise: we agree on the dates, and I'll send you the details by email.","Подведу итог: по датам договорились, детали пришлю письмом."]]},{"t":"Звонок в офис клиента","a":"Assistant","b":"{{hero}}","lines":[["a","Good morning, Fresh Market. How can I help you?","Доброе утро, «Фреш Маркет». Чем могу помочь?"],["b","Hello, this is {{hero}} {{surname}} from Avena Foods. Could I speak to Mr Novak, please?","Здравствуйте, это {{hero.и}} {{surname.и}} из Avena Foods. Можно поговорить с г-ном Новаком?"],["a","I'm afraid he's in a meeting right now. Can I take a message?","Боюсь, он сейчас на совещании. Что-нибудь передать?"],["b","Yes, please. Could you ask him to call me back this afternoon?","Да, пожалуйста. Попросите его перезвонить мне во второй половине дня."],["a","Of course. Could you spell your surname, please?","Конечно. Продиктуйте фамилию по буквам."],["b","It's {{spell}}. And my number is 555 0147.","{{spell}}. А номер — 555 0147."],["a","Thank you, Ms {{surname}}. I'll give him the message.","Спасибо, г-жа {{surname.и}}. Я передам."],["b","Thank you. Goodbye.","Спасибо. До свидания."]]}]},{"id":8,"block":2,"t":"Numbers and results","ru":"Цифры, результаты, динамика","gr":["числа и проценты","increase / decrease by","сравнение: more than, twice as much"],"warm":["How do you measure success in your job?","Did you reach your target last year?","Which product or project went best?","How has the market changed in the last few years?","What was your best quarter? Why?"],"ph":[["Sales increased by fifteen percent.","Продажи выросли на 15%."],["Sales dropped slightly.","Продажи немного упали."],["We reached / exceeded / missed the target.","Мы выполнили / перевыполнили / не выполнили план."],["Compared to last year, …","По сравнению с прошлым годом …"],["It's twice as much as last year.","Это вдвое больше, чем в прошлом году."],["About / around / almost / more than …","Около / примерно / почти / больше …"],["The main reason was …","Главной причиной было …"],["Thanks to … / Because of …","Благодаря … / Из-за …"],["Our market share grew to twelve percent.","Наша доля рынка выросла до 12%."],["Sales stayed the same.","Продажи остались на том же уровне."],["There was a sharp drop in August.","В августе был резкий спад."],["We're on track to reach the annual target.","Мы идём к выполнению годового плана."]],"box":{"t":"Как произносить числа","h":"<table><tr><td>13 / 30</td><td>thir<b>TEEN</b> / <b>THIR</b>ty — ударение решает всё</td></tr><tr><td>15 / 50</td><td>fif<b>TEEN</b> / <b>FIF</b>ty</td></tr><tr><td>1,500</td><td>one thousand five hundred</td></tr><tr><td>2.5</td><td>two point five (точка, а не запятая!)</td></tr><tr><td>1.2M</td><td>one point two million</td></tr><tr><td>0.5%</td><td>zero point five percent</td></tr><tr><td>2019</td><td>twenty nineteen</td></tr><tr><td>Q3</td><td>the third quarter / Q three</td></tr></table>"},"model":{"t":"Образец: результаты года","lines":[["Last year was quite successful for my team.","Прошлый год у моей команды был довольно успешным."],["Our sales in the key chains increased by eighteen percent, and we exceeded the target by three percent.","Продажи в ключевых сетях выросли на 18%, и мы перевыполнили план на 3%."],["The main reason was a new agreement with our biggest client.","Главная причина — новое соглашение с крупнейшим клиентом."],["Thanks to this agreement, we got more shelf space in two hundred stores.","Благодаря ему мы получили больше места на полках в двухстах магазинах."],["However, not everything was perfect.","Однако не всё было идеально."],["Sales of one product dropped slightly because of a new competitor.","Продажи одного продукта немного упали из-за нового конкурента."],["In the first quarter of this year the growth is smaller — about seven percent.","В первом квартале этого года рост меньше — около 7%."],["But we're on track to reach the annual target.","Но мы идём к выполнению годового плана."]]},"fu":["Why do you think that happened?","What will you do differently?","What's the forecast for next year?"],"my":[["Мои результаты за прошлый год в цифрах","Рост, план, главная причина. Цифры можно округлить или изменить — важна речь."],["Один успех и одна неудача в цифрах","Что выросло, что упало и почему."]],"s432":"Мои результаты за год","tasks":["Каждый день читать вслух 10 любых чисел из рабочих отчётов или новостей по-английски.","1 минута на диктофон: «Last year our sales…».","Сказать 5 предложений по графику из своей работы: increased / dropped / stayed the same."],"roles":[{"t":"Опиши график","a":{"goal":"У тебя продажи продукта A по кварталам, у партнёра — продукта B. Опиши свои цифры, запиши его цифры, потом сравните: какой рос быстрее?","hints":["In the first quarter sales were …","In Q2 they increased to …","Then they dropped slightly to …","Product A grew faster than …"],"table":"<table><tr><td>Product A</td><td>Q1</td><td>Q2</td><td>Q3</td><td>Q4</td></tr><tr><td>sales</td><td>1.2M</td><td>1.5M</td><td>1.4M</td><td>2.0M</td></tr></table>"},"b":{"brief":"Ваши цифры ниже. Сначала слушайте и записывайте цифры партнёра, переспрашивайте 13/30 и 15/50.","moves":["Sorry, was that fifteen or fifty?","So in Q3 your sales went down?"],"table":"<table><tr><td>Product B</td><td>Q1</td><td>Q2</td><td>Q3</td><td>Q4</td></tr><tr><td>sales</td><td>0.8M</td><td>0.9M</td><td>1.3M</td><td>1.3M</td></tr></table>","twist":"«Why do you think sales dropped in Q3?» — нужно придумать причину."}},{"t":"Квартальный разбор с руководителем","a":{"goal":"План по одной сети не выполнен: план 2M, факт 1.8M (−10%). Объясни причины (акция конкурента, задержка поставки в августе) и предложи план на Q4.","hints":["We missed the target by ten percent.","The main reasons were …","In Q4 we're going to …","I'm confident we can …"]},"b":{"brief":"Вы руководитель. Спокойный, но требовательный.","moves":["Let's talk about Fresh Market. What happened?","Was it only the competitor?","What's your plan for Q4?"],"twist":"«OK. What do you need from me?» — нужно попросить конкретную помощь."}}],"dlgs":[{"t":"Итоги квартала","a":"Manager","b":"{{hero}}","lines":[["a","How did the quarter go?","Как прошёл квартал?"],["b","Quite well. Sales increased by eight percent compared to last year.","Довольно хорошо. Продажи выросли на 8% по сравнению с прошлым годом."],["a","Did we reach the target?","Мы выполнили план?"],["b","Almost. We missed it by two percent.","Почти. Не дотянули два процента."],["a","What was the main reason?","В чём главная причина?"],["b","A delay in August. Sales dropped sharply that month, but then they recovered.","Задержка в августе. В том месяце продажи резко упали, но потом восстановились."],["a","And what's the forecast for Q4?","А какой прогноз на четвёртый квартал?"],["b","I'm confident we can reach the annual target. We're on track.","Я уверен(а), что мы выполним годовой план. Мы идём по графику."],["a","Good. What do you need from me?","Хорошо. Что вам нужно от меня?"],["b","Faster approval for the autumn promotion, please.","Более быстрое согласование осенней акции, пожалуйста."]]}]},{"id":9,"block":2,"t":"Problems and negotiations","ru":"Проблемы, мнения, переговоры","gr":["should / could / would","условные: if you …, we could …","мнение и несогласие"],"warm":["What problems do you usually solve at work?","How do you deal with a difficult client?","Do you like negotiating? Why?","Is it better to work in an office or from home?","Big company or small company — what do you prefer?"],"ph":[["I think … / In my opinion, …","Я думаю … / По-моему …"],["I see your point, but …","Понимаю вашу позицию, но …"],["I'm afraid that's not possible.","Боюсь, это невозможно."],["What if we …?","А что, если мы …?"],["We could … if you …","Мы могли бы …, если вы …"],["Would you be ready to …?","Вы были бы готовы …?"],["That's the best I can offer.","Это лучшее, что я могу предложить."],["Let me think about it.","Дайте подумать."],["I'm sorry for the delay. It won't happen again.","Простите за задержку. Это не повторится."],["The problem is that …","Проблема в том, что …"],["One option is … Another option is …","Один вариант — … Другой — …"],["Let's find a solution that works for both of us.","Давайте найдём решение, удобное обеим сторонам."],["Fair enough.","Справедливо."]],"box":{"t":"Как вежливо не согласиться","h":"<p><s>No, you're wrong.</s> → <b>I see your point, but …</b></p><p><s>It's impossible.</s> → <b>I'm afraid that's not possible. What I can do is …</b></p><p>Сначала признай мнение собеседника, потом — «но» и предложение. Так спорят, не ссорясь.</p>"},"model":{"t":"Образец: проблема с поставкой","lines":[["Last month we had a problem with one of our clients.","В прошлом месяце у нас возникла проблема с одним из клиентов."],["Because of a delay at the warehouse, the delivery came two weeks late, and some stores had empty shelves.","Из-за задержки на складе поставка пришла на две недели позже, и в некоторых магазинах опустели полки."],["The client was very angry.","Клиент был очень недоволен."],["First, I called the purchasing manager and apologised.","Сначала я позвонил(а) закупщику и извинился(ась)."],["Then I explained the reason and gave him a new delivery date.","Потом объяснил(а) причину и назвал(а) новую дату поставки."],["I also offered extra marketing support for the next month.","Ещё я предложил(а) дополнительную маркетинговую поддержку на следующий месяц."],["In the end, he agreed, and we kept the contract.","В итоге он согласился, и мы сохранили контракт."],["I think the main lesson is: tell the client about a problem early, don't wait.","Главный урок, по-моему: говорить клиенту о проблеме сразу, а не ждать."]]},"fu":["Why do you think so?","Can you give an example?","What would you do in my place?","What did you learn from it?"],"my":[["Сложная ситуация с клиентом и как я её решил(а)","Что случилось → что сделал(а) → чем закончилось → чему научился(ась)."],["Моё мнение: офис или удалёнка","3 аргумента и 1 «но»."]],"s432":"Сложная ситуация с клиентом","tasks":["1 минута на диктофон: сложная ситуация на работе и как ты её решил(а). Эта история пригодится на собеседовании.","Выучить 4 фразы для вежливого несогласия.","Повторить тему в приложении: модальные глаголы (should / could / would)."],"roles":[{"t":"Недовольный клиент","a":{"goal":"Поставка задержалась, и пришло не то количество. Извинись, объясни, предложи варианты (приоритетная поставка, бонус 5%). Не обещай того, чего не можешь.","hints":["I'm really sorry about this.","The problem was …","One option is … Another option is …","I'm afraid I can't promise …, but I can …"]},"b":{"brief":"Вы закупщик сети, раздражены. Требуете компенсацию 20%.","moves":["This is the second time this year!","Our shelves are empty. Who's going to pay for that?","We want a twenty percent discount on the next order."],"twist":"«If this happens again, we'll delist your products.» — нужно сохранить спокойствие."}},{"t":"Мини-дебаты","a":{"goal":"Тема: офис или удалёнка (или большая компания против маленькой). 2 минуты защищай свою сторону, потом поменяйтесь сторонами.","hints":["In my opinion, …","The main advantage is …","On the other hand, …","I see your point, but …"]},"b":{"brief":"Защищайте противоположную сторону. Чаще говорите «I don't agree» и требуйте примеров.","moves":["I don't agree. Can you give an example?","But what about …?"],"twist":"После смены сторон партнёру придётся спорить с собственными аргументами."}}],"dlgs":[{"t":"Недовольный клиент","a":"Client","b":"{{hero}}","lines":[["a","This is the second time this year! Our shelves are empty.","Это уже второй раз за год! Наши полки пусты."],["b","I'm really sorry about this. I understand how frustrating it is.","Мне очень жаль. Понимаю, как это неприятно."],["a","Who's going to pay for it? We want a twenty percent discount.","Кто за это заплатит? Мы хотим скидку 20%."],["b","I see your point, but I'm afraid I can't promise that. What I can do is send a priority delivery tomorrow.","Понимаю вас, но обещать этого не могу. Зато могу отправить приоритетную поставку завтра."],["a","And what about the lost sales?","А что с потерянными продажами?"],["b","One option is a five percent bonus on the next order. Another option is extra marketing support next month.","Один вариант — бонус 5% на следующий заказ. Другой — дополнительная маркетинговая поддержка в следующем месяце."],["a","Hmm. Let me think about it.","Хм. Дайте подумать."],["b","Of course. The problem was a delay at the warehouse. We've changed the process, so it won't happen again.","Конечно. Проблема была в задержке на складе. Мы изменили процесс, так что это не повторится."],["a","OK. Send me the offer in writing and we'll see.","Хорошо. Пришлите предложение письменно, посмотрим."],["b","I'll send it today. Thank you for your patience.","Отправлю сегодня. Спасибо за терпение."]]}]},{"id":10,"block":3,"t":"Tell me about yourself","ru":"Рассказ о себе и карьерный путь","gr":["Present Perfect: I've been working …","Past Simple: I started …","be going to / would like to"],"warm":["Tell me about yourself.","Walk me through your CV.","Why did you choose your industry?","What was your first job?","Why are you looking for a new job?","Where do you see yourself in five years?"],"ph":[["I have ten years of experience in sales.","У меня десять лет опыта в продажах."],["I started my career as a sales representative.","Моя карьера началась с должности торгового представителя."],["Three years later I was promoted to …","Через три года меня повысили до …"],["Since 2020 I've been working as an account manager.","С 2020 года я работаю менеджером по работе с клиентами."],["I'm responsible for partnerships with the biggest chains in the region.","Я отвечаю за партнёрства с крупнейшими сетями региона."],["My key achievement is …","Моё главное достижение — …"],["I'm good at negotiating and building long-term relationships.","Я силён(на) в переговорах и долгосрочных отношениях."],["I have a background in economics.","У меня экономическое образование."],["Now I'm looking for a role in an international team.","Сейчас я ищу позицию в международной команде."],["That's why I'm interested in this position.","Поэтому мне интересна эта вакансия."],["I'm looking for more responsibility.","Я ищу больше ответственности."],["In five years I see myself leading a team.","Через пять лет я вижу себя руководителем команды."],["My notice period is one month.","Мой срок отработки — один месяц."],["I'd prefer to discuss salary at a later stage.","Я бы предпочёл(а) обсудить зарплату позже."]],"box":{"t":"Схема «Tell me about yourself» — 60–90 секунд","h":"<table><tr><td>1. Сейчас</td><td>кто я, сколько лет опыта, текущая роль</td></tr><tr><td>2. Путь</td><td>2–3 шага карьеры, одно достижение с цифрой</td></tr><tr><td>3. Сильные стороны</td><td>две, связанные с вакансией</td></tr><tr><td>4. Дальше</td><td>что ищу и почему эта позиция</td></tr></table><p>Не с детства и не со школы. Не пересказ резюме по годам. Интервьюер спрашивает про одно: «почему вы подходите нам?»</p>"},"model":{"t":"Образец: Tell me about yourself (замени факты на свои)","lines":[["I have ten years of experience in sales.","У меня десять лет опыта в продажах."],["I started my career as a sales representative, where I learned how the market works from the inside.","Я начинал(а) карьеру торговым представителем и узнал(а) рынок изнутри."],["Three years later I was promoted to regional manager.","Через три года меня повысили до регионального менеджера."],["Since 2020 I've been working as an account manager at a large international company.","С 2020 года я работаю менеджером по работе с клиентами в крупной международной компании."],["I'm responsible for our partnerships with the biggest supermarket chains in the region.","Я отвечаю за партнёрства с крупнейшими сетями супермаркетов региона."],["My key achievement is a new long-term agreement with our largest client — it increased our sales by eighteen percent.","Моё главное достижение — новое долгосрочное соглашение с крупнейшим клиентом: оно подняло продажи на 18%."],["I'm good at negotiating and building long-term relationships.","Я силён(на) в переговорах и долгосрочных отношениях."],["Now I'm looking for a role in an international team, where I can use my experience on a bigger market.","Сейчас я ищу роль в международной команде, где смогу применить опыт на более крупном рынке."],["That's why I'm interested in this position.","Поэтому мне интересна эта позиция."]]},"fu":["Why did you leave …?","What exactly did you do there?","What did you learn in that role?","Why now?"],"my":[["Tell me about yourself — моя версия","По схеме: сейчас → путь → сильные стороны → что ищу. 60–90 секунд вслух."],["Мой путь","Работа → годы → главное, что сделал(а). По одной строке на должность."],["Почему я хочу в международную компанию","2–3 причины, честно."],["Срок отработки и зарплата","Что я отвечу, если спросят в первом же звонке."]],"s432":"Tell me about yourself","tasks":["Записать «Tell me about yourself» на диктофон 3 раза за неделю. Каждый раз — не дольше 90 секунд.","Переслушать запись: где пауза, где «эээ», какое слово не нашлось. Найти это слово.","Сократить свой рассказ до 30 секунд (elevator pitch)."],"roles":[{"t":"Первый звонок рекрутера","a":{"goal":"10 минут скрининга. Расскажи о себе, о текущей роли, почему ищешь работу. Ответь про срок отработки и зарплату, не называя цифру первым.","hints":["I have … years of experience in …","I'm looking for …","My notice period is …","I'd prefer to discuss it later. What's the range for this role?"]},"b":{"brief":"Вы рекрутер международной компании. Дружелюбны, но идёте по списку.","moves":["Thanks for taking the call. Can you tell me a bit about yourself?","Why are you looking for a new job?","What's your notice period?","What are your salary expectations?"],"twist":"«Can you describe your current role in just two sentences?»"}},{"t":"Elevator pitch — 30 секунд","a":{"goal":"Региональный директор на конференции. У тебя 30 секунд, чтобы он тебя запомнил.","hints":["I'm an account manager at …","I work with …","Recently we …","I'd love to …"]},"b":{"brief":"Вы региональный директор крупной компании. Засеките 30 секунд.","moves":["So, what do you do?"],"twist":"«Interesting. Why should I remember you?»"}}],"dlgs":[{"t":"Звонок рекрутера","a":"Recruiter","b":"{{hero}}","lines":[["a","Thanks for taking the call. Can you tell me a bit about yourself?","Спасибо, что ответили. Расскажите немного о себе."],["b","Sure. I have ten years of experience in sales. I started as a sales rep, and since 2020 I've been working as an account manager.","Конечно. У меня десять лет опыта в продажах. Начинал(а) торговым представителем, а с 2020 года работаю менеджером по работе с клиентами."],["a","Why are you looking for a new job?","Почему вы ищете новую работу?"],["b","I'm looking for more responsibility, ideally in an international team.","Я ищу больше ответственности, лучше в международной команде."],["a","What's your notice period?","Какой у вас срок отработки?"],["b","One month.","Один месяц."],["a","And what are your salary expectations?","А какие у вас зарплатные ожидания?"],["b","I'd prefer to discuss it later. What's the range for this role?","Я бы предпочёл(а) обсудить это позже. Какая вилка на эту позицию?"],["a","Fair enough. I'll send you the details.","Справедливо. Я пришлю вам детали."],["b","Thank you. I look forward to hearing from you.","Спасибо. Буду ждать ответа."]]}]},{"id":11,"block":3,"t":"STAR stories","ru":"Истории по схеме STAR","gr":["Past Simple + Past Continuous","связки: first, then, as a result","managed to / had to"],"warm":["Tell me about your biggest achievement.","Tell me about a time when you had a conflict with a client or colleague.","Describe a situation when you failed.","Give me an example of teamwork.","Tell me about a difficult negotiation.","Tell me about a time when you had to change your plans quickly."],"ph":[["At that time I was working as …","В то время я работал(а) …"],["The situation was …","Ситуация была такая: …"],["My task was to …","Моя задача была …"],["So I decided to …","Поэтому я решил(а) …"],["First I …, then I …","Сначала я …, потом …"],["I took the initiative and …","Я взял(а) инициативу на себя и …"],["I asked my manager for support.","Я попросил(а) поддержки у руководителя."],["We managed to …","Нам удалось …"],["As a result, … / In the end, …","В результате … / В итоге …"],["It was a challenge because …","Это было сложно, потому что …"],["We found a compromise.","Мы нашли компромисс."],["I learned that …","Я понял(а), что …"],["Looking back, I would …","Сейчас я бы …"]],"box":{"t":"STAR: как строить историю","h":"<table><tr><td><b>S</b> — Situation</td><td>где, когда, что за проблема. 2 предложения.</td></tr><tr><td><b>T</b> — Task</td><td>что нужно было сделать тебе. 1 предложение.</td></tr><tr><td><b>A</b> — Action</td><td>что ты сделал(а), по шагам. Самая длинная часть.</td></tr><tr><td><b>R</b> — Result</td><td>чем кончилось, лучше с цифрой, и чему научился(ась).</td></tr></table><p>Говори <b>I</b>, а не <b>we</b>: интервьюер оценивает тебя, а не команду. Вся история — в Past Simple.</p>"},"model":{"t":"Образец: конфликт с клиентом (STAR)","lines":[["Two years ago, one of our biggest clients wanted to stop working with us.","Два года назад один из наших крупнейших клиентов захотел прекратить работу с нами."],["They were unhappy because a competitor offered them better terms.","Они были недовольны: конкурент предложил им лучшие условия."],["My task was to keep the client without losing our margin.","Моя задача была сохранить клиента и не потерять маржу."],["First, I analysed their sales data and found which of our products were the most profitable for them.","Сначала я проанализировал(а) их продажи и выяснил(а), какие наши продукты для них самые выгодные."],["Then I prepared a proposal: a smaller discount, but more marketing support and staff training in their stores.","Потом подготовил(а) предложение: скидка поменьше, но больше маркетинговой поддержки и обучение персонала в магазинах."],["I met their commercial director twice and listened carefully to their problems.","Я дважды встречался(ась) с их коммерческим директором и внимательно слушал(а) о проблемах."],["In the end, they signed a new two-year agreement, and our sales grew by twelve percent.","В итоге они подписали новое двухлетнее соглашение, и наши продажи выросли на 12%."],["I learned that sometimes the client needs a partner, not just a lower price.","Я понял(а): иногда клиенту нужен партнёр, а не просто цена пониже."]]},"fu":["What exactly did YOU do?","How did you measure the result?","What was the most difficult moment?","What did you learn?"],"my":[["Достижение","S / T / A / R — ключевые слова по-английски."],["Конфликт с клиентом или коллегой","S / T / A / R"],["Неудача и чему научился(ась)","S / T / A / R. Хорошая неудача — та, после которой что-то изменилось."],["Командная работа","S / T / A / R"],["Сложные переговоры","S / T / A / R. Можно взять историю из урока 9."]],"s432":"Моё главное достижение","tasks":["Подготовить 5 историй в «Моей версии». Ключевые слова, не сплошной текст.","Каждый день рассказать одну историю на диктофон, не дольше 2 минут.","Проверить: в каждой ли истории есть цифра или конкретный результат?"],"roles":[{"t":"Поведенческое интервью","a":{"goal":"Ответь на 3 вопроса по схеме STAR, около 1,5 минуты каждый. Свои записи — только как ключевые слова, не читать.","hints":["The situation was …","My task was …","First I … Then I …","As a result, …"]},"b":{"brief":"Задайте 3 вопроса из разминки в случайном порядке. После каждого — один уточняющий.","moves":["And what was the result?","What would you do differently?","What exactly did you do — not the team?"],"twist":"Вопрос без подготовки: «Tell me about a time you disagreed with your manager.»"}},{"t":"Копнуть глубже","a":{"goal":"Одна история — пять уточняющих вопросов подряд. Говори без записей.","hints":["Actually, …","Let me explain.","The reason was …"]},"b":{"brief":"Возьмите любую историю партнёра и спрашивайте «почему» и «как именно» пять раз подряд.","moves":["Why?","How exactly?","Who else was involved?","How did you measure it?","What did your manager say?"],"twist":"«If you had to do it again tomorrow, what would you change?»"}}],"dlgs":[{"t":"Вопрос по схеме STAR","a":"Interviewer","b":"{{hero}}","lines":[["a","Tell me about a time when you had a conflict with a client.","Расскажите о случае, когда у вас был конфликт с клиентом."],["b","Sure. Last year one of our biggest clients wanted to stop working with us because a competitor offered better terms.","Конечно. В прошлом году один из крупнейших клиентов хотел уйти, потому что конкурент предложил лучшие условия."],["a","What was your task?","Какой была ваша задача?"],["b","To keep the client without losing our margin.","Сохранить клиента и не потерять маржу."],["a","And what exactly did you do?","И что именно вы сделали?"],["b","First, I analysed their sales data. Then I prepared a proposal with a smaller discount but more marketing support. I also met their director twice.","Сначала проанализировал(а) их продажи. Потом подготовил(а) предложение с меньшей скидкой, но с большей маркетинговой поддержкой. Ещё дважды встречался(ась) с их директором."],["a","What was the result?","Каков был результат?"],["b","They signed a new two-year contract, and our sales grew by twelve percent.","Они подписали новый двухлетний контракт, и наши продажи выросли на 12%."],["a","What did you learn?","Чему вы научились?"],["b","That a client sometimes needs a partner, not just a lower price.","Тому, что клиенту иногда нужен партнёр, а не просто цена пониже."]]}]},{"id":12,"block":3,"t":"Mock interview","ru":"Мотивация, сильные стороны, пробное интервью","gr":["would / could в вежливых ответах","I'm used to … -ing","вопросы работодателю"],"warm":["Why do you want to work for us?","Why are you leaving your current job?","What are your strengths?","What is your biggest weakness?","Why should we hire you?","How do you deal with stress?","Do you have any questions for us?"],"ph":[["I've followed your company for a while, and I like …","Я давно слежу за вашей компанией, и мне нравится …"],["I'm looking for a new challenge.","Я ищу новый вызов."],["One of my strengths is … For example, …","Одна из моих сильных сторон — … Например, …"],["I sometimes … , but I'm working on it.","Иногда я …, но работаю над этим."],["I work well under pressure.","Я хорошо работаю под давлением."],["I'm a fast learner.","Я быстро учусь."],["I believe I can bring … to your team.","Думаю, я могу принести вашей команде …"],["Could you tell me more about the team?","Расскажите подробнее о команде?"],["What does success look like in this role in the first six months?","Как выглядит успех на этой позиции в первые полгода?"],["What are the next steps?","Какие следующие шаги?"],["Sorry, could you repeat the question?","Простите, повторите вопрос?"],["Thank you for your time. I look forward to hearing from you.","Спасибо за время. Буду ждать ответа."]],"box":{"t":"Вопросы, которые стоит задать в конце","h":"<ul><li>What does a typical week look like in this role?</li><li>What are the biggest challenges for the team right now?</li><li>What does success look like in the first six months?</li><li>How is the team structured? Who would I work with most?</li><li>What are the next steps in the process?</li></ul><p>«No, I don't have any questions» — худший ответ: звучит как отсутствие интереса.</p>"},"model":{"t":"Образец: слабая сторона и «почему вас»","lines":[["I sometimes take on too many tasks myself, because I want everything to be perfect.","Иногда я беру слишком много задач на себя: хочу, чтобы всё было идеально."],["In the past this meant I often worked late.","Раньше из-за этого я часто задерживался(ась) допоздна."],["Now I'm working on it — I plan my week more carefully and I delegate more.","Сейчас я над этим работаю: планирую неделю тщательнее и больше делегирую."],["For example, last quarter I gave the monthly reports to a junior colleague, and it worked very well.","Например, в прошлом квартале я передал(а) ежемесячные отчёты младшему коллеге, и всё получилось отлично."],["I have strong experience with key clients, and I know how to grow sales in a competitive market.","У меня сильный опыт работы с ключевыми клиентами, и я знаю, как растить продажи на конкурентном рынке."],["I'm also a good negotiator and a team player.","Я ещё хороший переговорщик и командный игрок."],["I believe I can bring this experience to your international team.","Думаю, я могу принести этот опыт в вашу международную команду."]]},"fu":["Can you give me an example?","Why is that important to you?","What would your colleagues say about you?","What motivates you?"],"my":[["Почему именно эта компания / международная компания","2–3 причины."],["Три мои сильные стороны и пример к каждой","One of my strengths is … For example, …"],["Моя слабая сторона и что я с ней делаю","Настоящая, но не критичная для работы."],["Три вопроса работодателю","Из блока выше или свои."]],"s432":"Почему меня стоит взять на работу","tasks":["Пройти пробное интервью ещё раз через неделю — с другими STAR-вопросами.","Записать на диктофон ответы на все вопросы разминки подряд, без остановки.","Перечитать «Мою версию» из уроков 1, 5, 9, 10, 11 — это готовый материал для любого интервью."],"roles":[{"t":"Полное пробное интервью — 20 минут","a":{"goal":"Пройти интервью целиком. Не паниковать, брать паузу фразой Let me think, в конце задать 2 вопроса.","hints":["Let me think for a second.","That's a good question.","Could you repeat the question?","What are the next steps?"]},"b":{"brief":"Вы интервьюер. Порядок: small talk → Tell me about yourself → 2 STAR-вопроса → сильные и слабые стороны → почему мы → вопросы кандидата → завершение. Записывайте ошибки, но не останавливайте.","moves":["Hi, nice to meet you. Did you find us easily?","Tell me about yourself.","Tell me about a time when …","Why do you want to work for us?","Do you have any questions for us?"],"twist":"Один неожиданный вопрос: «What would you do in your first 90 days?» или «Sell me this pen.»"}},{"t":"Поменяться местами","a":{"goal":"Теперь ты интервьюер. Проведи собеседование: 6–8 вопросов, уточнения, завершение.","hints":["Tell me about yourself.","Can you give me an example?","Why are you interested in this role?","Thank you. We'll be in touch."]},"b":{"brief":"Вы кандидат. Иногда отвечайте коротко, чтобы партнёру пришлось уточнять.","moves":["I've worked in sales for five years.","Yes, I have some experience with that."],"twist":"Спросите как кандидат: «What's the salary range?» — пусть попробует ответить с другой стороны стола."}}],"dlgs":[{"t":"Пробное интервью: финал","a":"Interviewer","b":"{{hero}}","lines":[["a","Why do you want to work for us?","Почему вы хотите работать у нас?"],["b","I've followed your company for a while, and I like how you develop new products. I'm looking for a new challenge.","Я давно слежу за вашей компанией, и мне нравится, как вы развиваете новые продукты. Я ищу новый вызов."],["a","What's your biggest weakness?","Какая у вас самая слабая сторона?"],["b","I sometimes take on too many tasks myself. But I'm working on it: I plan my week more carefully and delegate more.","Иногда я беру слишком много задач на себя. Но я над этим работаю: тщательнее планирую неделю и больше делегирую."],["a","Why should we hire you?","Почему мы должны взять вас?"],["b","I have strong experience with key clients, and I know how to grow sales. I believe I can bring this to your team.","У меня сильный опыт работы с ключевыми клиентами, и я знаю, как растить продажи. Думаю, я могу принести это вашей команде."],["a","Do you have any questions for us?","У вас есть вопросы к нам?"],["b","Yes. What does success look like in this role in the first six months?","Да. Как выглядит успех на этой позиции в первые полгода?"],["a","Good question. We'll talk about it in a moment.","Хороший вопрос. Мы поговорим об этом чуть позже."],["b","Thank you for your time. I look forward to hearing from you.","Спасибо за время. Буду ждать ответа."]]}]}];
+  // мир: тема с полем world — своего мира, без поля — karolina (см. «МИРЫ»)
+  TK_DATA = TK_DATA.filter(function(u){ return (u.world || "karolina") === WORLD; });
+  // в разметке счётчики мира Karolina («13 сцен», «12 тем»); у мира без сцен и тем — «скоро»
+  [["speaking", SP_SCENES], ["talk", TK_DATA]].forEach(function(x){
+    if(!x[1].length) document.querySelectorAll('[data-open="' + x[0] + '"] .test-count').forEach(function(el){ el.textContent = "скоро"; });
+  });
   heroFill(TK_DATA);
   var TK_SOS = [
     { t: "Не расслышали", l: [["Sorry, could you repeat that?", "Простите, повторите, пожалуйста."], ["Could you speak a bit more slowly, please?", "Можно чуть медленнее?"], ["Sorry, what does … mean?", "Простите, что значит …?"], ["Sorry, I didn't catch that.", "Простите, я не расслышал(а)."]] },
@@ -10659,7 +10864,7 @@
 
   // ----- разметка -----
   function tkTitle(){
-    var t = "Разговорная практика", sub = "12 тем с диалогами. Слушай, повторяй, играй роли — с партнёром или в одиночку.";
+    var t = "Разговорная практика", sub = (TK_DATA.length ? "12 тем с диалогами. " : "") + "Слушай, повторяй, играй роли — с партнёром или в одиночку.";
     if(tkView === "how"){ t = "Как заниматься"; sub = "С партнёром и в одиночку."; }
     else if(tkView === "sos"){ t = "Фразы-выручалки"; sub = "Чтобы не замолкать, когда не поняли, не знаете слово или нужна секунда подумать."; }
     else if(tkView === "err"){ t = "Типичные ошибки"; sub = "На что русскоговорящие спотыкаются чаще всего."; }
@@ -10701,7 +10906,8 @@
   function tkHubHtml(){
     var h = (tkV1 ? "" : '<p class="sp-note">В этом браузере нет английского голоса: кнопки 🔊, тренажёр на слух и озвучка партнёра в диалогах скрыты. Они появятся там, где в системе установлен английский голос.</p>') +
       '<div class="tip"><b>Как это работает.</b> Каждая тема — пять шагов: вопросы вслух → фразы → образец рассказа → диалог по ролям → ролевая игра. Есть с кем созваниваться — берите карточки ролей. Партнёра нет — вопросы и реплики собеседника озвучит приложение, а отвечаешь ты. <a href="#" data-tk="open" data-u="how">Подробнее →</a></div>';
-    [1, 2, 3].forEach(function(b){
+    if(!TK_DATA.length) h += '<p class="world-soon">Темы разговора этого мира скоро появятся.</p>';
+    else [1, 2, 3].forEach(function(b){
       h += '<div class="tk-block"><h3>' + spEsc(TK_BLOCKS[b].t) + '</h3><p>' + spEsc(TK_BLOCKS[b].d) + '</p></div>';
       TK_DATA.filter(function(u){ return u.block === b; }).forEach(function(u){
         var n = tkCount(u.id);
@@ -10753,9 +10959,11 @@
     return '<section class="tk-sec"><h3><span class="tk-n">' + n + '</span>' + title + '</h3>' + (hint ? '<p class="tk-hint">' + hint + '</p>' : "") + body + '</section>';
   }
   // Картинка к ролевой игре: ключ — «номер темы:номер игры с нуля».
-  var TK_FIG = {
+  // По миру: TK_FIG_W.<мир>["тема:игра"].
+  var TK_FIG_W = {karolina: {
     "3:0": '<figure class="scene-img"><img src="assets/img/scene-fitness.webp" srcset="assets/img/scene-fitness-640.webp 640w, assets/img/scene-fitness.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="{{hero}} and her friend Zarina hold a side plank on mats in a bright gym; autumn poplars and mountains in the windows"></figure>'
-  };
+  }};
+  var TK_FIG = TK_FIG_W[WORLD] || {};
   heroFill(TK_FIG);
 
   function tkUnitHtml(u){
@@ -11401,14 +11609,15 @@
   applyColors();
   syncFoot();
   updateShell();
-  if(lsGet(HERO_KEY) === null) heroDialog(true);
+  if(!WORLD_CHOSEN) worldDialog(true);
+  else if(lsGet(HERO_KEY) === null) heroDialog(true);
 })();
 </script>
 <div class="upd-bar" id="updBar" role="status" hidden><span>Доступно обновление курса</span><button type="button" class="upd-go" id="updGo">Обновить</button><button type="button" class="upd-x" id="updX" aria-label="Закрыть">×</button></div>
 
 <script>
 /* Версию пишет tools/stamp-version.js — руками не править. */
-var APP_VERSION = "2026-12-07.15";
+var APP_VERSION = "2026-12-07.16";
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
