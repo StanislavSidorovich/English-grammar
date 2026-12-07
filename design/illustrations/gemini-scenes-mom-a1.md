@@ -15,12 +15,13 @@
    (в промпте уже сказано «take only the drawing style»).
 3. **Скопируй блок целиком** и отправь.
 4. **Результат** сохрани под именем из строки «Файл»: новые листы и места —
-   в `design/illustrations/out/`, сцены — туда же; старую версию — в
-   `out/archive/`. Листы семьи лежат вне git, в папке листов семьи (`images/…/out/`, путь — в `photo-map.md`)
-   (ниже — просто имена файлов оттуда).
+   в папку листов семьи (вне git, `images/…/out/`, путь — в `photo-map.md`),
+   сцены — в `design/illustrations/out/`; старую версию — в `archive/` рядом.
+   Все листы, и семьи, и новые, ниже названы просто именами файлов из этой
+   папки.
 5. Что-то не так — фразы-поправки в конце файла, в том же чате.
 
-**Листы семьи (приняты, вне git, папка папке листов семьи (`images/…/out/`, путь — в `photo-map.md`)):**
+**Листы семьи (приняты, вне git, папка листов семьи `images/…/out/`, путь — в `photo-map.md`):**
 `mom.jpeg` (героиня: лицо и фигура; волосы на листе **средне-каштановые** —
 это канон рисунков, не «почти чёрные» из старой карточки), `wardrobe.jfif`
 (5 образов: 1 дизайн-работа, 2 зима, 3 поездка, 4 концерт, 5 летнее платье),
@@ -29,13 +30,13 @@
 
 **Одежда в сценах A1 (осень):**
 
-| Кто | Образ | Где |
-|---|---|---|
-| героиня | **образ 1** «дизайн-работа»: джинсы, белая футболка, длинный шалфейный кардиган, белые кеды | сентябрь–октябрь, дом, Айгуль, рынок |
-| героиня | **образ 3** «поездка» без чемодана: тёмные джинсы, небесно-голубая футболка, лавандовый тренч, очки на голове | Зелёный базар |
-| героиня | **образ 4** «концерт»: малиновое платье миди с длинным рукавом, лёгкая шаль, низкий каблук; на улице сверху **лавандовый тренч** из образа 3 | день концерта (сцены 8–13) |
-| внучка | с её листа: светлая футболка, джинсы, бирюзовая куртка, кроссовки | до концерта |
-| внучка | **платье от внучки Веры** [предл.]: сливово-фиолетовое бархатное платье с длинным рукавом и маленьким круглым белым воротничком, белые колготки, чёрные лакированные туфли без каблука; сверху её бирюзовая куртка | день концерта |
+| Кто     | Образ                                                                                                                                                                                                              | Где                                  |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| героиня | **образ 1** «дизайн-работа»: джинсы, белая футболка, длинный шалфейный кардиган, белые кеды                                                                                                                        | сентябрь–октябрь, дом, Айгуль, рынок |
+| героиня | **образ 3** «поездка» без чемодана: тёмные джинсы, небесно-голубая футболка, лавандовый тренч, очки на голове                                                                                                      | Зелёный базар                        |
+| героиня | **образ 4** «концерт»: малиновое платье миди с длинным рукавом, лёгкая шаль, низкий каблук; на улице сверху **лавандовый тренч** из образа 3                                                                       | день концерта (сцены 8–13)           |
+| внучка  | с её листа: светлая футболка, джинсы, бирюзовая куртка, кроссовки                                                                                                                                                  | до концерта                          |
+| внучка  | **платье от внучки Веры** [предл.]: сливово-фиолетовое бархатное платье с длинным рукавом и маленьким круглым белым воротничком, белые колготки, чёрные лакированные туфли без каблука; сверху её бирюзовая куртка | день концерта                        |
 
 ---
 
@@ -73,6 +74,27 @@
 | 11 | can | `mom-a1-can.png` | `granddaughter.jpeg`, P2 |
 | 12 | some / any | `mom-a1-someany.png` | `granddaughter.jpeg`, P1 |
 | 13 | past of be | `mom-a1-pastbe.png` | `granddaughter.jpeg`, C4, P2 |
+
+### Кто что делает (07.12)
+
+**Antigravity, пачка 1** (`antigravity/mom-a1-batch-1/prompt.md`): C1–C5,
+P1, P2 — **готовы и приняты** (07.12), лежат в папке листов семьи.
+
+**Gemini, по одной** — очередь:
+
+| Очередь | Карточка | Когда можно |
+|---|---|---|
+| 1 | P3 кухня Айгуль | сразу |
+| 2 | сцена 6 · demonstratives, Зелёный базар | сразу |
+| 3 | сцены 2, 5, 7, 8, 12 — дом | сразу |
+| 4 | сцена 1 · to be, лифт с Hannah | сразу |
+| 5 | сцена 4 · plurals, рынок с Верой | сразу |
+| 6 | сцены 9, 11 — такси, антракт | сразу |
+| 7 | сцены 10, 13 — скрипач, концерт | сразу |
+| 8 | сцена 3 · articles, конверт у Айгуль | после P3 |
+| потом | P4 ярмарка | к A2, не к A1 |
+
+Сцены можно отдать и второй пачкой в Antigravity (скажи — соберу задание).
 
 **Решено хозяином (07.12):**
 
@@ -311,7 +333,7 @@ A WEEKEND FOOD FAIR in Almaty on a sunny Saturday morning in autumn: an open-air
 - **Момент:** двери лифта открываются на 7-м этаже — героиня с яблоками сталкивается с новой соседкой, у которой в руках коробки переезда.
 - **Сезон:** начало осени (сентябрь).
 - **Файл:** `mom-a1-tobe.png`, 4:3.
-- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `out/cast-mom-hannah.png`, `out/place-mom-flat.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `cast-mom-hannah.png`, `place-mom-flat.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: central Almaty, Kazakhstan, in autumn — the snowy peaks of the Trans-Ili Alatau visible behind the city, mid-rise apartment blocks, wide avenues with poplars and plane trees. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, screens with writing, licence plates, floor numbers or clock digits; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
@@ -339,7 +361,7 @@ Light, funny first-meeting mood. Aspect ratio 4:3 landscape. No text, no numbers
 - **Момент:** внучка берёт у бабушки «интервью» по видео, а героиня с серьёзным видом подносит к экрану свой кактус.
 - **Сезон:** сентябрь.
 - **Файл:** `mom-a1-havegot.png`, 4:3.
-- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `out/place-mom-flat.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `place-mom-flat.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: central Almaty, Kazakhstan, in autumn — the snowy peaks of the Trans-Ili Alatau visible behind the city, mid-rise apartment blocks, wide avenues with poplars and plane trees. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, screens with writing, licence plates or clock digits; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
@@ -367,7 +389,7 @@ Funny, warm, cosy mood. Aspect ratio 4:3 landscape. No text, no writing in the n
 - **Момент:** Айгуль в новой белой кухне в восторге вручает героине конверт (внутри — открытка про два билета).
 - **Сезон:** сентябрь.
 - **Файл:** `mom-a1-articles.png`, 4:3.
-- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `out/cast-mom-aigul.png`, `out/place-mom-aigul-kitchen.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `cast-mom-aigul.png`, `place-mom-aigul-kitchen.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: central Almaty, Kazakhstan, in autumn — the snowy peaks of the Trans-Ili Alatau visible behind the city, old low buildings, plane trees. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, magazine titles, writing on the envelope or clock digits; clothes have no prints or logos. Opaque background.
@@ -393,7 +415,7 @@ Joyful, proud, "a kitchen from a magazine" mood. Aspect ratio 4:3 landscape. No 
 - **Момент:** у машины героини на парковке строительного рынка: героиня без сил запихивает длинные полки в багажник, а Вера вприпрыжку несёт ещё две лампы.
 - **Сезон:** октябрь.
 - **Файл:** `mom-a1-plurals.png`, 4:3.
-- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `out/cast-mom-vera.png`, `out/car-mom.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `cast-mom-vera.png`, `car-mom.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: Almaty, Kazakhstan, in autumn — the snowy peaks of the Trans-Ili Alatau visible behind the city, poplars in yellow and orange. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, writing on boxes or licence plates; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
@@ -419,7 +441,7 @@ Funny, lively friendship mood. Aspect ratio 4:3 landscape. No text, no signs wit
 - **Момент:** героиня вешает новые полки в своём кабинете и ставит три семейных фото — комната готовится стать комнатой внучки.
 - **Сезон:** октябрь.
 - **Файл:** `mom-a1-pronouns.png`, 4:3.
-- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `whole family.jfif`, `out/place-mom-flat.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `whole family.jfif`, `place-mom-flat.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: central Almaty, Kazakhstan, in autumn — the snowy peaks of the Trans-Ili Alatau visible behind the city, poplars in yellow and orange. NO text of any kind: no letters, words, numbers, logos, brand marks, book titles or clock digits; clothes have no prints or logos. Opaque background.
@@ -474,7 +496,7 @@ Bright, colourful, first-day-in-the-city mood. Aspect ratio 4:3 landscape. No te
 - **Момент:** вечер после новости про концерт: внучка вытряхивает сумку и поднимает джинсы с трагическим лицом, бабушка с билетами в телефоне смеётся.
 - **Сезон:** начало ноября.
 - **Файл:** `mom-a1-thereis.png`, 4:3.
-- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `out/place-mom-flat.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `place-mom-flat.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: central Almaty, Kazakhstan, in autumn — the snowy peaks of the Trans-Ili Alatau visible behind the city. NO text of any kind: no letters, words, numbers, logos, brand marks, screens with writing or clock digits; clothes have no prints or logos. Opaque background.
@@ -502,7 +524,7 @@ Funny, warm "one problem" mood. Aspect ratio 4:3 landscape. No text on the phone
 - **Момент:** шесть вечера, обе в пальто у двери — внучка выуживает пропавший телефон из сумки с образцами плитки, рядом с зелёной плиткой.
 - **Сезон:** ноябрь, вечер концерта.
 - **Файл:** `mom-a1-prepositions.png`, 4:3.
-- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `out/place-mom-flat.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `place-mom-flat.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: central Almaty, Kazakhstan, in autumn. NO text of any kind: no letters, words, numbers, logos, brand marks, screens with writing or clock digits; clothes have no prints or logos. Opaque background.
@@ -530,7 +552,7 @@ Funny, relieved, "just in time" mood. Aspect ratio 4:3 landscape. No text, no wr
 - **Момент:** в такси по дороге на концерт старший сын звонит по видео из жёлтого лиссабонского трамвая, внучка машет папе, впереди светится Дворец.
 - **Сезон:** ноябрь, ранний вечер.
 - **Файл:** `mom-a1-questionwords.png`, 4:3.
-- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `elder son.jpeg`, `out/place-mom-palace.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `elder son.jpeg`, `place-mom-palace.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: central Almaty, Kazakhstan, in autumn — the snowy peaks of the Trans-Ili Alatau visible behind the city, wide avenues with bare-ish autumn trees. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, taxi signs, screens with writing, licence plates or clock digits; clothes have no prints or logos. Opaque background.
@@ -557,7 +579,7 @@ Warm, lively, family-across-the-world mood. Aspect ratio 4:3 landscape. No text,
 - **Момент:** у Дворца растерянный скрипач из Вены спрашивает дорогу по-английски — героиня отвечает сама, внучка шёпотом подсказывает одно слово.
 - **Сезон:** ноябрь, вечер.
 - **Файл:** `mom-a1-imperatives.png`, 4:3.
-- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `out/cast-mom-stefan.png`, `out/place-mom-palace.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `cast-mom-stefan.png`, `place-mom-palace.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: central Almaty, Kazakhstan, in autumn — the snowy peaks of the Trans-Ili Alatau visible behind the city. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, posters with writing, screens with writing or clock digits; posters may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
@@ -584,7 +606,7 @@ Warm, proud "I can do it myself" mood. Aspect ratio 4:3 landscape. No text, no w
 - **Момент:** в фойе в антракте внучка с мороженым вдруг серьёзно задаёт главный вопрос года — бабушка застывает с ложкой в руке.
 - **Сезон:** ноябрь, вечер.
 - **Файл:** `mom-a1-can.png`, 4:3.
-- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `out/place-mom-palace.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `place-mom-palace.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: central Almaty, Kazakhstan, in autumn — the snowy peaks of the Trans-Ili Alatau visible behind the city. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, menus with writing or clock digits; clothes have no prints or logos. Opaque background.
@@ -610,7 +632,7 @@ A tender, still, important moment in a busy room. Aspect ratio 4:3 landscape. No
 - **Момент:** ночью после концерта, за хлебом и сыром, бабушка даёт ответ — внучка подпрыгивает от радости.
 - **Сезон:** ноябрь, ночь.
 - **Файл:** `mom-a1-someany.png`, 4:3.
-- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `out/place-mom-flat.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `place-mom-flat.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: central Almaty, Kazakhstan, in autumn — the snowy peaks of the Trans-Ili Alatau visible behind the city. NO text of any kind: no letters, words, numbers, logos, brand marks, labels on food or clock digits; clothes have no prints or logos. Opaque background.
@@ -639,7 +661,7 @@ Happy, quiet-night, "the plan is born" mood. Aspect ratio 4:3 landscape. No text
 - **Момент:** сам концерт, каким он остался в памяти: оркестр на сцене, «наш» скрипач во втором ряду, а внучка заворожённо слушает — два часа тишины.
 - **Сезон:** ноябрь, вечер.
 - **Файл:** `mom-a1-pastbe.png`, 4:3.
-- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `out/cast-mom-stefan.png`, `out/place-mom-palace.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+- **Приложить (по порядку):** `mom.jpeg`, `wardrobe.jfif`, `granddaughter.jpeg`, `cast-mom-stefan.png`, `place-mom-palace.png`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, seat numbers, sheet music with readable notes or clock digits; clothes have no prints or logos. Opaque background.
