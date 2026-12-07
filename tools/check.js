@@ -82,6 +82,22 @@ for (const [name, t] of Object.entries(themes)) {
 }
 console.log(`3. контраст: ${PAIRS.length} пар × 2 темы`);
 
+/* картинки: оба размера на диске, у <img> есть alt, width, height; -640 в precache */
+const imgs = [...html.matchAll(/<img [^>]*assets\/img\/[^>]*>/g)].map((x) => x[0]);
+const ids = new Set();
+imgs.forEach((tag) => {
+  const id = tag.match(/src="assets\/img\/([\w-]+?)(?:-640)?\.webp"/);
+  if (!id) return fail('картинка без src в assets/img: ' + tag.slice(0, 80));
+  ids.add(id[1]);
+  if (!/ alt="/.test(tag) || !/ width="\d+"/.test(tag) || !/ height="\d+"/.test(tag)) fail(`${id[1]}: нет alt, width или height`);
+});
+const swIds = (sw.match(/IMG_PRECACHE = \[([\s\S]*?)\]/) || ['', ''])[1];
+ids.forEach((id) => {
+  [`${id}.webp`, `${id}-640.webp`].forEach((f) => { if (!fs.existsSync(path.join(ROOT, 'assets', 'img', f))) fail('нет файла assets/img/' + f); });
+  if (!swIds.includes(`'${id}'`)) fail(`${id}: нет в IMG_PRECACHE (sw.js)`);
+});
+console.log(`картинки: ${imgs.length} <img>, ${ids.size} разных`);
+
 /* 4. версия */
 const vp = ver.problems(ver.read());
 vp.forEach(fail);

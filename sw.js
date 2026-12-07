@@ -12,12 +12,22 @@
 // Only bump it if you change *which files* are precached (e.g. add/rename
 // a font or icon in STATIC_ASSETS) — that's what forces old cached static
 // files to be dropped on activate.
-const CACHE_NAME = 'grammar-a1-b2-v4';
+const CACHE_NAME = 'grammar-a1-b2-v5';
 
 //  - VERSION — штамп релиза (tools/stamp-version.js). Нужен, чтобы sw.js
 //    менялся при каждом релизе: браузер видит новый воркер и ставит его.
 //    Кэши он не трогает — их имя выше. Руками не править.
-const VERSION = '2026-12-07.6';
+const VERSION = '2026-12-07.9';
+
+//  - Картинки (assets/img/*.webp) — отдельный кэш, который activate не стирает.
+//    Версии -640 кладутся сразу при установке, полные — при первом показе;
+//    офлайн вместо недостающей полной отдаётся -640. Заменил картинку под
+//    тем же именем — подними IMG_CACHE.
+const IMG_CACHE = 'grammar-img-v1';
+const IMG_PRECACHE = [
+  'scene-pharmacy', 'scene-football', 'scene-pool', 'scene-lake', 'scene-stables', 'scene-office',
+  'cast-karolina', 'cast-son', 'cast-daughter', 'world-map'
+].map((id) => './assets/img/' + id + '-640.webp');
 
 // Anything matched here is served network-first.
 const HTML_URLS = ['./', './index.html'];
@@ -51,8 +61,10 @@ const ASSETS_TO_CACHE = HTML_URLS.concat(STATIC_ASSETS);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS_TO_CACHE))
+    Promise.all([
+      caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE)),
+      caches.open(IMG_CACHE).then((cache) => cache.addAll(IMG_PRECACHE))
+    ])
   );
   // skipWaiting здесь нет: новый воркер не должен подхватывать открытую
   // страницу посреди занятия. Он ждёт, пока плашка «Обновить» пришлёт
@@ -67,7 +79,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.filter((key) => key !== CACHE_NAME && key !== IMG_CACHE).map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
@@ -79,12 +91,37 @@ function isHtmlRequest(request) {
   return path.endsWith('/') || path.endsWith('/index.html');
 }
 
+function isImgRequest(request) {
+  const url = new URL(request.url);
+  return url.origin === self.location.origin && /\/assets\/img\/[^/]+\.webp$/.test(url.pathname);
+}
+
+async function imgResponse(request) {
+  const cache = await caches.open(IMG_CACHE);
+  const hit = await cache.match(request.url);
+  if (hit) return hit;
+  try {
+    const res = await fetch(request.url);
+    if (res.ok) await cache.put(request.url, res.clone());
+    return res;
+  } catch (e) {
+    const small = await cache.match(request.url.replace(/(-640)?\.webp$/, '-640.webp'));
+    if (small) return small;
+    throw e;
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const request = event.request;
 
   // version.json — вопрос «что сейчас на сервере»: ответ из кэша его убил бы.
   if (new URL(request.url).pathname.endsWith('/version.json')) return;
+
+  if (isImgRequest(request)) {
+    event.respondWith(imgResponse(request));
+    return;
+  }
 
   if (isHtmlRequest(request)) {
     // Network-first: try to get the freshest lesson content. Cache a copy

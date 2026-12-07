@@ -1,0 +1,14 @@
+{
+  "images": [
+    {"id":"scene-pharmacy","screen":"a1-someany","anchor":"Текст 1 · Из жизни",
+     "alt":"In a pharmacy, Karolina in a green jacket shows a tablet to a pharmacist in a white coat behind the counter; shelves with boxes, autumn trees and mountains outside"},
+    {"id":"scene-football","screen":"a1-havegot","anchor":"Текст 1 · Из жизни",
+     "alt":"Boys play football on a pitch in autumn; Rafael in a green shirt runs after the ball while Karolina waves from the side line; poplars and snowy mountains behind"},
+    {"id":"scene-pool","screen":"present-simple","anchor":"Текст 1 · Из жизни",
+     "alt":"Karolina in a swimming cap and Rafael with goggles swim and laugh in an indoor pool; big windows show snowy trees and mountains"},
+    {"id":"scene-lake","screen":"a1-prepositions","anchor":"Текст 1 · Из жизни",
+     "alt":"Karolina and Alina with backpacks stand on a rock by a small mountain lake among fir trees; Karolina points at the snowy peaks"},
+    {"id":"scene-office","screen":"a1-demonstratives","anchor":"Текст 1 · Из жизни",
+     "alt":"Karolina at her desk with a laptop, a pile of folders, a phone and a cup; coloured binders on the shelf behind her, the city and mountains in the window"}
+  ]
+}

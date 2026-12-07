@@ -573,6 +573,49 @@
     padding-top:10px; border-top:1px dashed var(--line-strong); font-family:var(--font-ru);
   }
   .mini-text.show-translation .ru-translation{display:block;}
+  /* ---------- Картинки в текстах ---------- */
+  .scene-img{margin:0 0 12px;}
+  .scene-img img{display:block; width:100%; height:auto; border-radius:var(--r-lg);}
+  body.dark .scene-img img{filter:brightness(.88); border:1px solid var(--line);}
+  @media (min-width:700px){ .scene-img{max-width:640px; margin-left:auto; margin-right:auto;} }
+
+  /* ---------- Karolina's world: кто есть кто и карта ---------- */
+  .world-card{display:flex; align-items:center; gap:14px; width:100%; max-width:420px; margin:14px auto 0; padding:10px 14px 10px 10px;
+    background:var(--card); color:var(--ink); border:1.5px solid var(--line); border-radius:var(--r-lg); cursor:pointer; text-align:left; font-family:var(--font-ru);}
+  .world-card img{width:112px; height:auto; flex:none; border-radius:var(--r-sm);}
+  body.dark .world-card img{filter:brightness(.88);}
+  .world-card b{display:block; font-family:var(--font-en); font-weight:800; font-size:0.95rem;}
+  .world-card small{display:block; font-size:0.8rem; color:var(--muted); line-height:1.4;}
+  .world-lead{margin:0 0 16px;}
+  .cast-list{list-style:none; margin:0 0 20px; padding:0;}
+  .cast-list li{padding:9px 0; border-top:1px solid var(--line); line-height:1.45;}
+  .cast-list li:first-child{border-top:none;}
+  .cast-list .en{display:block; font-family:var(--font-en); font-size:0.95rem;}
+  .cast-list small{display:block; font-size:0.84rem; color:var(--muted);}
+  .map-hint{color:var(--muted); font-size:0.88rem; margin:0 0 10px;}
+  .world-map{position:relative;}
+  .world-map img{display:block; width:100%; height:auto; border-radius:var(--r-md);}
+  body.dark .world-map img{filter:brightness(.88);}
+  .place-pin{position:absolute; transform:translate(-50%,-50%); width:24px; height:24px; padding:0; border-radius:50%;
+    border:2px solid #1C2430; background:#fff; color:#1C2430; font-family:var(--font-en); font-weight:800; font-size:0.72rem; line-height:1;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.4);}
+  .place-pin.on{background:#FFD66B; transform:translate(-50%,-50%) scale(1.2); z-index:2;}
+  .place-pin:focus-visible{outline:3px solid #1B66D1; outline-offset:2px;}
+  @media (min-width:700px){ .place-pin{width:32px; height:32px; font-size:0.88rem;} }
+  .place-chips{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0;}
+  .place-chip{min-height:36px; padding:6px 12px; border-radius:20px; border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+    font-family:var(--font-en); font-weight:700; font-size:0.82rem; cursor:pointer;}
+  .place-chip i{font-style:normal; color:var(--muted); margin-right:5px;}
+  .place-chip.on{background:var(--accent-tint); border-color:var(--accent-ink);}
+  .place-panel{margin-top:12px; background:var(--card); border:1.5px solid var(--line); border-radius:var(--r-md); padding:12px 14px; color:var(--ink);}
+  .place-panel p{margin:4px 0 0; font-size:0.88rem; color:var(--muted);}
+  .place-panel p:first-child{margin-top:0;}
+  .place-name{font-family:var(--font-en); font-weight:800; font-size:1.05rem;}
+  .place-name small{font-family:var(--font-ru); font-weight:600; color:var(--muted); font-size:0.85rem;}
+  .place-link{display:flex; gap:8px; align-items:baseline; width:100%; min-height:40px; text-align:left; margin-top:6px; padding:9px 12px;
+    background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:var(--r-sm); font-family:var(--font-en); font-weight:700; font-size:0.88rem; cursor:pointer;}
+  .place-link i{font-style:normal; color:var(--muted); font-variant-numeric:tabular-nums;}
+
   .reading-block{margin-top:0;}
   .reading-block + .reading-block{margin-top:18px;}
   .text-label{
@@ -1057,7 +1100,8 @@
        Список тем — в левой панели (K2). */
     .today-wrap{display:block;}
     #home.home-today .hero{display:flex; flex-direction:column; align-items:stretch; gap:0; text-align:left;}
-    #home.home-today .hero-main > :not(.today-wrap):not(.about-link){display:none;}
+    #home.home-today .hero-main > :not(.today-wrap):not(.about-link):not(.world-card){display:none;}
+    #home.home-today .world-card{align-self:flex-start; margin:14px 0 0;}
     #home.home-today .about-link{align-self:flex-start; margin:16px 0 0;}
     #home.home-today .hero-side{margin-top:16px;}
     #home.home-today .hero-side .continue-block, #home.home-today .hero-side .review-block{display:none !important;}
@@ -1112,6 +1156,7 @@
     #home > main{display:none;}
     #home .hero{padding-bottom:48px;}
     #home .hero-start{display:inline-flex; margin:16px 16px 0 0; text-decoration:none;}
+    #home .world-card{margin-left:0;}
     #home.home-today .hero-start{display:none;}
 
     /* ---------- левая панель ---------- */
@@ -1243,6 +1288,7 @@
   <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
   <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.5-2 3-3.5 3H16a2 2 0 0 0-1.5 3.3c.5.6.5 1.4.1 2.1-.5 1-1.5 1.6-2.6 1.6z"/><circle cx="7.5" cy="10.5" r=".8"/><circle cx="12" cy="7.5" r=".8"/><circle cx="16.5" cy="10.5" r=".8"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
   <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4M21 3l1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
@@ -1281,6 +1327,10 @@
   <p class="hero-note" id="totalTimeNote"></p>
   <button type="button" class="btn btn-go hero-start" data-open="a1-tobe">Начать с темы 1.1 →</button>
   <button type="button" class="about-link" data-open="about">О приложении: что внутри и как заниматься эффективно →</button>
+  <button type="button" class="world-card" data-open="world">
+    <img src="assets/img/world-map-640.webp" width="640" height="357" alt="" decoding="async">
+    <span><b>Karolina's world</b><small>Мир Каролины: кто есть кто и карта мест из текстов →</small></span>
+  </button>
  </div>
  <div class="hero-side">
   <div class="progress-wrap">
@@ -1786,6 +1836,49 @@
 </main>
 </div>
 
+<!-- ============ KAROLINA'S WORLD ============
+     Экран без data-tense: в счётчик тем не входит. Метки карты — PLACES в JS. -->
+<div class="screen topic-screen a1" id="screen-world">
+  <div class="topic-topbar"><button type="button" class="back-btn" data-back>← Все темы</button></div>
+  <div class="topic-header">
+    <span class="marker" style="background:var(--a1)"></span>
+    <h2 class="en">Karolina's world</h2>
+  </div>
+  <div class="topic-subtitle">Мир Каролины: одни и те же люди и места в Алматы.</div>
+  <div class="pane active">
+    <div class="reading-block">
+      <div class="text-label">Who is who · кто есть кто</div>
+      <figure class="scene-img"><img src="assets/img/cast-karolina.webp" srcset="assets/img/cast-karolina-640.webp 640w, assets/img/cast-karolina.webp 1600w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1600" height="1073" alt="Character sheet of Karolina: in a green work jacket, in a lilac jumper, in sportswear with a gym bag, and a close-up of her face"></figure>
+      <ul class="cast-list">
+        <li><span class="en">Karolina is 39. She is a key account manager at Avena, a pharma company in Almaty.</span><small>Каролине 39 лет. Она key account manager в фармкомпании Avena в Алматы.</small></li>
+        <li><span class="en">She has a small house, a daughter, a son, a cat and a dog.</span><small>У неё небольшой частный дом, дочь, сын, кошка и собака.</small></li>
+      </ul>
+      <figure class="scene-img"><img src="assets/img/cast-daughter.webp" srcset="assets/img/cast-daughter-640.webp 640w, assets/img/cast-daughter.webp 1600w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1600" height="1073" alt="Character sheet of Alina: in a red hoodie with books, in riding clothes next to a chestnut horse, in hiking clothes with a camera, and a close-up of her face"></figure>
+      <ul class="cast-list">
+        <li><span class="en">Alina, her daughter, is 16. She loves horse riding and hiking with her mum.</span><small>Алине, дочери, 16 лет. Любит верховую езду и походы в горы с мамой.</small></li>
+      </ul>
+      <figure class="scene-img"><img src="assets/img/scene-stables.webp" srcset="assets/img/scene-stables-640.webp 640w, assets/img/scene-stables.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="Alina rides a chestnut horse in a sand arena by a wooden stable while a coach and Karolina watch; snowy mountains behind"></figure>
+      <figure class="scene-img"><img src="assets/img/cast-son.webp" srcset="assets/img/cast-son-640.webp 640w, assets/img/cast-son.webp 1600w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1600" height="1073" alt="Character sheet of Rafael: in everyday clothes with a backpack, in a football kit with a ball, in swimming shorts with goggles, and a close-up of his face"></figure>
+      <ul class="cast-list">
+        <li><span class="en">Rafael, her son, is 8. He plays football and goes swimming with his mum.</span><small>Рафаэлю, сыну, 8 лет. Играет в футбол и ходит с мамой в бассейн.</small></li>
+        <li><span class="en">Busya is their cat. She is fluffy, grey and white, and she lives in the house.</span><small>Буся — их кошка: пушистая, серо-белая, живёт в доме.</small></li>
+        <li><span class="en">Bars is their dog. He is big and calm, and he guards the yard.</span><small>Барс — их собака: большой и спокойный, охраняет двор.</small></li>
+      </ul>
+    </div>
+
+    <div class="reading-block">
+      <div class="text-label">The map · карта</div>
+      <p class="map-hint">Нажми на номер на карте или на название под ней: увидишь, в каких темах это место встречается.</p>
+      <div class="world-map">
+        <img src="assets/img/world-map.webp" srcset="assets/img/world-map-640.webp 640w, assets/img/world-map.webp 1600w" sizes="(min-width:1024px) 728px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1600" height="893" alt="Map of Karolina's suburb seen from above: snowy mountains, a lake and a riding stable at the top, a school, a football pitch and Karolina's house in the middle, a shopping mall, a pharmacy, a fitness club and a swimming pool by the road, city towers on the left">
+        <div id="worldPins"></div>
+      </div>
+      <div class="place-chips" id="worldChips"></div>
+      <div class="place-panel" id="worldPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ============ SPEAKING ============
      Экран без data-tense: сцены рисуются кодом из SP_SCENES, а не лежат
      в разметке, поэтому к счётчику тем курса и к квизам он не относится. -->
@@ -2196,6 +2289,7 @@
   <div class="pane pane-texts">
     <div class="reading-block">
 <div class="text-label">Текст 1 · Из жизни</div>
+<figure class="scene-img"><img src="assets/img/scene-football.webp" srcset="assets/img/scene-football-640.webp 640w, assets/img/scene-football.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="Boys play football on a pitch in autumn; Rafael in a green shirt runs after the ball while Karolina waves from the side line; poplars and snowy mountains behind"></figure>
 <div class="mini-text">
 <p class="storytext">I have got a lot to do this week. I have got three client visits and two reports to finish. My son has got a football match on Saturday, and my daughter has got an exam on Monday. We haven't got much free time these days, but we always find a moment for dinner together. My husband has got a day off on Friday, which helps a lot. Have you got a busy week too?</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2557,6 +2651,7 @@
   <div class="pane pane-texts">
     <div class="reading-block">
 <div class="text-label">Текст 1 · Из жизни</div>
+<figure class="scene-img"><img src="assets/img/scene-office.webp" srcset="assets/img/scene-office-640.webp 640w, assets/img/scene-office.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="Karolina at her desk with a laptop, a pile of folders, a phone and a cup; coloured binders on the shelf behind her, the city and mountains in the window"></figure>
 <div class="mini-text">
 <p class="storytext">Let me show you my desk. This laptop is new — I bought it last month. That old phone over there still works, but I rarely use it. These reports on my desk are for today's meeting, and those files on the shelf are for next week. This pen is my favorite; that one doesn't write well anymore. I like keeping things organized — these little details actually save me time.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -2735,6 +2830,7 @@
   <div class="pane pane-texts">
     <div class="reading-block">
 <div class="text-label">Текст 1 · Из жизни</div>
+<figure class="scene-img"><img src="assets/img/scene-lake.webp" srcset="assets/img/scene-lake-640.webp 640w, assets/img/scene-lake.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="Karolina and Alina with backpacks stand on a rock by a small mountain lake among fir trees; Karolina points at the snowy peaks"></figure>
 <div class="mini-text">
 <p class="storytext">I work at a pharma company in Almaty. My office is on the fifth floor of a big building. My laptop is always on my desk, and my important files are in the top drawer. I usually meet clients at their office or at a nearby café. In the mountains, our favorite spot is at a small lake, surrounded by trees. At home, my kids' shoes are always on the floor, never in the closet!</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3106,6 +3202,7 @@
   <div class="pane pane-texts">
     <div class="reading-block">
 <div class="text-label">Текст 1 · Из жизни</div>
+<figure class="scene-img"><img src="assets/img/scene-pharmacy.webp" srcset="assets/img/scene-pharmacy-640.webp 640w, assets/img/scene-pharmacy.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="In a pharmacy, Karolina in a green jacket shows a tablet to a pharmacist in a white coat behind the counter; shelves with boxes, autumn trees and mountains outside"></figure>
 <div class="mini-text">
 <p class="storytext">Before a client meeting, I always prepare some materials in advance. Do we have any samples left in the office? I need some brochures and some price lists too. I don't have any free time this morning, so I'm working quickly. At home, my son asked, "Is there any juice in the fridge?" "There's some juice, but not much," I answered. Some days are simply busier than others — and today is definitely one of them.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -3492,6 +3589,7 @@
   <div class="pane pane-texts">
     <div class="reading-block">
 <div class="text-label">Текст 1 · Из жизни</div>
+<figure class="scene-img"><img src="assets/img/scene-pool.webp" srcset="assets/img/scene-pool-640.webp 640w, assets/img/scene-pool.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="717" alt="Karolina in a swimming cap and Rafael with goggles swim and laugh in an indoor pool; big windows show snowy trees and mountains"></figure>
 <div class="mini-text">
 <p class="storytext">I work as a key account manager in the pharma industry. Every Monday, I plan my week and check my emails. I usually visit two or three clients every week. My assistant prepares the reports, and I present them to the team. In the evening, I usually help my children with homework. My son plays football on Tuesdays, and my daughter studies for her exams. On Saturday mornings, we often go swimming together. Life is busy, but I like my routine.</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
@@ -8247,6 +8345,56 @@
     var active = document.querySelector(".topic-screen.active");
     return active ? active.id.replace(/^screen-/,"") : null;
   }
+  // ---------- Karolina's world: метки поверх карты ----------
+  // x/y — проценты от левого верхнего угла assets/img/world-map.webp (сверено по картинке).
+  // topics — темы, где место уже есть в тексте (Текст 1 или диалог); пусто = пока нигде.
+  var PLACES = [
+    {x:75.8, y:53.5, en:"Home", ru:"дом Каролины", topics:["a1-imperatives","a1-someany","a1-prepositions","past-perfect-vs-past","modals-obligation","quantifiers"]},
+    {x:37.2, y:49,   en:"School", ru:"школа", topics:["a1-pronouns","a1-pastbe","modals-deduction","reported-speech"]},
+    {x:54,   y:60.5, en:"Football pitch", ru:"футбольное поле", topics:["a1-havegot","present-simple","present-continuous","future-continuous","modals-obligation"]},
+    {x:88.5, y:84,   en:"Swimming pool", ru:"бассейн", topics:["a1-tobe","a1-can","present-simple","gerund-vs-infinitive"]},
+    {x:67,   y:76.5, en:"Fitness club", ru:"фитнес-клуб", topics:["past-continuous"]},
+    {x:50.6, y:74,   en:"Pharmacy", ru:"аптека", topics:["a1-havegot","a1-someany"]},
+    {x:18.8, y:76,   en:"Mall and cinema", ru:"торговый центр и кинотеатр", topics:["past-simple"]},
+    {x:12.8, y:42,   en:"Office", ru:"офис в бизнес-центре", topics:["a1-prepositions","a1-demonstratives","a1-thereis","a1-someany","relative-clauses"]},
+    {x:78,   y:28.5, en:"Stables", ru:"конюшня", topics:[]},
+    {x:54.3, y:30,   en:"Lake", ru:"озеро", topics:["a1-prepositions","past-simple"]},
+    {x:51,   y:10,   en:"Mountains", ru:"горы", topics:["a1-tobe","a1-can","past-simple","future-simple","used-to-would"]}
+  ];
+  var placeSel = -1;
+  function renderWorld(){
+    var pins = document.getElementById("worldPins"), chips = document.getElementById("worldChips");
+    if(!pins.children.length){
+      PLACES.forEach(function(p, i){
+        var name = p.en + " — " + p.ru;
+        pins.insertAdjacentHTML("beforeend", '<button type="button" class="place-pin" data-place="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%" title="' + name + '" aria-label="' + name + '">' + (i + 1) + '</button>');
+        chips.insertAdjacentHTML("beforeend", '<button type="button" class="place-chip" data-place="' + i + '"><i>' + (i + 1) + '</i>' + p.en + '</button>');
+      });
+    }
+    document.querySelectorAll("#screen-world [data-place]").forEach(function(b){
+      var on = +b.dataset.place === placeSel;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    var box = document.getElementById("worldPanel"), cur = PLACES[placeSel];
+    if(!cur){ box.innerHTML = '<p>Место не выбрано.</p>'; return; }
+    var links = cur.topics.map(function(id){
+      var r = rowInfo(id);
+      return '<button type="button" class="place-link" data-topic-link="' + id + '"><i>' + r.num + '</i>' + spEsc(r.title) + '</button>';
+    }).join("");
+    box.innerHTML = '<div class="place-name">' + cur.en + ' <small>· ' + cur.ru + '</small></div>' +
+      '<p>' + (links ? "Темы, где это место встречается:" : "В текстах тем пока не встречается.") + '</p>' + links;
+  }
+  document.getElementById("screen-world").addEventListener("click", function(e){
+    var link = e.target.closest("[data-topic-link]");
+    if(link){ goTopic(link.dataset.topicLink); return; }
+    var b = e.target.closest("[data-place]");
+    if(!b) return;
+    placeSel = +b.dataset.place === placeSel ? -1 : +b.dataset.place;
+    renderWorld();
+    if(placeSel >= 0) document.getElementById("worldPanel").scrollIntoView({block:"nearest"});
+  });
+
   function openTopic(id){
     if(id === "test-diagnostic"){
       var gateOK = false;
@@ -8263,12 +8411,13 @@
     spStop();
     if(id === "speaking"){ spOpen(); }
     if(id === "talk"){ tkShow(null); }
+    if(id === "world"){ renderWorld(); }
     el.querySelectorAll(".subnav-btn").forEach(function(b){ b.classList.toggle("active", b.dataset.pane==="rule"); });
     var hasSubnav = el.querySelectorAll(".subnav-btn").length > 0;
     el.querySelectorAll(".pane").forEach(function(p){
       p.classList.toggle("active", hasSubnav ? p.classList.contains("pane-rule") : true);
     });
-    try{ localStorage.setItem(LAST_TOPIC_KEY, id); }catch(e){}
+    if(id !== "world"){ try{ localStorage.setItem(LAST_TOPIC_KEY, id); }catch(e){} }
     window.scrollTo(0,0);
     updateFloatBack();
     updateShell();
@@ -10639,6 +10788,7 @@
     var html = '<div class="side-head"><button type="button" class="side-brand" data-side="home" title="На главный экран"><b>English Grammar</b><span>A1–B2 · по-русски</span></button>' +
       '<button type="button" class="side-ibtn" data-side="toggle"></button></div>' +
       '<div class="side-scroll"><button type="button" class="side-home" data-side="home" title="Сегодня">' + svgIcon("flag") + '<span class="slbl">Сегодня</span></button>' +
+      '<button type="button" class="stool" data-nav="world" title="Karolina’s world">' + svgIcon("map") + '<span class="slbl">Karolina’s world</span></button>' +
       '<div class="side-sec" id="sideTotal"></div>';
     LEVEL_DEFS.forEach(function(lvl){
       html += '<div class="slvl" data-lvl="' + lvl.id + '" style="--lvl:var(--' + lvl.id + '); --lvl-ink:var(--' + lvl.id + '-ink)">' + lvl.label + '<span></span></div>';
@@ -10947,7 +11097,7 @@
 
 <script>
 /* Версию пишет tools/stamp-version.js — руками не править. */
-var APP_VERSION = "2026-12-07.6";
+var APP_VERSION = "2026-12-07.9";
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
