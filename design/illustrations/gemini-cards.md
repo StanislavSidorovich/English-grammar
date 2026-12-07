@@ -29,6 +29,8 @@
 
 ## Стиль курса (уже вставлен в каждую карточку)
 
+Эталон стиля — `out/cast-karolina-v1.jfif` (принят хабом 07.12): прикладывать его к каждой следующей карточке.
+
 Тёплая плоская иллюстрация, как в «Жалғау», но палитра — из цветов
 самого английского приложения (фиолетовый A1, зелёный A2, малиновый B1,
 янтарный, бирюзовый, чернильно-синий для линий). Так картинки будут
@@ -40,32 +42,51 @@ STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark
 
 ---
 
-## 1. CAST-KAROLINA — лист героини
+## 1. CAST-KAROLINA v2 — лист героини
 
 - **Файл:** `cast-karolina.png`, 3:2, альбомный.
-- **Приложить (Gemini):** `images/WhatsApp Image 2026-11-15 at 11.04.18.jpeg`
-  (кино, лицо хорошо видно) и `images/WhatsApp Image 2026-10-25 at 14.59.54.jpeg`
-  (лицо крупно). Третье фото (`…2026-10-12 at 18.14.37.jpeg`) — только
-  если похожесть не выйдет: лицо там лучше всего, но одежда домашняя.
-- **Кадр:** три фигуры одной женщины в ряд на чистом фоне — рабочий образ
-  (анфас), выходной образ (три четверти), спортивный (в профиль) — и
-  портрет головы крупно в правом верхнем углу.
+- **Эталон стиля:** `out/cast-karolina-v1.jfif` — первая версия (07.12):
+  стиль, палитра, формат листа и «без текста» приняты, но героиня вышла
+  на 28–30 лет и с круглым «кукольным» лицом. v1 не удалять: это образец
+  стиля для всех следующих карточек.
+- **Приложить (Gemini), в этом порядке:**
+  1. `images/WhatsApp Image 2026-12-07 at 10.33.57.jpeg` — анфас, улыбка
+     (свет через красно-синий зонт: цвет кожи на фото неверный);
+  2. `images/WhatsApp Image 2026-10-12 at 18.14.37.jpeg` — анфас, светло;
+  3. `images/daughter left part.jpeg` — ч/б коллаж, нужна **только правая
+     половина**;
+  4. `out/cast-karolina-v1.jfif` — образец стиля и раскладки листа.
+  Если чат не принимает `.jfif`, сделай копию с расширением `.jpg` (это тот
+  же JPEG). Запасное фото, если сходство опять слабое: `images/WhatsApp
+  Image 2026-12-07 at 10.09.47.jpeg`. Не прикладывать: `…2026-10-25 at
+  14.59.54.jpeg`, `full_body_studio_refined_HD.jpg`.
+- **Кадр:** как в v1 — три полных роста (работа анфас, выходные в три
+  четверти, спорт в профиль) и крупный портрет в правом верхнем углу.
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural adult proportions, realistic body types, expressive but simple faces. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no prints or logos.
 
-Character reference sheet, aspect ratio 3:2 landscape, in the STYLE above. The attached photos show the real woman this character is based on: keep her face shape, eyes, eyebrows, nose, smile and hair as close as possible, but draw her in the illustration style, not as a photo. Do not copy the photo backgrounds, clothes or objects.
+Redraw the character reference sheet from the LAST attached image (the illustrated sheet): keep its style, palette, layout, poses and clothes exactly. Change only the woman's face, age and hair so she looks like the real woman in the first three attached photos.
+- Photo 1 is lit through a red-and-blue beach umbrella: ignore that colour cast, her skin is fair with a neutral tone.
+- Photo 3 is a black-and-white collage of two faces: use ONLY the RIGHT half of that photo; ignore the left half completely.
+- Do not copy backgrounds, clothes, sunglasses or objects from the photos.
 
-KAROLINA — a woman of about 38, a key account manager at a pharmaceutical company in Almaty, mother of two. Slim, fit and athletic (she does fitness and swims), medium height. Oval face with high, clearly defined cheekbones, narrow straight nose, thin lips with a calm, slightly ironic half-smile, blue-grey eyes, straight light-brown eyebrows, fair skin. Long straight hair below the shoulders, parted slightly to the side: darker ash-brown at the roots fading to honey-blonde lengths. Small gold hoop earrings, a thin gold chain necklace.
+KAROLINA — 39 years old, clearly a woman in her late thirties, not in her twenties. A key account manager at a pharmaceutical company in Almaty, mother of two.
+- Face: longer, oval-to-long face, not round; clearly defined high cheekbones; a straight, narrow nose; thin lips; light grey-blue eyes; straight, fairly thin light-brown eyebrows. Fine smile lines at the corners of the eyes when she smiles, a slightly mature, calm look. No doll-like features: normal-sized eyes, no rosy round cheeks, no tiny chin.
+- Hair: long, below the shoulders, softly wavy; dark ash-blonde, almost light brown, at the roots fading to honey-blonde towards the ends (balayage); parted slightly to one side.
+- Body: slim and athletic (fitness, swimming), medium height.
+- Small gold hoop earrings, a thin gold chain necklace.
 
-On a plain warm off-white background with a soft floor shadow, no scenery, no names, no labels. From left to right, full body, the same woman three times:
-1. WORK, front view: tailored navy trousers, a cream silk blouse, an open sage-green blazer, low beige heels, a laptop bag on her shoulder, a phone in her hand.
-2. WEEKEND, three-quarter view: light-blue jeans, a soft lavender knitted sweater, white sneakers, a light quilted jacket over her arm; hair loose.
-3. SPORT, side view: dark leggings, a plain teal sports top, white trainers, hair in a high ponytail, a sports bag and a water bottle.
-In the top-right corner: a large head-and-shoulders portrait of her, three-quarter view, calm half-smile.
+Keep exactly as on the illustrated sheet: the three full-body figures (WORK front view, WEEKEND three-quarter view, SPORT side view) with the same clothes and props, the large head-and-shoulders portrait in the top-right corner, the plain warm off-white background, aspect ratio 3:2 landscape. No names, no labels, no text.
 
 Keep this face, hair and body in every later image.
 ```
+
+**Если опять молодо** (в том же чате, по одной фразе):
+
+- `She still looks too young. Make her 39: a slightly longer and leaner face, more defined cheekbones, fine smile lines around the eyes, a more mature, calm expression. Keep everything else.`
+- `The face is still too round. Make it longer and narrower, with a narrow straight nose and thin lips, like in the first photo. Keep everything else.`
+- `Make the hair darker at the roots and honey-blonde only towards the ends, slightly wavy. Keep everything else.`
 
 ---
 
@@ -73,16 +94,17 @@ Keep this face, hair and body in every later image.
 
 - **Файл:** `cast-son.png`, 3:2.
 - **Приложить (Gemini):** `images/WhatsApp Image 2026-11-15 at 11.04.18.jpeg`
-  (мальчик слева) и `cast-karolina.png` (стиль; делать после карточки 1).
+  (мальчик слева) и `out/cast-karolina-v1.jfif` (образец стиля; когда
+  будет принят v2 — его).
 - **Кадр:** три фигуры мальчика в ряд — повседневный образ, футбольная
-  форма, плавание — и портрет головы.
+  форма, плавание — и портрет головы, раскладка как на листе Каролины.
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. Natural child proportions, expressive but simple face. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no prints, logos or numbers.
 
-Second character reference sheet, aspect ratio 3:2 landscape, in exactly the same style as the attached character sheet of the woman (KAROLINA). The attached photo shows the real boy this character is based on: he is the boy on the LEFT. Keep his face shape, eyes, eyebrows and hair as close as possible, in the illustration style. Ignore the woman in the photo, the cinema, the food and the T-shirt print.
+Second character reference sheet, aspect ratio 3:2 landscape, in exactly the same style and layout as the attached illustrated sheet of the woman (KAROLINA): three full-body figures in a row and a large head-and-shoulders portrait in the top-right corner. The attached photo shows the real boy this character is based on: he is the boy on the LEFT. Keep his face shape, eyes, eyebrows and hair as close as possible, in the illustration style. Ignore the woman in the photo, the cinema, the food and the T-shirt print.
 
-RAFAEL — Karolina's son, 8 years old, a schoolboy who loves football, swimming and toy cars. Slim, a bit lanky for his age. Oval face, fair skin, brown eyes, straight dark eyebrows, a serious, slightly curious look that turns into a quick grin. Short brown hair, a little messy, with a short fringe falling onto the forehead. He resembles his mother a little.
+RAFAEL — Karolina's son, 8 years old, a schoolboy who loves football, swimming and toy cars. Slim, a bit lanky for his age. Oval face, fair skin, brown eyes, straight dark eyebrows, a serious, slightly curious look that turns into a quick grin. Short brown hair, a little messy, with a short fringe falling onto the forehead. He resembles his mother a little. He looks 8, not younger and not older.
 
 On a plain warm off-white background with a soft floor shadow, no scenery, no names, no labels. From left to right, full body, the same boy three times:
 1. EVERYDAY, front view: a plain navy T-shirt, light-grey joggers, white sneakers, a small school backpack.
@@ -95,20 +117,24 @@ Keep this face, hair and body in every later image.
 
 ---
 
-## 3. CAST-DAUGHTER — лист дочери Алины (без фото, пока «дженерик»)
+## 3. CAST-DAUGHTER — лист дочери Алины
 
 - **Файл:** `cast-daughter.png`, 3:2.
-- **Приложить (Gemini):** `cast-karolina.png` (стиль и сходство с мамой).
-  Фото дочери нет: внешность только словами, со слов хозяина. Когда
-  появится фото — перерисовать по этой же карточке, приложив его.
-- **Кадр:** три фигуры — повседневный образ, верховая езда, горы.
+- **Приложить (Gemini):** `images/daughter left part.jpeg` — ч/б
+  коллаж, нужна **только левая половина** (лицо Алины); и
+  `out/cast-karolina-v1.jfif` (образец стиля; когда будет принят v2 — его).
+  Фото чёрно-белое: цвет волос, глаз и кожи — словами в промпте.
+- **Кадр:** три фигуры — повседневный образ, верховая езда, горы — и
+  портрет, раскладка как на листе Каролины.
 
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. Natural teenage proportions, expressive but simple face. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no prints or logos.
 
-Third character reference sheet, aspect ratio 3:2 landscape, in exactly the same style as the attached character sheet of the woman (KAROLINA).
+Third character reference sheet, aspect ratio 3:2 landscape, in exactly the same style and layout as the attached illustrated sheet of the woman (KAROLINA): three full-body figures in a row and a large head-and-shoulders portrait in the top-right corner.
 
-ALINA — Karolina's daughter, 16 years old, a high-school student who loves horse riding and hiking in the mountains and dreams of studying abroad. Tall for her age (about 172 cm), slim, long legs, good posture from riding. Her features are a mix of Kazakh and Slavic: softly almond-shaped dark-hazel eyes, gentle high cheekbones, a small straight nose, light skin with a warm tone. Long, slightly fair hair — light brown with natural golden-blonde streaks. A calm, confident, slightly reserved look. She resembles her mother a little (same cheekbones), but she is clearly her own person and clearly a teenager, not an adult.
+The attached photo is a black-and-white collage of two faces: use ONLY the LEFT half — that is the real girl this character is based on. Ignore the right half completely. Keep her face shape, eyes, eyebrows, nose and lips as close as possible, in the illustration style. Do NOT draw the small lip piercing. The photo has no colour: take all colours from this text.
+
+ALINA — Karolina's daughter, 16 years old: she must look 16, a teenager, not older. A high-school student who loves horse riding and hiking in the mountains and dreams of studying abroad. Tall for her age (about 172 cm), slim, long legs, good posture from riding. Oval face, defined eyebrows, light eyes (grey-green), a straight nose, full lips, light skin with a warm tone; her features are a soft mix of Kazakh and Slavic. Long straight hair parted in the middle: dark-blonde at the roots, lighter golden-blonde towards the ends. A calm, confident, slightly reserved look. A family resemblance to her mother (cheekbones, eyebrows), but she is clearly her own person, not a copy and not a young version of the woman on the sheet.
 
 On a plain warm off-white background with a soft floor shadow, no scenery, no names, no labels. From left to right, full body, the same girl three times:
 1. EVERYDAY, front view: wide light jeans, an oversized raspberry hoodie, white sneakers, a canvas tote bag with books, earphones around her neck.
@@ -118,6 +144,8 @@ In the top-right corner: a large head-and-shoulders portrait of her, three-quart
 
 Keep this face, hair and body in every later image.
 ```
+
+**Если старше 16 или похожа на маму как копия:** `She must look 16, a teenager: a softer, younger face, no make-up look. Keep everything else.` / `She looks too much like her mother. Keep only a family resemblance; use the face from the left half of the photo. Keep everything else.`
 
 ---
 

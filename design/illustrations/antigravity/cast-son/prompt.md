@@ -9,10 +9,10 @@ Antigravity. Фото в эту папку **не копировать**: `image
 Сгенерируй одну картинку по промпту ниже, соотношение 3:2, альбомная.
 Перед генерацией открой и используй как образцы файлы (абсолютные пути):
 
-- `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\images\WhatsApp Image 2026-11-15 at 11.04.18.jpeg`
-- `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\cast-karolina.png`
+- `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\images\WhatsApp Image 2026-11-15 at 11.04.18.jpeg` (мальчик слева)
+- `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\cast-karolina-v1.jfif` (эталон стиля и раскладки листа)
 
-Делать после cast-karolina: её лист нужен как образец стиля. На фото мальчик слева.
+Когда будет принят cast-karolina.png (v2), можно приложить его вместо v1.
 
 Сохрани результат как `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\cast-son.png` (папку `out` создай, если её нет;
 прежнюю версию с тем же именем перенеси в `D:\docs\2. study\Claude\0. Claude code\3. grammer\English-grammar\design\illustrations\out\archive`). Ничего не
@@ -26,9 +26,9 @@ Antigravity. Фото в эту папку **не копировать**: `image
 ```
 STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. Natural child proportions, expressive but simple face. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no prints, logos or numbers.
 
-Second character reference sheet, aspect ratio 3:2 landscape, in exactly the same style as the attached character sheet of the woman (KAROLINA). The attached photo shows the real boy this character is based on: he is the boy on the LEFT. Keep his face shape, eyes, eyebrows and hair as close as possible, in the illustration style. Ignore the woman in the photo, the cinema, the food and the T-shirt print.
+Second character reference sheet, aspect ratio 3:2 landscape, in exactly the same style and layout as the attached illustrated sheet of the woman (KAROLINA): three full-body figures in a row and a large head-and-shoulders portrait in the top-right corner. The attached photo shows the real boy this character is based on: he is the boy on the LEFT. Keep his face shape, eyes, eyebrows and hair as close as possible, in the illustration style. Ignore the woman in the photo, the cinema, the food and the T-shirt print.
 
-RAFAEL — Karolina's son, 8 years old, a schoolboy who loves football, swimming and toy cars. Slim, a bit lanky for his age. Oval face, fair skin, brown eyes, straight dark eyebrows, a serious, slightly curious look that turns into a quick grin. Short brown hair, a little messy, with a short fringe falling onto the forehead. He resembles his mother a little.
+RAFAEL — Karolina's son, 8 years old, a schoolboy who loves football, swimming and toy cars. Slim, a bit lanky for his age. Oval face, fair skin, brown eyes, straight dark eyebrows, a serious, slightly curious look that turns into a quick grin. Short brown hair, a little messy, with a short fringe falling onto the forehead. He resembles his mother a little. He looks 8, not younger and not older.
 
 On a plain warm off-white background with a soft floor shadow, no scenery, no names, no labels. From left to right, full body, the same boy three times:
 1. EVERYDAY, front view: a plain navy T-shirt, light-grey joggers, white sneakers, a small school backpack.
