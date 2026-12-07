@@ -12,7 +12,12 @@
 // Only bump it if you change *which files* are precached (e.g. add/rename
 // a font or icon in STATIC_ASSETS) — that's what forces old cached static
 // files to be dropped on activate.
-const CACHE_NAME = 'grammar-a1-b2-v2';
+const CACHE_NAME = 'grammar-a1-b2-v3';
+
+//  - VERSION — штамп релиза (tools/stamp-version.js). Нужен, чтобы sw.js
+//    менялся при каждом релизе: браузер видит новый воркер и ставит его.
+//    Кэши он не трогает — их имя выше. Руками не править.
+const VERSION = '2026-12-07.4';
 
 // Anything matched here is served network-first.
 const HTML_URLS = ['./', './index.html'];
@@ -48,8 +53,14 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(ASSETS_TO_CACHE))
-      .then(() => self.skipWaiting())
   );
+  // skipWaiting здесь нет: новый воркер не должен подхватывать открытую
+  // страницу посреди занятия. Он ждёт, пока плашка «Обновить» пришлёт
+  // SKIP_WAITING. Первая установка активируется сама.
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -71,6 +82,9 @@ function isHtmlRequest(request) {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const request = event.request;
+
+  // version.json — вопрос «что сейчас на сервере»: ответ из кэша его убил бы.
+  if (new URL(request.url).pathname.endsWith('/version.json')) return;
 
   if (isHtmlRequest(request)) {
     // Network-first: try to get the freshest lesson content. Cache a copy

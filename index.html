@@ -40,63 +40,73 @@
   @font-face{font-family:'Golos Text';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/golos-text-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
   @font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/golos-text-cyrillic-700.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
   @font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/golos-text-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  /* ---------- ТОКЕНЫ (K1, общие с «Жалғау») ----------
+     Канва, линии и радиусы — одни у всех курсов семьи; акцент (--accent) и
+     цвета уровней свои. Правило пар: --x — заливка, на ней белый текст
+     (≥4.5:1 в обеих темах, поэтому в тёмной не меняется); --x-ink — тот же
+     цвет для ТЕКСТА на канве и карточке; --x-tint/--x-deep — подложка и
+     буква на ней, в тёмной переворачиваются вместе. */
   :root{
-    --bg:#F3F5F7;
+    --bg:#F6F5F1;   /* тёплая канва */
     --card:#FFFFFF;
-    --ink:#1C2430;
-    --ink-fixed:#1C2430;
-    --muted:#5B6673;
+    --ink:#16202C;
+    --ink-fixed:#16202C;     /* плашки, тёмные в обеих темах (тап-перевод, «Обновить») */
+    --muted:#5A6675;
+    --line:#E3DFD6;          /* hairline: рамки карточек и разделители */
+    --line-strong:#D3CEC3;   /* рамки полей ввода и пунктиры */
+    --track:#E6E2D9;         /* пустая дорожка прогресса */
 
-    --past:#64748B; --past-tint:#E7EBF0; --past-deep:#3F4A5A;
-    --present:#DC9A2E; --present-tint:#FBF1DC; --present-deep:#8A5E14;
-    --future:#2F9C93; --future-tint:#E1F3F1; --future-deep:#1B5C56;
-    --a1:#7C6FE0; --a1-tint:#EFEDFC; --a1-deep:#4B3FA0;
-    --a2:#2E9E6B; --a2-tint:#E3F6EC; --a2-deep:#1B6B49;
-    --b1:#C2447E; --b1-tint:#FBEAF2; --b1-deep:#7C2C56;
-    --b2:#A66A1D; --b2-tint:#F7ECD9; --b2-deep:#6B430D;
-    --adv:#3B6FD6; --adv-tint:#E7EEFB; --adv-deep:#1F3E80;
+    --accent:#3560C0; --accent-ink:var(--accent); --accent-tint:#E8EEFB;
 
-    --ok:#2E9E5B; --ok-tint:#E4F5EA;
-    --bad:#C4453A; --bad-tint:#FDECEC;
+    --past:#546376; --past-tint:#E7EBF0; --past-deep:#3F4A5A;
+    --present:#92600F; --present-tint:#FBF1DC; --present-deep:#7A5210;
+    --future:#1F756E; --future-tint:#E1F3F1; --future-deep:#1B5C56;
+    --a1:#6455C8; --a1-tint:#EFEDFC; --a1-deep:#4B3FA0; --a1-ink:var(--a1);
+    --a2:#1F7A52; --a2-tint:#E3F6EC; --a2-deep:#17593D; --a2-ink:var(--a2);
+    --b1:#B23A72; --b1-tint:#FBEAF2; --b1-deep:#7C2C56; --b1-ink:var(--b1);
+    --b2:#8F5A17; --b2-tint:#F7ECD9; --b2-deep:#6B430D; --b2-ink:var(--b2);
+    --adv:#3560C0; --adv-tint:#E8EEFB; --adv-deep:#1F3E80; --adv-ink:var(--adv);
 
-    --radius:16px;
+    --ok:#1B7542; --ok-tint:#E4F5EA;
+    --bad:#B83A30; --bad-tint:#FDECEC;
+    --present-ink:var(--present);
+
+    /* Врезки «совет» и «ловушка»: светлые на светлом; в тёмной — тёмный тинт
+       и яркая левая полоса, текст переворачивается вместе с фоном. */
+    --tip-bg:#E5F4F1; --tip-line:#1F8B82; --trap-bg:#FDF0EE; --trap-line:#C4453A; --trap-strong:#8C2D25;
+
+    /* Радиусы: контролы, врезки и поля, карточки. */
+    --r-sm:8px; --r-md:12px; --r-lg:16px;
+    --radius:var(--r-lg);
     --font-en:'Manrope',sans-serif;
     --font-ru:'Golos Text',sans-serif;
   }
 
   /* ---------- DARK THEME ----------
-     Only the base surface/text variables flip. Accent blocks that already use
-     their own light tint variables (trap/tip/check-prompt/review) are left
-     untouched on purpose — they read as highlighter-style notes on a dark
-     page, same as in light mode. */
+     Переворачиваются токены, а не отдельные правила: светлых «пятен» на
+     тёмной странице нет, поэтому и прибивать краску текста негде. */
   body.dark{
-    --bg:#12161C;
-    --card:#1B212B;
-    --ink:#EDEFF3;
-    --muted:#98A2B0;
+    --bg:#11161C;
+    --card:#1A2029;
+    --ink:#ECEFF3;
+    --muted:#97A1AF;
+    --line:rgba(255,255,255,0.09); --line-strong:rgba(255,255,255,0.17); --track:#28303B;
+    --accent-ink:#85A8F2; --accent-tint:#17223A;
+    --a1-ink:#A89CF0; --a2-ink:#5BC495; --b1-ink:#E57FAE; --b2-ink:#D9A14E; --adv-ink:#85A8F2; --present-ink:#D9A14E;
+    --past-tint:#1E252F;    --past-deep:#C3CCD9;
+    --present-tint:#2D2414; --present-deep:#EBCB8E;
+    --future-tint:#132A28;  --future-deep:#9DDDD6;
+    --a1-tint:#221D38; --a1-deep:#CFC5F5;
+    --a2-tint:#16291F; --a2-deep:#9EDFC0;
+    --b1-tint:#2E1A25; --b1-deep:#F2B5D0;
+    --b2-tint:#2D2214; --b2-deep:#EBC68E;
+    --adv-tint:#17223A; --adv-deep:#B4C9F7;
+    --ok:#4CC281; --ok-tint:#162920;
+    --bad:#F0756C; --bad-tint:#2E1A19;
+    --tip-bg:#13292A; --tip-line:#3FBDB0; --trap-bg:#2C1B1A; --trap-line:#F0756C; --trap-strong:#F5A49D;
   }
-  body.dark .subnav-btn{background:var(--card); border-color:#333B47;}
-  body.dark .subnav-btn.active{color:#fff;}
-  body.dark .examples li{border-top-color:#2A313D;}
-  body.dark .why-note{border-top-color:#2A313D;}
-  body.dark .mini-text .ru-translation{border-top-color:#2A313D;}
-  body.dark th, body.dark td{border-bottom-color:#2A313D;}
-  body.dark .cheat-cta{border-color:#333B47;}
-  body.dark .btn-reveal, body.dark .btn-translate{border-color:#333B47;}
-  body.dark .back-btn:active{background:rgba(255,255,255,0.08);}
-  body.dark .review-item{border-color:#5A2C3A;}
-  /* These blocks keep a fixed light background in dark mode (see above), so their
-     text must stay pinned to the light-mode ink/muted color too — otherwise --ink
-     flips light and becomes invisible on the still-light background. */
-  body.dark .trap,
-  body.dark .tip,
-  body.dark .contrast .label,
-  body.dark .contrast p,
-  body.dark .check-q,
-  body.dark .review-title{
-    color:#1C2430;
-  }
-  body.dark .check-a{color:#5B6673;}
+  /* :not(.active) обязателен: иначе активная вкладка теряет заливку. */
+  body.dark .back-btn:active, body.dark .tk-back:active{background:rgba(255,255,255,0.08);}
 
   /* ---------- FONT SIZE ---------- (scales every rem-based size in the page) */
   html{font-size:100%; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
@@ -112,10 +122,9 @@
   .settings-btn{
     font-family:var(--font-en); font-weight:800; font-size:0.78rem;
     padding:7px 13px; min-height:34px; border-radius:20px;
-    border:1.5px solid #E1E5E9; background:var(--card); color:var(--muted);
+    border:1.5px solid var(--line); background:var(--card); color:var(--muted);
     cursor:pointer;
   }
-  body.dark .settings-btn{border-color:#333B47;}
 
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -130,7 +139,7 @@
   .en{font-family:var(--font-en);}
   button{font-family:inherit; -webkit-tap-highlight-color:transparent;}
   a{color:inherit;}
-  :focus-visible{outline:3px solid var(--future); outline-offset:2px;}
+  :focus-visible{outline:3px solid var(--accent-ink); outline-offset:2px;}
 
   /* ---------- SCREENS ---------- */
   .screen{display:none;}
@@ -195,13 +204,12 @@
     font-size:0.78rem;
     max-width:30em;
     margin:8px auto 0;
-    opacity:0.8;
     line-height:1.4;
   }
   .about-link{
     display:inline-block; margin-top:10px;
     font-family:var(--font-en); font-weight:700; font-size:0.82rem;
-    color:var(--b1); background:none; border:none; padding:0; cursor:pointer;
+    color:var(--accent-ink); background:none; border:none; padding:0; cursor:pointer;
   }
   .about-link:active{opacity:0.7;}
   .progress-wrap{max-width:340px; margin:18px auto 0;}
@@ -212,8 +220,7 @@
   .cefr-meter-label{font-family:var(--font-en); font-weight:800; font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;}
   .cefr-meter-pct{font-family:var(--font-en); font-weight:800; font-size:0.92rem; color:var(--ink);}
   .cefr-track{display:flex; gap:2px; height:8px; border-radius:6px; overflow:hidden;}
-  .cefr-seg{position:relative; height:100%; background:#E4E8EC;}
-  body.dark .cefr-seg{background:#232A34;}
+  .cefr-seg{position:relative; height:100%; background:var(--track);}
   .cefr-seg-fill{position:absolute; top:0; left:0; height:100%; border-radius:0;}
   .cefr-seg-fill[data-level="a1"]{background:var(--a1);}
   .cefr-seg-fill[data-level="a2"]{background:var(--a2);}
@@ -233,8 +240,7 @@
     max-width:640px; margin:34px auto 4px; padding:0 16px;
     display:flex; align-items:center; gap:10px;
   }
-  .level-divider::after{content:""; flex:1; height:1px; background:#E1E5E9;}
-  body.dark .level-divider::after{background:#333B47;}
+  .level-divider::after{content:""; flex:1; height:1px; background:var(--line);}
   .level-divider span{
     font-family:var(--font-en); font-weight:800; font-size:0.72rem;
     letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);
@@ -245,16 +251,15 @@
   .topic-row-soon{
     display:flex; align-items:center; gap:12px; width:100%;
     padding:14px 16px; border-radius:14px;
-    border:1.5px dashed #D7DBE0; background:transparent;
+    border:1.5px dashed var(--line-strong); background:transparent;
   }
-  body.dark .topic-row-soon{border-color:#333B47;}
   .topic-row-soon .row-title{opacity:0.75;}
   .row-soon-badge{
     font-family:var(--font-en); font-weight:800; font-size:0.7rem;
     color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;
   }
   .progress-track{
-    height:8px; border-radius:6px; background:#E4E8EC; overflow:hidden;
+    height:8px; border-radius:6px; background:var(--track); overflow:hidden;
   }
   .progress-fill{
     height:100%; width:0%;
@@ -306,7 +311,7 @@
     color:var(--muted); margin-right:2px;
   }
   .topic-header h2 .topic-num{
-    display:inline-block; font-size:0.62em; color:var(--tint-color, var(--muted));
+    display:inline-block; font-size:0.62em; color:var(--tint-ink, var(--muted));
     vertical-align:middle; margin-right:4px;
   }
   .row-check{display:none; color:var(--ok); font-weight:800; font-size:0.82rem;}
@@ -324,20 +329,20 @@
   .continue-block{margin:18px auto 0; max-width:400px; text-align:left;}
   .continue-item{
     display:flex; align-items:center; gap:12px; width:100%; text-align:left;
-    padding:14px 16px; border-radius:14px; background:var(--ink-fixed); color:#fff;
-    border:none; cursor:pointer;
+    padding:14px 16px; border-radius:var(--r-md); background:var(--card); color:var(--ink);
+    border:1.5px solid var(--accent-ink); cursor:pointer;
   }
-  .continue-icon{font-size:1rem; flex-shrink:0;}
+  .continue-icon{display:inline-flex; color:var(--accent-ink); flex-shrink:0;}
   .continue-text{flex:1; min-width:0;}
   .continue-label{
     display:block; font-family:var(--font-en); font-weight:800; font-size:0.66rem;
-    text-transform:uppercase; letter-spacing:0.06em; opacity:0.65;
+    text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);
   }
   .continue-title{
     display:block; margin-top:2px; font-family:var(--font-en); font-weight:800; font-size:0.9rem;
     overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   }
-  .continue-arrow{font-size:1.2rem; opacity:0.8; flex-shrink:0;}
+  .continue-arrow{font-size:1.2rem; color:var(--accent-ink); flex-shrink:0;}
 
   .review-block{margin:22px auto 0; max-width:400px; text-align:left;}
   .review-head{
@@ -348,7 +353,7 @@
   .review-item{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
     width:100%; text-align:left; padding:12px 14px; border-radius:12px;
-    background:var(--bad-tint); border:1.5px solid #F3CFC9; cursor:pointer;
+    background:var(--bad-tint); border:1.5px solid transparent; cursor:pointer; color:var(--ink);
   }
   .review-title{font-family:var(--font-en); font-weight:700; font-size:0.88rem; color:var(--ink);}
   .review-pct{font-family:var(--font-en); font-weight:800; font-size:0.8rem; color:var(--bad); flex-shrink:0;}
@@ -360,7 +365,7 @@
   .test-cta .row-title, .test-cta .test-count{color:#fff;}
   .test-cta .row-title{font-weight:800;}
   .test-cta .test-icon{font-size:1.2rem; flex-shrink:0;}
-  .test-cta .test-count{font-family:var(--font-en); font-weight:700; font-size:0.75rem; opacity:0.9; white-space:nowrap;}
+  .test-cta .test-count{font-family:var(--font-en); font-weight:700; font-size:0.75rem; white-space:nowrap;}
   .test-cta .row-arrow{color:#fff;}
   .test-cta-mix{background:var(--a2); margin-top:36px;}
   .test-cta-diagnostic{background:linear-gradient(135deg,var(--a1),var(--a2),var(--b1),var(--b2)); margin-top:36px;}
@@ -373,7 +378,7 @@
 
   .cheat-cta{
     background:var(--card);
-    border:1.5px dashed #D7DBE0;
+    border:1.5px dashed var(--line-strong);
     box-shadow:none;
   }
   .cheat-cta .row-title{color:var(--muted); font-weight:700;}
@@ -392,16 +397,21 @@
   @keyframes flow{ 0%{background-position:0% 0%;} 100%{background-position:200% 0%;} }
 
   /* ---------- TOPIC SCREEN ---------- */
-  .topic-screen.a2{--tint-color:var(--a2); --tint-bg:var(--a2-tint);}
-  .topic-screen.a1{--tint-color:var(--a1); --tint-bg:var(--a1-tint);}
-  .topic-screen.b1{--tint-color:var(--b1); --tint-bg:var(--b1-tint);}
-  .topic-screen.b2{--tint-color:var(--b2); --tint-bg:var(--b2-tint);}
+  .topic-screen.a2{--tint-color:var(--a2); --tint-bg:var(--a2-tint); --tint-ink:var(--a2-ink);}
+  .topic-screen.a1{--tint-color:var(--a1); --tint-bg:var(--a1-tint); --tint-ink:var(--a1-ink);}
+  .topic-screen.b1{--tint-color:var(--b1); --tint-bg:var(--b1-tint); --tint-ink:var(--b1-ink);}
+  .topic-screen.b2{--tint-color:var(--b2); --tint-bg:var(--b2-tint); --tint-ink:var(--b2-ink);}
+  .topic-screen[style*="--tint-color:var(--adv)"]{--tint-ink:var(--adv-ink);}
+  .topic-screen[style*="--tint-color:var(--a1)"]{--tint-ink:var(--a1-ink);}
+  .topic-screen[style*="--tint-color:var(--a2)"]{--tint-ink:var(--a2-ink);}
+  .topic-screen[style*="--tint-color:var(--b1)"]{--tint-ink:var(--b1-ink);}
+  .topic-screen[style*="--tint-color:var(--b2)"]{--tint-ink:var(--b2-ink);}
   .topic-screen.a2 .examples b{color:var(--a2-deep);}
   .topic-screen.a1 .examples b{color:var(--a1-deep);}
   .topic-screen.b1 .examples b{color:var(--b1-deep);}
   .topic-screen.b2 .examples b{color:var(--b2-deep);}
   .contrast{margin:18px 0; padding:14px 16px; border-radius:12px; border-left:4px solid var(--tint-color, var(--ink)); font-size:0.9rem;}
-  .contrast .label{font-family:var(--font-en); font-weight:800; font-size:0.8rem; letter-spacing:0.02em; color:var(--tint-color, var(--ink)); margin-bottom:8px;}
+  .contrast .label{font-family:var(--font-en); font-weight:800; font-size:0.8rem; letter-spacing:0.02em; color:var(--tint-ink, var(--ink)); margin-bottom:8px;}
   .contrast p{margin:6px 0;}
   .topic-screen.a2 .contrast{background:var(--a2-tint);}
   .topic-screen.a1 .contrast{background:var(--a1-tint);}
@@ -411,7 +421,7 @@
 
   .topic-topbar{max-width:640px; margin:0 auto; padding:16px 16px 0;}
   .back-btn{
-    background:none; border:none; color:var(--tint-color, var(--ink));
+    background:none; border:none; color:var(--tint-ink, var(--ink));
     font-family:var(--font-en); font-weight:800; font-size:0.9rem; cursor:pointer;
     padding:8px 10px; margin-left:-10px; border-radius:10px;
   }
@@ -426,6 +436,7 @@
     box-shadow:0 4px 14px rgba(28,36,48,0.22);
   }
   .float-back.show{display:inline-flex;}
+  body.dark .float-back, body.dark .tap-popup, body.dark .exit-toast{border:1px solid rgba(255,255,255,.22);}
   .topic-header{
     max-width:640px; margin:0 auto; padding:6px 16px 0;
     display:flex; align-items:center; gap:10px; flex-wrap:wrap;
@@ -444,7 +455,7 @@
   }
   .subnav-btn{
     flex:1; text-align:center; padding:10px 8px;
-    border-radius:12px; border:1.5px solid #E1E5E9; background:#fff;
+    border-radius:12px; border:1.5px solid var(--line); background:var(--card);
     font-family:var(--font-en); font-weight:800; font-size:0.8rem; color:var(--muted); cursor:pointer;
   }
   .subnav-btn.active{background:var(--tint-color); color:#fff; border-color:var(--tint-color);}
@@ -467,11 +478,11 @@
   .chip{
     font-family:var(--font-en); font-size:0.78rem; font-weight:700;
     padding:4px 10px; border-radius:20px; background:var(--tint-color, #eee);
-    color:#fff; opacity:0.88;
+    color:#fff;
   }
 
   .examples{margin:14px 0 6px; padding:0; list-style:none;}
-  .examples li{font-family:var(--font-en); font-weight:600; font-size:0.95rem; padding:8px 0; border-top:1px solid #EEF0F2;}
+  .examples li{font-family:var(--font-en); font-weight:600; font-size:0.95rem; padding:8px 0; border-top:1px solid var(--line);}
   .examples li:first-child{border-top:none;}
   .examples .ru{display:block; font-family:var(--font-ru); font-weight:400; color:var(--muted); font-size:0.85rem; margin-top:2px;}
 
@@ -488,13 +499,12 @@
   body.dark .tap-word.active{background:rgba(59,111,214,0.34);}
   .tap-hint{
     font-family:var(--font-ru); font-weight:500; font-size:0.78rem; color:var(--muted);
-    background:var(--card); border:1px dashed #CBD2D9; border-radius:10px;
+    background:var(--card); border:1px dashed var(--line-strong); border-radius:10px;
     padding:8px 12px; margin:0 0 14px; line-height:1.4;
   }
-  body.dark .tap-hint{border-color:#333B47;}
   .tap-popup{
     position:fixed; z-index:999; max-width:220px;
-    background:#1C2430; color:#fff; font-family:var(--font-ru);
+    background:var(--ink-fixed); color:#fff; font-family:var(--font-ru);
     font-size:0.85rem; font-weight:500; line-height:1.35;
     padding:7px 11px; border-radius:10px;
     box-shadow:0 6px 20px rgba(0,0,0,0.28);
@@ -504,16 +514,16 @@
     content:""; position:absolute; left:50%; transform:translateX(-50%);
     bottom:-5px; width:0; height:0;
     border-left:5px solid transparent; border-right:5px solid transparent;
-    border-top:5px solid #1C2430;
+    border-top:5px solid var(--ink-fixed);
   }
   .tap-popup.below:after{
     bottom:auto; top:-5px;
-    border-top:none; border-bottom:5px solid #1C2430;
+    border-top:none; border-bottom:5px solid var(--ink-fixed);
   }
   .exit-toast{
     position:fixed; z-index:1000; left:50%; bottom:26px; transform:translateX(-50%) translateY(8px);
     width:max-content; max-width:calc(100vw - 32px);
-    background:#1C2430; color:#fff; font-family:var(--font-ru);
+    background:var(--ink-fixed); color:#fff; font-family:var(--font-ru);
     font-size:0.85rem; font-weight:500; line-height:1.35; text-align:center;
     padding:10px 16px; border-radius:999px;
     box-shadow:0 6px 20px rgba(0,0,0,0.28);
@@ -530,8 +540,8 @@
   input.blank{
     font-family:var(--font-en); font-weight:700; font-size:16px;
     width:6.5em; padding:5px 6px; margin:0 2px;
-    border:1.5px solid #CBD2D9; border-radius:6px;
-    background:#fff; color:var(--ink);
+    border:1.5px solid var(--line-strong); border-radius:6px;
+    background:var(--card); color:var(--ink);
   }
   input.blank.ok{border-color:var(--ok); background:var(--ok-tint); color:var(--ok);}
   input.blank.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--bad);}
@@ -539,15 +549,12 @@
   select.mc{
     font-family:var(--font-en); font-weight:700; font-size:16px;
     padding:6px 8px; margin:0 2px;
-    border:1.5px solid #CBD2D9; border-radius:6px;
-    background:#fff; color:var(--ink);
+    border:1.5px solid var(--line-strong); border-radius:6px;
+    background:var(--card); color:var(--ink);
   }
   select.mc.ok{border-color:var(--ok); background:var(--ok-tint); color:var(--ok);}
   select.mc.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--bad);}
 
-  body.dark input.blank, body.dark select.mc{background:var(--card); color:var(--ink); border-color:#333B47;}
-  body.dark input.blank.ok, body.dark select.mc.ok{border-color:var(--ok); background:var(--ok-tint); color:var(--ok);}
-  body.dark input.blank.bad, body.dark select.mc.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--bad);}
 
   .quiz-actions{display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap;}
   .btn{
@@ -555,15 +562,15 @@
     padding:12px 16px; min-height:44px; border-radius:20px; border:none; cursor:pointer;
   }
   .btn-check{background:var(--tint-color); color:#fff;}
-  .btn-reveal{background:transparent; color:var(--muted); border:1.5px solid #D7DBE0;}
-  .btn-translate{background:transparent; color:var(--muted); border:1.5px solid #D7DBE0;}
+  .btn-reveal{background:transparent; color:var(--muted); border:1.5px solid var(--line-strong);}
+  .btn-translate{background:transparent; color:var(--muted); border:1.5px solid var(--line-strong);}
   .quiz-result{font-family:var(--font-en); font-weight:800; font-size:0.8rem; color:var(--muted);}
 
   .mini-text{background:var(--bg); border-radius:12px; padding:14px 16px; margin-top:14px;}
   .mini-text .storytext{font-family:var(--font-en); font-weight:600; font-size:0.93rem; margin:0; line-height:1.6;}
   .mini-text .ru-translation{
     display:none; color:var(--muted); font-size:0.85rem; margin:10px 0 0;
-    padding-top:10px; border-top:1px dashed #D7DBE0; font-family:var(--font-ru);
+    padding-top:10px; border-top:1px dashed var(--line-strong); font-family:var(--font-ru);
   }
   .mini-text.show-translation .ru-translation{display:block;}
   .reading-block{margin-top:0;}
@@ -573,7 +580,7 @@
     letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;
   }
   .why-note{
-    margin:10px 0 0; padding-top:10px; border-top:1px dashed #D7DBE0;
+    margin:10px 0 0; padding-top:10px; border-top:1px dashed var(--line-strong);
     font-size:0.83rem; color:var(--muted); font-family:var(--font-ru); line-height:1.5;
   }
   .why-note b{color:var(--ink);}
@@ -582,7 +589,7 @@
   .dline{margin:10px 0; font-family:var(--font-en); font-size:0.92rem; line-height:1.55;}
   .dline:first-child{margin-top:10px;}
   .dline:last-child{margin-bottom:10px;}
-  .dline .speaker{font-weight:800; color:var(--tint-color, var(--b1)); margin-right:3px;}
+  .dline .speaker{font-weight:800; color:var(--tint-ink, var(--b1-ink)); margin-right:3px;}
   .dline.stage{font-style:italic; color:var(--muted); font-size:0.85rem;}
 
   .check-prompt{
@@ -591,12 +598,12 @@
   }
   .check-q{margin:0; font-family:var(--font-ru); font-size:0.87rem; font-weight:600; color:var(--ink); line-height:1.5;}
   .check-a{
-    display:none; margin:10px 0 0; padding-top:10px; border-top:1px dashed #D7DBE0;
+    display:none; margin:10px 0 0; padding-top:10px; border-top:1px dashed var(--line-strong);
     font-family:var(--font-ru); font-size:0.85rem; color:var(--muted); line-height:1.5;
   }
   .check-prompt.show-answer .check-a{display:block;}
   .btn-check-reveal{
-    margin-top:10px; background:transparent; color:var(--tint-color, var(--adv-deep));
+    margin-top:10px; background:transparent; color:var(--tint-ink, var(--adv-ink));
     border:1.5px solid var(--tint-color, var(--adv)); font-family:var(--font-en); font-weight:800;
     font-size:0.76rem; padding:8px 12px; border-radius:16px; cursor:pointer;
   }
@@ -611,38 +618,38 @@
     display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
     margin-top:26px; padding:14px 18px; border-radius:14px; cursor:pointer;
     background:transparent; border:1.5px solid var(--tint-color, var(--b1));
-    color:var(--tint-color, var(--b1)); font-family:var(--font-ru); font-weight:700; font-size:0.9rem;
+    color:var(--tint-ink, var(--b1-ink)); font-family:var(--font-ru); font-weight:700; font-size:0.9rem;
   }
   .pane-next-btn:active{background:var(--tint-color, var(--b1)); color:#fff;}
   .pane-next-arrow{font-size:1.05rem;}
   .next-chapter-card:active{opacity:0.9;}
-  .next-chapter-marker{width:10px; height:10px; border-radius:50%; background:#fff; flex-shrink:0; opacity:0.9;}
+  .next-chapter-marker{width:10px; height:10px; border-radius:50%; background:var(--card); flex-shrink:0; opacity:0.9;}
   .next-chapter-text{flex:1; min-width:0;}
   .next-chapter-label{
     display:block; font-family:var(--font-en); font-weight:800; font-size:0.66rem;
-    text-transform:uppercase; letter-spacing:0.08em; opacity:0.75;
+    text-transform:uppercase; letter-spacing:0.08em; opacity:0.95;
   }
   .next-chapter-title{display:block; margin-top:2px; font-family:var(--font-en); font-weight:800; font-size:0.98rem;}
-  .next-chapter-focus{display:block; margin-top:3px; font-family:var(--font-ru); font-weight:400; font-size:0.8rem; opacity:0.85;}
+  .next-chapter-focus{display:block; margin-top:3px; font-family:var(--font-ru); font-weight:400; font-size:0.8rem; opacity:0.95;}
   .next-chapter-arrow{font-size:1.3rem; opacity:0.85; flex-shrink:0;}
   .next-chapter-card.next-chapter-soon{
-    background:var(--card); color:var(--muted); box-shadow:none; border:1.5px dashed #D7DBE0;
+    background:var(--card); color:var(--muted); box-shadow:none; border:1.5px dashed var(--line-strong);
   }
-  .next-chapter-soon .next-chapter-marker{background:#CBD2D9;}
+  .next-chapter-soon .next-chapter-marker{background:var(--line-strong);}
   .next-chapter-soon .next-chapter-label,.next-chapter-soon .next-chapter-title{opacity:1;}
 
-  .trap{margin:18px 0; padding:14px 16px; border-radius:12px; background:#FDECEC; border-left:4px solid #C4453A; font-size:0.9rem;}
-  .trap b{color:#8C2D25;}
+  .trap{margin:18px 0; padding:14px 16px; border-radius:var(--r-md); background:var(--trap-bg); border-left:4px solid var(--trap-line); font-size:0.9rem;}
+  .trap b{color:var(--trap-strong);}
 
   .recap{margin-top:20px; background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:0 1px 3px rgba(28,36,48,0.06);}
   .recap h2{font-family:var(--font-ru); font-size:1.2rem; margin-top:0;}
   table{width:100%; border-collapse:collapse; font-size:0.85rem;}
-  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid #EEF0F2;}
+  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--line);}
   th{font-family:var(--font-en); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);}
   td.en{font-family:var(--font-en); font-weight:700;}
   td .td-ru{display:block; font-family:var(--font-ru); font-weight:400; color:var(--muted); font-size:0.78em; margin-top:1px;}
 
-  .tip{margin-top:16px; padding:14px 16px; border-radius:12px; background:var(--future-tint); border-left:4px solid var(--future); font-size:0.9rem;}
+  .tip{margin-top:16px; padding:14px 16px; border-radius:var(--r-md); background:var(--tip-bg); border-left:4px solid var(--tip-line); font-size:0.9rem;}
 
   .reset-row{margin-top:28px; text-align:center;}
   .reset-row button{background:none; border:none; color:var(--muted); font-family:var(--font-en); font-size:0.78rem; font-weight:700; text-decoration:underline; cursor:pointer;}
@@ -758,8 +765,7 @@
      квизов, и сцена не должна на них попадать. */
   .sp-intro{font-size:0.9rem; color:var(--muted); margin:14px 0;}
   .sp-note{font-size:0.84rem; color:var(--muted); margin:0 0 12px;}
-  .sp-scene{background:var(--card); border:1.5px solid #E1E5E9; border-radius:14px; padding:14px; margin:0 0 12px;}
-  body.dark .sp-scene{border-color:#333B47;}
+  .sp-scene{background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:14px; margin:0 0 12px;}
   .sp-scene-head{display:flex; align-items:baseline; gap:8px;}
   .sp-scene-icon{font-size:1.1rem; flex:0 0 auto;}
   .sp-scene-title{font-family:var(--font-en); font-size:1.02rem; font-weight:800; flex:1;}
@@ -770,21 +776,18 @@
   .sp-btn{
     font-family:var(--font-en); font-weight:800; font-size:0.78rem;
     padding:12px 16px; min-height:44px; border-radius:20px; cursor:pointer;
-    border:1.5px solid #D7DBE0; background:transparent; color:var(--muted);
+    border:1.5px solid var(--line-strong); background:transparent; color:var(--muted);
   }
-  body.dark .sp-btn{border-color:#333B47;}
   .sp-btn.pri{background:var(--tint-color,var(--adv)); border-color:var(--tint-color,var(--adv)); color:#fff;}
   .sp-done{color:var(--ok); font-weight:800; margin-left:4px;}
 
-  #spStage:not(:empty){margin-bottom:24px; padding-bottom:20px; border-bottom:1px solid #E1E5E9;}
-  body.dark #spStage:not(:empty){border-bottom-color:#2A313D;}
+  #spStage:not(:empty){margin-bottom:24px; padding-bottom:20px; border-bottom:1px solid var(--line);}
   .sp-bar{display:flex; align-items:baseline; gap:8px; margin-bottom:10px;}
   .sp-bar .sp-scene-title{font-size:0.92rem;}
   .sp-mode-tag{
     font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em;
     color:var(--muted); background:var(--bg); border-radius:6px; padding:2px 6px; flex:0 0 auto;
   }
-  body.dark .sp-mode-tag{background:#12161C;}
 
   .sp-log{margin:0 0 12px;}
   .sp-turn{margin-bottom:8px; max-width:88%;}
@@ -793,12 +796,8 @@
     font-size:0.66rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em;
     color:var(--muted); margin-bottom:2px;
   }
-  .sp-bubble{border-radius:12px; padding:9px 12px; background:var(--bg); border:1px solid #E1E5E9;}
-  body.dark .sp-bubble{border-color:#2A313D;}
-  /* Своя реплика — светлая плашка в обеих темах (как .tip и .trap): без
-     приколоченных цветов --ink и --muted переворачиваются и текст пропадает. */
-  .sp-turn.me .sp-bubble{background:var(--ok-tint); border-color:transparent; color:var(--ink-fixed);}
-  .sp-turn.me .sp-ru{color:#5B6673;}
+  .sp-bubble{border-radius:12px; padding:9px 12px; background:var(--bg); border:1px solid var(--line);}
+  .sp-turn.me .sp-bubble{background:var(--ok-tint); border-color:transparent;}
   .sp-turn.now .sp-bubble{border-color:var(--tint-color,var(--adv));}
   .sp-en{font-family:var(--font-en); font-size:1.02rem; font-weight:700; line-height:1.35;}
   .sp-ru{font-size:0.86rem; color:var(--muted); margin-top:3px;}
@@ -806,9 +805,8 @@
 
   .sp-say{
     font-size:0.85rem; line-height:1; padding:4px 8px; margin-left:6px; border-radius:8px;
-    border:1.5px solid #D7DBE0; background:var(--bg); color:var(--ink); cursor:pointer; vertical-align:middle;
+    border:1.5px solid var(--line-strong); background:var(--bg); color:var(--ink); cursor:pointer; vertical-align:middle;
   }
-  body.dark .sp-say{border-color:#333B47;}
   .sp-listen{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:4px;}
   .sp-listen .sp-say{
     font-family:var(--font-ru); font-weight:700; font-size:0.95rem; margin-left:0; padding:9px 14px; border-radius:10px;
@@ -819,34 +817,30 @@
   .sp-opts{display:grid; gap:8px;}
   .sp-opt{
     font-family:var(--font-en); font-size:0.94rem; font-weight:700; text-align:left;
-    padding:12px 14px; border-radius:10px; border:1.5px solid #D7DBE0; background:var(--bg); color:var(--ink);
+    padding:12px 14px; border-radius:10px; border:1.5px solid var(--line-strong); background:var(--bg); color:var(--ink);
     cursor:pointer;
   }
   .sp-opt.tr{font-family:var(--font-ru); font-weight:600;}
-  /* :not(...) — чтобы тёмная рамка не перебивала зелёную и красную разбора. */
-  body.dark .sp-opt:not(.ok):not(.bad){border-color:#333B47;}
-  .sp-opt.ok{border-color:var(--ok); background:var(--ok-tint); color:var(--ink-fixed);}
-  .sp-opt.bad{border-color:var(--bad); background:var(--bad-tint); color:var(--ink-fixed);}
+  .sp-opt.ok{border-color:var(--ok); background:var(--ok-tint);}
+  .sp-opt.bad{border-color:var(--bad); background:var(--bad-tint);}
   .sp-opt:disabled{cursor:default;}
 
   .sp-line{
     min-height:54px; display:flex; flex-wrap:wrap; gap:6px; padding:10px; border-radius:10px;
-    border:1.5px dashed #D7DBE0; background:var(--bg);
+    border:1.5px dashed var(--line-strong); background:var(--bg);
   }
-  body.dark .sp-line{border-color:#333B47;}
   .sp-line:empty::before{content:"Нажимай на слова по порядку"; color:var(--muted); font-size:0.82rem; align-self:center;}
   .sp-line.ok{border:1.5px solid var(--ok); background:var(--ok-tint);}
   .sp-line.bad{border:1.5px solid var(--bad); background:var(--bad-tint);}
   .sp-bank{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
   .sp-chip{
     font-family:var(--font-en); font-size:0.95rem; font-weight:700; min-height:40px;
-    padding:8px 12px; border-radius:10px; border:1.5px solid #D7DBE0; background:var(--card); color:var(--ink);
+    padding:8px 12px; border-radius:10px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink);
     cursor:pointer;
   }
-  body.dark .sp-chip{border-color:#333B47;}
   .sp-chip:disabled{cursor:default;}
 
-  .sp-why{font-size:0.86rem; margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--bad-tint); color:var(--ink-fixed);}
+  .sp-why{font-size:0.86rem; margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--bad-tint);}
   .sp-why.ok{background:var(--ok-tint);}
   .sp-yours{font-size:0.86rem; color:var(--muted); margin-top:12px;}
   .sp-yours b{color:var(--ink); font-family:var(--font-en);}
@@ -860,7 +854,7 @@
      Пузыри и кнопки переиспользуют .sp-*, остальное своё. Обработчики
      вешаются на #screen-talk, поэтому на квизы и сцены не влияют. */
   .tk-back{
-    background:none; border:none; color:var(--tint-color,var(--ink));
+    background:none; border:none; color:var(--tint-ink,var(--ink));
     font-family:var(--font-en); font-weight:800; font-size:0.9rem; cursor:pointer;
     padding:8px 10px; margin-left:-10px; border-radius:10px;
   }
@@ -875,7 +869,7 @@
   .tk-row-main{flex:1; min-width:0;}
   .tk-row-t{display:block; font-family:var(--font-en); font-weight:800; font-size:0.94rem;}
   .tk-row-ru{display:block; font-size:0.78rem; color:var(--muted); margin-top:2px;}
-  .tk-num{display:inline-block; min-width:1.5em; color:var(--adv); font-weight:800;}
+  .tk-num{display:inline-block; min-width:1.5em; color:var(--adv-ink); font-weight:800;}
   .tk-prog{font-family:var(--font-en); font-weight:800; font-size:0.72rem; color:var(--ok);}
   .tk-tags{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px;}
   .tk-tag{font-size:0.74rem; padding:4px 10px; border-radius:12px; background:var(--adv-tint); color:var(--adv-deep);}
@@ -885,37 +879,34 @@
   .tk-n{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--adv); color:#fff; font-size:0.78rem; flex:0 0 auto;}
   .tk-hint{font-size:0.84rem; color:var(--muted); margin:0 0 10px;}
   .tk-h4{font-family:var(--font-en); font-size:0.95rem; font-weight:800; margin:16px 0 8px;}
-  .tk-card{background:var(--card); border:1.5px solid #E1E5E9; border-radius:14px; padding:14px; margin:0 0 10px;}
-  body.dark .tk-card{border-color:#333B47;}
+  .tk-card{background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:14px; margin:0 0 10px;}
   .tk-card.a{border-left:4px solid var(--adv);}
   .tk-card.b{border-left:4px solid var(--present);}
   .tk-card summary{cursor:pointer; font-weight:700; font-size:0.88rem;}
   .tk-card ul{margin:8px 0 0; padding-left:18px;}
   .tk-card li{margin:4px 0;}
-  .tk-who{font-family:var(--font-en); font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--adv); margin-bottom:4px;}
+  .tk-who{font-family:var(--font-en); font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--adv-ink); margin-bottom:4px;}
   .tk-bbody{margin-top:8px; font-size:0.9rem;}
-  .tk-twist{margin-top:10px; padding:8px 10px; border-radius:10px; background:var(--present-tint); color:var(--ink-fixed); font-size:0.84rem;}
-  .tk-ph{display:flex; align-items:flex-start; gap:8px; padding:9px 0; border-bottom:1px solid #EEF0F2;}
-  body.dark .tk-ph{border-bottom-color:#2A313D;}
+  .tk-twist{margin-top:10px; padding:8px 10px; border-radius:10px; background:var(--present-tint); font-size:0.84rem;}
+  .tk-ph{display:flex; align-items:flex-start; gap:8px; padding:9px 0; border-bottom:1px solid var(--line);}
   .tk-ph-main{flex:1; min-width:0;}
   .tk-ph .sp-say{margin-left:0; flex:0 0 auto; min-width:40px; min-height:36px;}
   .tk-recall .tk-en{background:var(--bg); color:transparent; border-radius:6px; cursor:pointer; user-select:none;}
   .tk-recall .tk-en.shown{background:none; color:inherit; user-select:auto;}
   .tk-seg{display:flex; gap:6px; margin:0 0 8px;}
-  .tk-seg button{flex:1; padding:10px; border-radius:12px; border:1.5px solid #D7DBE0; background:transparent; color:var(--muted); font-family:var(--font-en); font-weight:800; font-size:0.82rem; cursor:pointer;}
-  body.dark .tk-seg button{border-color:#333B47;}
+  .tk-seg button{flex:1; padding:10px; border-radius:12px; border:1.5px solid var(--line-strong); background:transparent; color:var(--muted); font-family:var(--font-en); font-weight:800; font-size:0.82rem; cursor:pointer;}
   .tk-seg button.on{background:var(--adv); border-color:var(--adv); color:#fff;}
-  .tk-box{margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--adv-tint); color:var(--ink-fixed); font-size:0.88rem;}
+  .tk-box{margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--adv-tint); font-size:0.88rem;}
   .tk-box h4{margin:0 0 6px; font-family:var(--font-en); font-size:0.9rem;}
   .tk-box p{margin:6px 0 0;}
   .tk-box table{font-size:0.84rem;}
-  .tk-box th,.tk-box td{border-bottom-color:rgba(28,36,48,0.1); color:var(--ink-fixed);}
+  .tk-box th,.tk-box td{border-bottom-color:var(--line-strong);}
   .tk-tools{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px;}
   .tk-tools .sp-btn{flex:1 1 140px;}
   .tk-tr{display:none;}
   .tk-withtr .tk-tr{display:block;}
   .tk-qhead{display:flex; justify-content:space-between; align-items:center; font-family:var(--font-en); font-size:0.74rem; font-weight:800; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:8px;}
-  .tk-link{background:none; border:none; color:var(--adv); font-weight:700; font-size:0.78rem; cursor:pointer; text-transform:none; letter-spacing:0; padding:6px 0;}
+  .tk-link{background:none; border:none; color:var(--adv-ink); font-weight:700; font-size:0.78rem; cursor:pointer; text-transform:none; letter-spacing:0; padding:6px 0;}
   .tk-qtext{font-family:var(--font-en); font-weight:700; font-size:1.12rem; line-height:1.35; margin:0 0 12px; min-height:2.7em;}
   .tk-answer{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px;}
   .tk-clock{font-family:var(--font-en); font-weight:800; font-size:1.3rem; min-width:3.2em;}
@@ -930,13 +921,172 @@
   .tk-log{margin:0 0 10px;}
   .tk-lbl{display:block; font-weight:700; font-size:0.88rem; margin:12px 0 4px;}
   .tk-lbl small{display:block; font-weight:400; color:var(--muted); font-size:0.78rem; margin-top:2px;}
-  .tk-ta{width:100%; min-height:96px; box-sizing:border-box; padding:10px 12px; border-radius:12px; border:1.5px solid #D7DBE0; background:var(--card); color:var(--ink); font:inherit; font-size:0.95rem; resize:vertical;}
-  body.dark .tk-ta{border-color:#333B47;}
+  .tk-ta{width:100%; min-height:96px; box-sizing:border-box; padding:10px 12px; border-radius:12px; border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); font:inherit; font-size:0.95rem; resize:vertical;}
   .tk-marks{display:flex; flex-wrap:wrap; gap:8px;}
   .tk-pager{display:flex; gap:8px; justify-content:space-between; margin-top:10px;}
   .tk-pager .sp-btn{flex:1;}
   .tk-err td{vertical-align:top;}
   .tk-err .td-ru{display:block; font-size:0.78rem; color:var(--muted); font-weight:400;}
+
+  /* ---------- K1: иконки Lucide и табличные цифры ----------
+     Одна толщина линии, цвет — от текста вокруг. */
+  .ic{width:17px; height:17px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-3px;}
+  .settings-btn{display:inline-flex; align-items:center; gap:5px;}
+  .settings-btn .ic{width:15px; height:15px;}
+  .test-icon{display:inline-flex;}
+  .test-cta .test-icon{color:#fff;}
+  .cheat-cta .test-icon{color:var(--muted);}
+  .test-icon .ic{width:20px; height:20px;}
+  .test-cta-final .test-icon .ic{width:25px; height:25px;}
+  .sp-scene-icon{display:inline-flex; align-self:center; color:var(--adv-ink);}
+  .progress-text, .cefr-meter-pct, .cefr-meter-note, .topic-num, .row-pct, .row-time, .review-pct,
+  .qnum, .quiz-result, .sp-count, .tk-clock, .tk-prog{font-variant-numeric:tabular-nums;}
+
+  /* Схемы в разметке нарисованы светлыми цветами — переводим на токены. */
+  svg [stroke="#E1E5E9"]{stroke:var(--line-strong);}
+  svg [fill="#CBD2D9"]{fill:var(--line-strong);}
+  svg text[style*="#9AA4B0"]{fill:var(--muted) !important;}
+  /* белая подпись внутри зелёной/красной плашки схемы: в тёмной --ok и --bad
+     светлеют (они там цвет текста), плашке нужна тёмная заливка */
+  body.dark svg rect[fill="var(--ok)"]{fill:#1B7542;}
+  body.dark svg rect[fill="var(--bad)"]{fill:#B83A30;}
+
+  /* ---------- K2b: ЖИВОЕ ДЕМО В ШАПКЕ ---------- */
+  .hero-demo{max-width:440px; margin:20px auto 0; text-align:left;}
+  .demo-tab{
+    display:inline-block; font-family:var(--font-en); font-size:0.68rem; font-weight:800;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-ink);
+    background:var(--card); border-radius:10px 10px 0 0; padding:6px 12px 4px;
+  }
+  .demo-card{background:var(--card); border-radius:0 var(--radius) var(--radius) var(--radius); padding:14px;}
+  .demo-title{font-size:0.88rem; font-weight:700; margin-bottom:10px; line-height:1.35;}
+  .demo-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;}
+  .demo-chips button{
+    font-family:var(--font-en); font-weight:700; font-size:0.84rem; min-height:36px; padding:6px 12px;
+    border-radius:var(--r-sm); border:1.5px solid var(--line-strong); background:transparent; color:var(--ink); cursor:pointer;
+  }
+  .demo-chips button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .demo-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:4px;}
+  .demo-cell{background:var(--bg); border-radius:var(--r-sm); padding:7px 10px; min-width:0;}
+  .demo-form{display:block; font-size:0.95rem; font-weight:700; line-height:1.4; overflow-wrap:anywhere;}
+  .demo-form em{font-style:normal; background:var(--accent-tint); color:var(--accent-ink); border-radius:3px;}
+  .demo-case{display:block; font-family:var(--font-ru); font-size:0.7rem; color:var(--muted); line-height:1.3; margin-top:2px;}
+  .demo-legend{font-size:0.74rem; color:var(--muted); margin-top:10px;}
+  .demo-more{display:block; width:100%; text-align:left; margin:10px 0 0; padding:0; background:none; border:none;
+    color:var(--accent-ink); font-family:var(--font-ru); font-size:0.84rem; font-weight:600; cursor:pointer;}
+
+  /* ---------- K2b: ПОДВАЛ ----------
+     Пока левой панели нет, настройки живут внизу главной; K2 переносит этот
+     же блок (.foot-tools, .foot-meta) в подвал панели. */
+  .site-foot{margin-top:32px; padding-top:16px; border-top:1px solid var(--line); text-align:center;}
+  .foot-tools{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px;}
+  .spill{
+    display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:36px; min-width:36px; padding:6px 12px;
+    font-family:var(--font-en); font-weight:800; font-size:0.78rem; border-radius:20px;
+    border:1.5px solid var(--line-strong); background:var(--card); color:var(--muted); cursor:pointer;
+  }
+  .spill[aria-pressed="true"]{border-color:var(--accent-ink); color:var(--accent-ink);}
+  .foot-reset{background:none; border:none; padding:8px; color:var(--muted); font-family:var(--font-en); font-size:0.78rem; font-weight:700; text-decoration:underline; cursor:pointer;}
+  .foot-meta{margin-top:10px; font-size:0.78rem; color:var(--muted);}
+  .foot-meta a{color:var(--accent-ink); font-weight:700; text-decoration:none;}
+  .laptop-only, .today-wrap, .color-pop{display:none;}
+
+  /* ---------- K2b: версия и плашка «Обновить» (на телефоне тоже) ---------- */
+  .app-meta{font-size:0.85rem; color:var(--muted); margin:10px 0 6px;}
+  .app-meta button{background:none; border:none; padding:0; color:var(--accent-ink); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
+  .upd-bar{position:fixed; left:12px; right:12px; bottom:12px; margin:0 auto; max-width:420px; z-index:1001;
+    display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px; border-radius:var(--r-lg);
+    background:var(--ink-fixed); color:#fff; border:1px solid rgba(255,255,255,.22); box-shadow:0 4px 16px rgba(0,0,0,.28); font-size:0.84rem;}
+  .upd-bar[hidden]{display:none;}
+  .upd-bar span{flex:1; min-width:0;}
+  .upd-bar button{cursor:pointer;}
+  .upd-bar .upd-go{background:#fff; color:var(--ink-fixed); border:none; border-radius:var(--r-sm); padding:7px 14px; font-size:0.84rem; font-weight:700;}
+  .upd-bar .upd-x{background:none; border:none; color:#fff; opacity:.75; font-size:1.2rem; line-height:1; padding:4px 8px;}
+  body.has-update{padding-bottom:72px;}
+  body.has-update .float-back{bottom:78px;}
+
+  /* Шапка ноутбука и планшета-ландшафта: текст и прогресс слева, демо справа. */
+  @media (min-width:960px){
+    .hero{grid-template-columns:minmax(0,1fr) 400px; grid-template-rows:auto 1fr; column-gap:40px; row-gap:18px; align-items:start; padding-bottom:16px;}
+    .hero-main{grid-column:1; grid-row:1;}
+    .hero-side{grid-column:1; grid-row:2;}
+    .hero-demo{grid-column:2; grid-row:1 / span 2; max-width:none; width:100%; margin:0;}
+    .demo-card{box-shadow:0 10px 30px rgba(18,50,74,0.08);}
+    body.dark .demo-card{box-shadow:0 10px 30px rgba(0,0,0,0.35);}
+  }
+  @media (min-width:1200px){ .hero{column-gap:56px;} }
+
+  /* ---------- K2b: НОУТБУК (≥1024) — узор, разделы-панели, «Сегодня» ---------- */
+  @media (min-width:1024px){
+    /* Узор — полупрозрачный --ink поверх --bg: едва заметен на любом цвете. */
+    body{--dot:color-mix(in srgb, var(--ink) 15%, transparent); --rule:color-mix(in srgb, var(--ink) 7%, transparent);}
+    body.dark{--dot:color-mix(in srgb, var(--ink) 10%, transparent); --rule:color-mix(in srgb, var(--ink) 6%, transparent);}
+    body, .bgp-sw[data-bgp="dots"]{--bgp-img:radial-gradient(var(--dot) 1.1px, transparent 1.3px); --bgp-size:22px 22px;}
+    body[data-bgp="lines"], .bgp-sw[data-bgp="lines"]{--bgp-img:linear-gradient(var(--rule) 1px, transparent 1px); --bgp-size:100% 28px;}
+    body[data-bgp="grid"], .bgp-sw[data-bgp="grid"]{--bgp-img:linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); --bgp-size:22px 22px;}
+    body[data-bgp="solid"], .bgp-sw[data-bgp="solid"]{--bgp-img:none;}
+    body:not(.topic-open){background-image:var(--bgp-img); background-size:var(--bgp-size);}
+
+    .laptop-only{display:inline-flex;}
+
+    .topic-group{background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:16px; margin-top:20px; box-shadow:inset 0 3px 0 var(--sec-c, transparent);}
+    #a1{--sec-c:var(--a1);} #past, #present, #future{--sec-c:var(--a2);}
+    #b1, #modals, #transform, #degree, #complex, #verbforms{--sec-c:var(--b1);} #b2{--sec-c:var(--b2);}
+    .level-divider span{background:var(--bg); border-radius:6px; padding:2px 8px;}
+
+    .color-pop{display:flex; flex-direction:column; gap:10px; position:fixed; z-index:200; width:260px; padding:14px 16px;
+      background:var(--card); color:var(--ink); border:1px solid var(--line-strong); border-radius:var(--r-lg); box-shadow:0 12px 34px rgba(0,0,0,.24); font-size:0.86rem; text-align:left;}
+    .color-pop small{color:var(--muted); margin-top:-8px;}
+    .color-pop label{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+    .color-pop input[type="color"]{width:44px; height:28px; padding:0; border:1px solid var(--line-strong); border-radius:6px; background:none; cursor:pointer;}
+    .bgp-row{display:grid; grid-template-columns:repeat(4,1fr); gap:6px;}
+    .bgp-row button{display:flex; flex-direction:column; align-items:center; gap:4px; padding:4px 0; background:none; border:1.5px solid transparent; border-radius:var(--r-sm); color:var(--muted); font-size:0.68rem; cursor:pointer;}
+    .bgp-row button[aria-pressed="true"]{border-color:var(--accent-ink); color:var(--ink);}
+    .bgp-sw{display:block; width:40px; height:30px; border-radius:6px; border:1px solid var(--line-strong); background-color:var(--bg); background-image:var(--bgp-img); background-size:var(--bgp-size);}
+    .bgp-sw[data-bgp="dots"], .bgp-sw[data-bgp="grid"]{background-size:11px 11px;}
+    .bgp-sw[data-bgp="lines"]{background-size:100% 9px;}
+    .color-pop > button{align-self:flex-start; background:none; border:none; padding:0; color:var(--accent-ink); font-weight:700; cursor:pointer;}
+
+    /* «Сегодня»: у кого есть прогресс, вместо вводной шапки — план занятия.
+       Список тем остаётся ниже (уйдёт в левую панель на шаге K2). */
+    .today-wrap{display:block;}
+    #home.home-today .hero{display:flex; flex-direction:column; align-items:stretch; gap:0; text-align:left;}
+    #home.home-today .hero-main > :not(.today-wrap):not(.about-link){display:none;}
+    #home.home-today .about-link{align-self:flex-start; margin:16px 0 0;}
+    #home.home-today .hero-side{margin-top:16px;}
+    #home.home-today .hero-side .continue-block, #home.home-today .hero-side .review-block{display:none !important;}
+    #home.home-today .hero-side .cefr-meter{margin-top:14px;}
+    #home.home-today .hero-demo{max-width:520px; margin:24px 0 0;}
+    .today-eyebrow{font-family:var(--font-en); font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-ink);}
+    .today-wrap h1{font-family:var(--font-ru); font-size:1.9rem; line-height:1.25; margin:6px 0 4px; font-weight:700;}
+    #home .today-wrap h1 .en{font-family:var(--font-en);}
+    #home .today-wrap p.today-sub{color:var(--muted); font-size:0.95rem; margin:0 0 22px; max-width:none;}
+    .today{display:grid; grid-template-columns:1.25fr 1fr; gap:16px;}
+    .tcard{background:var(--card); border-radius:var(--radius); padding:20px 22px; display:flex; flex-direction:column; align-items:flex-start; min-width:0;}
+    .tcard .lab{font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted);}
+    .tcard h2{font-family:var(--font-en); font-size:1.45rem; margin:6px 0 2px; line-height:1.25;}
+    .tcard h2 .n{color:var(--muted); font-size:0.7em; margin-right:6px;}
+    .tcard h2.plain{font-family:var(--font-ru); font-size:1.15rem;}
+    #home .tcard p{margin:6px 0 0; color:var(--muted); font-size:0.92rem; max-width:none;}
+    .tcard .step{align-self:stretch; margin-top:14px; padding:12px 14px; border-radius:var(--r-md); background:var(--bg); font-size:0.92rem;}
+    .tcard .step b{display:block;}
+    .tcard .go{margin-top:auto; padding-top:16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+    .tcard .mins{font-family:var(--font-en); font-weight:800; font-size:0.8rem; color:var(--accent-ink);}
+    .tcard.rep{border:1.5px dashed var(--line-strong); background:var(--bg);}
+    .wlist{margin-top:10px; display:flex; flex-direction:column; align-items:flex-start; gap:6px;}
+    .tlink{background:none; border:none; padding:0; font:inherit; font-size:0.9rem; font-weight:600; color:var(--accent-ink); cursor:pointer; text-align:left;}
+    .tlink small{color:var(--muted); font-weight:400;}
+    .btn-go{background:var(--accent); color:#fff;}
+    .btn-line{background:transparent; border:1.5px solid var(--accent-ink); color:var(--ink);}
+    .finish{display:flex; align-items:center; gap:16px; background:var(--card); border-radius:var(--radius); padding:16px 20px; margin-top:16px;}
+    .finish .fi{color:var(--muted); display:inline-flex;}
+    .finish .fi .ic{width:22px; height:22px;}
+    .finish b{display:block;}
+    .finish .ft{font-size:0.88rem; color:var(--muted);}
+    .fsteps{margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; max-width:45%;}
+    .fstep{font-family:var(--font-en); font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:20px; border:1.5px solid var(--line-strong); color:var(--muted); font-variant-numeric:tabular-nums;}
+    .fstep.on{background:var(--ok-tint); border-color:transparent; color:var(--ok);}
+  }
 </style>
 </head>
 <body>
@@ -953,9 +1103,40 @@
 })();
 </script>
 
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.8 5.4a2 2 0 0 1-1.28 1.28l-5.4 1.8 1.8-5.4a2 2 0 0 1 1.28-1.28z"/></symbol>
+  <symbol id="i-speech" viewBox="0 0 24 24"><path d="M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.77 5.77 0 0 1 .029 2.758L2 20M19.8 17.8a7.5 7.5 0 0 0 .003-10.603M17 15a3.5 3.5 0 0 0-.025-4.975"/></symbol>
+  <symbol id="i-dialog" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2zM18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.5-2 3-3.5 3H16a2 2 0 0 0-1.5 3.3c.5.6.5 1.4.1 2.1-.5 1-1.5 1.6-2.6 1.6z"/><circle cx="7.5" cy="10.5" r=".8"/><circle cx="12" cy="7.5" r=".8"/><circle cx="16.5" cy="10.5" r=".8"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4M21 3l1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18"/><rect width="18" height="18" x="3" y="4" rx="2"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7zM8.5 8.5l7 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.3 7l8.7 5 8.7-5M12 22V12"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+</svg>
+
 <div class="settings-bar">
   <button type="button" id="fontToggle" class="settings-btn en">A</button>
-  <button type="button" id="themeToggle" class="settings-btn">🌙 Тёмная</button>
+  <button type="button" id="themeToggle" class="settings-btn"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>Тёмная</button>
 </div>
 
 <nav class="timebar">
@@ -968,6 +1149,7 @@
 <div class="screen active" id="home">
 <header class="hero" id="top">
  <div class="hero-main">
+  <div class="today-wrap" id="todayWrap"></div>
   <div class="eyebrow">Grammar course · A1–B2 · offline</div>
   <h1>Английская грамматика · A1–B2</h1>
   <p>От базовых времён до сложных конструкций B2 — в каждой теме правило, тексты для чтения и задания с проверкой.</p>
@@ -995,6 +1177,18 @@
     <div class="review-list"></div>
   </div>
  </div>
+ <div class="hero-demo" id="heroDemo">
+  <div class="demo-tab">Попробуй прямо здесь</div>
+  <div class="demo-card">
+    <div class="demo-title">Одно действие — шесть времён. Выбери, кто и что делает</div>
+    <div class="demo-chips" id="demoSubj" role="group" aria-label="Кто"></div>
+    <div class="demo-chips" id="demoVerb" role="group" aria-label="Глагол"></div>
+    <div class="demo-chips" id="demoMode" role="group" aria-label="Тип предложения"></div>
+    <div class="demo-grid en" id="demoGrid" aria-live="polite"></div>
+    <div class="demo-legend">Подсвечено то, что меняется от времени и подлежащего.</div>
+    <button type="button" class="demo-more" data-open="present-simple">Разобрать с начала: Present Simple →</button>
+  </div>
+ </div>
 </header>
 
 <main>
@@ -1008,7 +1202,7 @@
     </div>
     <div class="topic-list">
       <button type="button" class="topic-row cheat-cta" data-open="cheat-structure">
-        <span class="test-icon">📋</span>
+        <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
         <span class="row-title en">Шпаргалка · Как строится предложение</span>
         <span class="row-arrow" aria-hidden="true">›</span>
       </button>
@@ -1092,12 +1286,12 @@
         </button>
     </div>
     <button type="button" class="topic-row cheat-cta" data-open="cheat-a1">
-      <span class="test-icon">📋</span>
+      <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
       <span class="row-title en">Шпаргалка · A1 база</span>
       <span class="row-arrow" aria-hidden="true">›</span>
     </button>
     <button type="button" class="topic-row test-cta" data-open="test-a1" style="--tint-color:var(--a1); margin-top:16px;">
-      <span class="test-icon">🎯</span>
+      <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>
       <span class="row-title en">Итоговый тест · A1 база</span>
       <span class="test-count">13 вопросов</span>
       <span class="row-arrow" aria-hidden="true">›</span>
@@ -1126,7 +1320,7 @@
         </button>
     </div>
     <button type="button" class="topic-row cheat-cta" data-open="cheat-irregular">
-      <span class="test-icon">📋</span>
+      <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
       <span class="row-title en">Шпаргалка · Неправильные глаголы</span>
       <span class="row-arrow" aria-hidden="true">›</span>
     </button>
@@ -1176,12 +1370,12 @@
         </button>
     </div>
     <button type="button" class="topic-row cheat-cta" data-open="cheat-tenses">
-      <span class="test-icon">📋</span>
+      <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
       <span class="row-title en">Шпаргалка · Времена</span>
       <span class="row-arrow" aria-hidden="true">›</span>
     </button>
     <button type="button" class="topic-row test-cta test-cta-mix" data-open="test-tenses" style="margin-top:16px;">
-      <span class="test-icon">🎯</span>
+      <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>
       <span class="row-title en">Итоговый тест · Все 6 времён</span>
       <span class="test-count">12 вопросов</span>
       <span class="row-arrow" aria-hidden="true">›</span>
@@ -1339,7 +1533,7 @@
         </button>
     </div>
     <button type="button" class="topic-row test-cta" data-open="test-b1" style="--tint-color:var(--b1); margin-top:16px;">
-      <span class="test-icon">🎯</span>
+      <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>
       <span class="row-title en">Итоговый тест · B1</span>
       <span class="test-count">15 вопросов</span>
       <span class="row-arrow" aria-hidden="true">›</span>
@@ -1417,7 +1611,7 @@
       </button>
     </div>
     <button type="button" class="topic-row test-cta" data-open="test-b2" style="--tint-color:var(--b2); margin-top:16px;">
-      <span class="test-icon">🎯</span>
+      <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>
       <span class="row-title en">Итоговый тест · B2</span>
       <span class="test-count">10 вопросов</span>
       <span class="row-arrow" aria-hidden="true">›</span>
@@ -1426,7 +1620,7 @@
 
   <div class="level-divider"><span>Проверь свой уровень</span></div>
   <button type="button" class="topic-row test-cta test-cta-diagnostic test-cta-final" data-open="test-diagnostic">
-    <span class="test-icon">🧭</span>
+    <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span>
     <span class="row-title en">Тест-диагностика · Весь курс</span>
     <span class="test-count">20 вопросов</span>
     <span class="row-arrow" aria-hidden="true">›</span>
@@ -1434,13 +1628,13 @@
 
   <div class="level-divider"><span>Говорение · вслух</span></div>
   <button type="button" class="topic-row test-cta" data-open="speaking" style="--tint-color:var(--adv);">
-    <span class="test-icon">🗣️</span>
+    <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-speech"/></svg></span>
     <span class="row-title en">Speaking · сцены с озвучкой</span>
     <span class="test-count">13 сцен</span>
     <span class="row-arrow" aria-hidden="true">›</span>
   </button>
   <button type="button" class="topic-row test-cta" data-open="talk" style="--tint-color:var(--adv);">
-    <span class="test-icon">💬</span>
+    <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-dialog"/></svg></span>
     <span class="row-title en">Разговорная практика · диалоги</span>
     <span class="test-count">12 тем</span>
     <span class="row-arrow" aria-hidden="true">›</span>
@@ -1448,13 +1642,22 @@
 
   <div class="level-divider"><span>Бонус · длинное чтение</span></div>
   <button type="button" class="topic-row test-cta" data-open="book1" style="--tint-color:var(--b1);">
-    <span class="test-icon">📖</span>
+    <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
     <span class="row-title en">Книга · Around the World in 80 Days</span>
     <span class="test-count">3 главы</span>
     <span class="row-arrow" aria-hidden="true">›</span>
   </button>
 
-  <div class="reset-row"><button id="resetBtn" type="button">Сбросить прогресс</button></div>
+  <footer class="site-foot">
+    <div class="foot-tools">
+      <button type="button" class="spill" data-foot="font" title="Размер шрифта">A</button>
+      <button type="button" class="spill" data-foot="speed" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg><span>100%</span></button>
+      <button type="button" class="spill icon laptop-only" data-foot="colors" title="Цвет и узор фона" aria-label="Цвет и узор фона"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></button>
+      <button type="button" class="spill icon" data-foot="theme" title="Тёмная тема" aria-label="Тёмная тема"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button id="resetBtn" type="button" class="foot-reset">Сбросить прогресс</button>
+    </div>
+    <div class="foot-meta">Версия <span class="app-ver"></span> · Создано: <a href="https://www.linkedin.com/in/stanislavsidorovich/" target="_blank" rel="noopener">Станислав Сидорович</a></div>
+  </footer>
 </main>
 </div>
 
@@ -1493,7 +1696,7 @@
   <div class="pane active">
     <div id="tkBody"></div>
     <div id="tkFoot"><button type="button" class="topic-row test-cta" data-open="speaking" style="--tint-color:var(--adv);margin-top:22px">
-      <span class="test-icon">🗣️</span><span class="row-title en">Speaking · сцены с озвучкой</span><span class="test-count">13 сцен</span><span class="row-arrow" aria-hidden="true">›</span></button></div>
+      <span class="test-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-speech"/></svg></span><span class="row-title en">Speaking · сцены с озвучкой</span><span class="test-count">13 сцен</span><span class="row-arrow" aria-hidden="true">›</span></button></div>
   </div>
 </div>
 
@@ -1530,7 +1733,8 @@
 <li>Не бойся пересдавать квиз — попытки не ограничены, а честная оценка полезнее угадывания</li>
 </ul>
     <div class="tip">Если что-то непонятно или нашлась ошибка — просто продолжай пользоваться: приложение растёт по одной теме за раз, и обратная связь всегда учитывается в следующем спринте.</div>
-    <p style="font-size:0.82rem; color:var(--muted); margin-top:20px;">Сделано <a href="https://www.linkedin.com/in/stanislavsidorovich" target="_blank" rel="noopener" style="color:var(--tint-color, var(--b1)); font-weight:700; text-decoration:none;">Stanislav Sidorovich</a> · Алматы · <span class="en">2026</span></p>
+    <p style="font-size:0.82rem; color:var(--muted); margin-top:20px;">Сделано <a href="https://www.linkedin.com/in/stanislavsidorovich" target="_blank" rel="noopener" style="color:var(--tint-ink, var(--b1-ink)); font-weight:700; text-decoration:none;">Stanislav Sidorovich</a> · Алматы · <span class="en">2026</span></p>
+    <p class="app-meta">Версия <span class="app-ver"></span> · <button type="button" id="updCheck">Проверить обновления</button><span id="updStatus" role="status"></span></p>
   </div>
 </div>
 
@@ -1684,7 +1888,7 @@
     </div>
 
     <div style="border-left:4px solid var(--present); padding:2px 0 2px 12px; margin:22px 0 8px;">
-      <div class="text-label" style="color:var(--present); margin-bottom:8px;">Группа 2 · V2 = V3</div>
+      <div class="text-label" style="color:var(--present-ink); margin-bottom:8px;">Группа 2 · V2 = V3</div>
       <table>
 <tr><th>V1</th><th>V2</th><th>V3</th><th>Перевод</th></tr>
 <tr><td class="en">have</td><td class="en">had</td><td class="en">had</td><td>иметь</td></tr>
@@ -6688,6 +6892,7 @@
     "cleft-sentences","participle-clauses","future-in-the-past","emphatic-do",
     "a1-tobe","a1-havegot","a1-articles","a1-plurals","a1-pronouns","a1-demonstratives","a1-thereis",
     "a1-prepositions","a1-questionwords","a1-imperatives","a1-can","a1-someany","a1-pastbe"];
+  function svgIcon(n){ return '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
   var STORAGE_KEY = "tensesProgressV1";
   var LAST_TOPIC_KEY = "tensesLastTopicV1";
   var BLOCKS = {
@@ -6952,13 +7157,265 @@
     if(!title){ box.style.display = "none"; return; }
     box.style.display = "block";
     box.innerHTML = '<button type="button" class="continue-item">'
-      + '<span class="continue-icon">▶</span>'
+      + '<span class="continue-icon">' + svgIcon("play") + '</span>'
       + '<span class="continue-text"><span class="continue-label">Продолжить обучение</span>'
       + '<span class="continue-title en"></span></span>'
       + '<span class="continue-arrow">›</span></button>';
     box.querySelector(".continue-title").textContent = title;
     box.querySelector(".continue-item").addEventListener("click", function(){ goTopic(lastId); });
   }
+
+  /* ---------- K2b: «Сегодня» (виден на ноутбуке, см. стили) ----------
+     Тема дня: последняя, если не пройдена; иначе первая непройденная после
+     неё по порядку главной; иначе первая непройденная вообще. */
+  function homeOrder(){
+    return Array.prototype.map.call(document.querySelectorAll("#home .row-check"), function(el){ return el.dataset.check; });
+  }
+  function rowInfo(id){
+    var chk = document.querySelector('#home .row-check[data-check="' + id + '"]');
+    var title = chk && chk.closest(".topic-row").querySelector(".row-title");
+    if(!title) return {num:"", title:id, ru:""};
+    var c = title.cloneNode(true);
+    var num = c.querySelector(".topic-num"), ru = c.querySelector(".row-title-ru");
+    var info = {num: num ? num.textContent : "", ru: ru ? ru.textContent : ""};
+    if(num) num.remove();
+    if(ru) ru.remove();
+    info.title = c.textContent.trim();
+    return info;
+  }
+  function plural(n, one, few, many){
+    var a = n % 10, b = n % 100;
+    return a === 1 && b !== 11 ? one : (a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many);
+  }
+  function renderToday(){
+    var wrap = document.getElementById("todayWrap"), home = document.getElementById("home");
+    if(!wrap || !home) return;
+    var p = loadProgress(), order = homeOrder(), last = null;
+    try{ last = localStorage.getItem(LAST_TOPIC_KEY); }catch(e){}
+    if(order.indexOf(last) === -1) last = null;
+    var touched = order.filter(function(id){ return p[id]; });
+    if(!last && touched.length) last = touched[touched.length - 1];
+    var t = null;
+    // Новичку — вводная шапка с демо: «Сегодня» без истории пусто.
+    if(last){
+      if(!isDone(p[last])) t = last;
+      else t = order.slice(order.indexOf(last) + 1).concat(order).filter(function(id){ return !isDone(p[id]); })[0] || null;
+    }
+    home.classList.toggle("home-today", !!t);
+    if(!t){ wrap.innerHTML = ""; return; }
+    var r = rowInfo(t), v = p[t];
+    var tried = v && typeof v === "object" && typeof v.pct === "number";
+    var step = tried
+      ? '<b>Задания решены на ' + v.pct + '%</b>Вернись на вкладку «Задания» и исправь ошибки — тема засчитается, когда всё верно.'
+      : '<b>Следующий шаг — правило, тексты, задания</b>Прочитай правило и тексты, потом реши задания: тема засчитается, когда всё верно.';
+    var mins = TOPIC_MINUTES[t] ? '<span class="mins">~' + TOPIC_MINUTES[t] + ' мин</span>' : "";
+    var go = '<button type="button" class="btn btn-go" data-today="' + t + '"' + (tried ? ' data-pane="quiz"' : "") + '>' +
+      (tried ? "Исправить ошибки →" : "Открыть тему →") + '</button>' +
+      (tried ? '<button type="button" class="btn btn-line" data-today="' + t + '">Открыть тему</button>' : "");
+
+    var weak = order.filter(function(id){
+      var x = p[id];
+      return id !== t && x && typeof x === "object" && !x.done && typeof x.pct === "number";
+    }).sort(function(a, b){ return p[a].pct - p[b].pct; });
+    var rep = '<div class="tcard rep"><span class="lab">Повторить сегодня</span>';
+    if(weak.length){
+      rep += '<h2 class="plain">' + weak.length + ' ' + plural(weak.length, "тема", "темы", "тем") + ' с ошибками</h2><div class="wlist">' +
+        weak.slice(0, 3).map(function(id){
+          var w = rowInfo(id);
+          return '<button type="button" class="tlink" data-today="' + id + '" data-pane="quiz">' + w.num + ' ' + spEsc(w.title) + ' <small>· ' + p[id].pct + '% верных</small></button>';
+        }).join("") + '</div><div class="go"><button type="button" class="btn btn-line" data-today="' + weak[0] + '" data-pane="quiz">Начать со слабой</button><span class="mins">~5 мин</span></div></div>';
+    } else {
+      rep += '<h2 class="plain">Повторять пока нечего</h2><p>Здесь появятся темы, где в заданиях остались ошибки. А пока можно поговорить вслух.</p>' +
+        '<div class="go"><button type="button" class="btn btn-line" data-today="speaking">Открыть Speaking</button></div></div>';
+    }
+
+    var fin = "";
+    var key = Object.keys(BLOCKS).filter(function(k){ return BLOCKS[k].topics.indexOf(t) !== -1; })[0];
+    if(key){
+      var topics = order.filter(function(id){ return BLOCKS[key].topics.indexOf(id) !== -1; });
+      var left = topics.filter(function(id){ return !isDone(p[id]); });
+      fin = '<div class="finish"><span class="fi">' + svgIcon("flag") + '</span><div><b>Ближайший финиш — ' + spEsc(BLOCKS[key].label) + '</b><span class="ft">Осталось: ' +
+        (left.length <= 5 ? left.map(function(id){ return rowInfo(id).num; }).join(", ") : left.length + " " + plural(left.length, "тема", "темы", "тем") + " из " + topics.length) +
+        '.</span></div><div class="fsteps">' + topics.map(function(id){
+          return '<span class="fstep' + (isDone(p[id]) ? ' on' : '') + '">' + rowInfo(id).num + '</span>';
+        }).join("") + '</div></div>';
+    }
+    var day = new Date().toLocaleDateString("ru-RU", {weekday:"long"});
+    wrap.innerHTML = '<div class="today-eyebrow">Сегодня · ' + day + '</div>' +
+      '<h1>Продолжим с <span class="en">' + r.num + ' ' + spEsc(r.title) + '</span></h1>' +
+      '<p class="today-sub">Занятие на 20–30 минут: повторить слабое → одна тема → сцена в Speaking.</p>' +
+      '<div class="today"><div class="tcard"><span class="lab">Продолжить</span><h2><span class="n">' + r.num + '</span>' + spEsc(r.title) + '</h2>' +
+      (r.ru ? '<p>' + spEsc(r.ru) + '</p>' : '') + '<div class="step">' + step + '</div><div class="go">' + go + mins + '</div></div>' + rep + '</div>' + fin;
+  }
+  document.getElementById("todayWrap").addEventListener("click", function(e){
+    var b = e.target.closest("[data-today]");
+    if(!b) return;
+    goTopic(b.dataset.today);
+    if(b.dataset.pane) goPane(document.getElementById("screen-" + b.dataset.today), b.dataset.pane);
+  });
+
+  /* ---------- K2b: живое демо в шапке ---------- */
+  (function(){
+    var grid = document.getElementById("demoGrid");
+    if(!grid) return;
+    var SUBJ = ["I", "she", "they"];
+    var VERBS = {
+      work:{s:"works", ing:"working", past:"worked", pp:"worked"},
+      play:{s:"plays", ing:"playing", past:"played", pp:"played"},
+      study:{s:"studies", ing:"studying", past:"studied", pp:"studied"},
+      go:{s:"goes", ing:"going", past:"went", pp:"gone"},
+      write:{s:"writes", ing:"writing", past:"wrote", pp:"written"}
+    };
+    var MODES = [["+", "Утверждение"], ["-", "Отрицание"], ["?", "Вопрос"]];
+    var pick = {subj:"she", verb:"work", mode:"+"};
+    function em(x){ return "<em>" + x + "</em>"; }
+    function cap(x){ return x.charAt(0).toUpperCase() + x.slice(1); }
+    // aux — вспомогательный глагол, neg — его отрицание, main — смысловой
+    function line(aux, neg, main){
+      var s = pick.subj;
+      var text = pick.mode === "?" ? em(cap(aux)) + " " + s + " " + main + "?"
+        : cap(s) + " " + em(pick.mode === "-" ? neg : aux) + " " + main + ".";
+      return text;
+    }
+    function forms(){
+      var s = pick.subj, v = pick.verb, f = VERBS[v], she = s === "she";
+      var doSimple = pick.mode === "+"
+        ? cap(s) + " " + (she ? (f.s.indexOf(v) === 0 ? v + em(f.s.slice(v.length)) : em(f.s)) : v) + "."
+        : line(she ? "does" : "do", she ? "doesn't" : "don't", v);
+      var past = pick.mode === "+"
+        ? cap(s) + " " + em(f.past) + "."
+        : line("did", "didn't", v);
+      var be = s === "I" ? "am" : (she ? "is" : "are");
+      var beNeg = s === "I" ? "am not" : (she ? "isn't" : "aren't");
+      var was = s === "they" ? "were" : "was";
+      var ing = em(f.ing);
+      return [
+        ["Present Simple", "обычно", doSimple],
+        ["Present Continuous", "прямо сейчас", line(be, beNeg, ing)],
+        ["Past Simple", "вчера", past],
+        ["Past Continuous", "в тот момент", line(was, was + "n't", ing)],
+        ["Future Simple", "потом", line("will", "won't", v)],
+        ["Present Perfect", "уже, к этому часу", line(she ? "has" : "have", she ? "hasn't" : "haven't", em(f.pp))]
+      ];
+    }
+    function chips(id, list, key){
+      document.getElementById(id).innerHTML = list.map(function(x){
+        return '<button type="button" data-k="' + key + '" data-v="' + x[0] + '" aria-pressed="' + (pick[key] === x[0]) + '">' + x[1] + '</button>';
+      }).join("");
+    }
+    function draw(){
+      chips("demoSubj", SUBJ.map(function(x){ return [x, x]; }), "subj");
+      chips("demoVerb", Object.keys(VERBS).map(function(x){ return [x, x]; }), "verb");
+      chips("demoMode", MODES, "mode");
+      grid.innerHTML = forms().map(function(c){
+        return '<div class="demo-cell"><span class="demo-form">' + c[2] + '</span><span class="demo-case">' + c[0] + ' · ' + c[1] + '</span></div>';
+      }).join("");
+    }
+    document.getElementById("heroDemo").addEventListener("click", function(e){
+      var b = e.target.closest("[data-k]");
+      if(!b) return;
+      pick[b.dataset.k] = b.dataset.v;
+      var k = b.dataset.k, val = b.dataset.v;
+      draw();
+      var again = document.querySelector('#heroDemo [data-k="' + k + '"][data-v="' + val + '"]');
+      if(again) again.focus({preventScroll:true});
+    });
+    draw();
+  })();
+
+  /* ---------- K2b: скорость речи, цвет и узор фона ---------- */
+  var SLOW_KEY = "egSpeechSlowV1", COLORS_KEY = "egColorsV1", BGP_KEY = "egBgPatV1";
+  var BGP_LIST = [["dots", "Точки"], ["lines", "Линейка"], ["grid", "Клетка"], ["solid", "Сплошной"]];
+  var laptopMq = window.matchMedia("(min-width:1024px)");
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function speechRate(r){ r = r || 0.95; return lsGet(SLOW_KEY) === "1" ? r * 0.75 : r; }
+  function loadColors(){ try{ return JSON.parse(lsGet(COLORS_KEY)) || {}; }catch(e){ return {}; } }
+  function themeKey(){ return document.body.classList.contains("dark") ? "dark" : "light"; }
+  function loadBgPattern(){
+    var v = lsGet(BGP_KEY);
+    return BGP_LIST.some(function(x){ return x[0] === v; }) ? v : "dots";
+  }
+  function applyColors(){
+    var c = laptopMq.matches ? (loadColors()[themeKey()] || {}) : {};
+    if(c.bg) document.body.style.setProperty("--bg", c.bg); else document.body.style.removeProperty("--bg");
+    var pat = laptopMq.matches ? loadBgPattern() : "dots";
+    if(pat !== "dots") document.body.setAttribute("data-bgp", pat); else document.body.removeAttribute("data-bgp");
+  }
+  function closeColorPop(){
+    var ex = document.getElementById("colorPop");
+    if(ex) ex.remove();
+    return !!ex;
+  }
+  function toggleColorPop(anchor){
+    if(closeColorPop()) return;
+    var pop = document.createElement("div");
+    pop.id = "colorPop"; pop.className = "color-pop";
+    pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Цвет и узор фона");
+    pop.innerHTML = '<b>Фон</b><small>цвет свой у каждой темы</small>' +
+      '<label>Фон страницы<input type="color" data-ck="bg"></label>' +
+      '<div id="bgpTitle">Узор фона</div><div class="bgp-row" role="group" aria-labelledby="bgpTitle">' +
+      BGP_LIST.map(function(x){
+        return '<button type="button" data-bgp-pick="' + x[0] + '"><span class="bgp-sw" data-bgp="' + x[0] + '" aria-hidden="true"></span>' + x[1] + '</button>';
+      }).join("") + '</div><button type="button" data-ck="reset">Сбросить</button>';
+    function fill(){
+      var cur = loadBgPattern();
+      pop.querySelectorAll("[data-bgp-pick]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.bgpPick === cur)); });
+      var m = getComputedStyle(document.body).backgroundColor.match(/\d+/g) || [246, 245, 241];
+      pop.querySelector('[data-ck="bg"]').value = "#" + m.slice(0, 3).map(function(n){ return ("0" + Number(n).toString(16)).slice(-2); }).join("");
+    }
+    pop.addEventListener("input", function(e){
+      if(e.target.dataset.ck !== "bg") return;
+      var all = loadColors();
+      all[themeKey()] = {bg: e.target.value};
+      lsSet(COLORS_KEY, JSON.stringify(all));
+      applyColors();
+    });
+    pop.addEventListener("click", function(e){
+      e.stopPropagation();
+      var pick = e.target.closest("[data-bgp-pick]");
+      if(pick){ lsSet(BGP_KEY, pick.dataset.bgpPick); }
+      else if(e.target.dataset.ck === "reset"){
+        var all = loadColors(); delete all[themeKey()];
+        lsSet(COLORS_KEY, JSON.stringify(all)); lsSet(BGP_KEY, "dots");
+      } else return;
+      applyColors(); fill();
+    });
+    document.body.appendChild(pop);
+    fill();
+    var rect = anchor.getBoundingClientRect();
+    pop.style.left = Math.max(8, Math.min(rect.left + rect.width / 2 - 130, window.innerWidth - 268)) + "px";
+    pop.style.top = Math.max(8, rect.top - pop.offsetHeight - 8) + "px";
+  }
+  function syncFoot(){
+    var dark = themeKey() === "dark", slow = lsGet(SLOW_KEY) === "1";
+    document.querySelectorAll('[data-foot="theme"]').forEach(function(b){
+      b.innerHTML = svgIcon(dark ? "sun" : "moon");
+      b.title = dark ? "Светлая тема" : "Тёмная тема";
+      b.setAttribute("aria-label", b.title);
+    });
+    document.querySelectorAll('[data-foot="speed"]').forEach(function(b){
+      b.setAttribute("aria-pressed", String(slow));
+      b.querySelector("span").textContent = slow ? "75%" : "100%";
+      b.title = "Скорость речи: " + (slow ? "медленнее — нажми для обычной" : "обычная — нажми, чтобы медленнее");
+    });
+    var font = document.getElementById("fontToggle");
+    document.querySelectorAll('[data-foot="font"]').forEach(function(b){ b.textContent = font.textContent; });
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-foot]");
+    if(!b){ closeColorPop(); return; }
+    var act = b.dataset.foot;
+    if(act !== "colors") closeColorPop();
+    if(act === "font") document.getElementById("fontToggle").click();
+    else if(act === "theme") document.getElementById("themeToggle").click();
+    else if(act === "speed") lsSet(SLOW_KEY, lsGet(SLOW_KEY) === "1" ? "0" : "1");
+    else if(act === "colors") toggleColorPop(b);
+    syncFoot();
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeColorPop(); });
+  window.addEventListener("scroll", closeColorPop, {passive:true});
+  window.addEventListener("resize", function(){ closeColorPop(); applyColors(); });
 
   // ---------- Tap-to-translate (offline dictionary, quiz tab words) ----------
   var VOCAB_DICT = {
@@ -7514,7 +7971,7 @@
   document.querySelectorAll(".pane-texts").forEach(function(pane){
     var hint = document.createElement("p");
     hint.className = "tap-hint";
-    hint.textContent = "💡 Нажми на любое слово в тексте — появится перевод";
+    hint.innerHTML = svgIcon("lightbulb") + " Нажми на любое слово в тексте — появится перевод";
     pane.insertBefore(hint, pane.firstChild);
   });
 
@@ -7648,6 +8105,7 @@
     else { window.scrollTo(0,0); }
     updateFloatBack();
     renderContinueBlock();
+    renderToday();
   }
   function currentTopicId(){
     var active = document.querySelector(".topic-screen.active");
@@ -7899,6 +8357,7 @@
     localStorage.removeItem("tkMyV1");
     renderProgress();
     renderContinueBlock();
+    renderToday();
     document.querySelectorAll("input.blank").forEach(function(inp){ inp.value = ""; inp.classList.remove("ok","bad"); });
     document.querySelectorAll("select.mc").forEach(function(sel){ sel.value = ""; sel.classList.remove("ok","bad"); });
     document.querySelectorAll(".quiz-result").forEach(function(el){ el.textContent = ""; });
@@ -7910,7 +8369,7 @@
   var themeBtn = document.getElementById("themeToggle");
   function applyThemeLabel(){
     var isDark = document.body.classList.contains("dark");
-    themeBtn.textContent = isDark ? "☀️ Светлая" : "🌙 Тёмная";
+    themeBtn.innerHTML = svgIcon(isDark ? "sun" : "moon") + (isDark ? "Светлая" : "Тёмная");
   }
   if(themeBtn){
     applyThemeLabel();
@@ -7918,6 +8377,14 @@
       var isDark = document.body.classList.toggle("dark");
       try{ localStorage.setItem("tensesThemeV1", isDark ? "dark" : "light"); }catch(e){}
       applyThemeLabel();
+      applyColors(); syncFoot();
+    });
+    // пока выбор не сделан руками — идём за системой на лету
+    var darkMq = window.matchMedia("(prefers-color-scheme: dark)");
+    if(darkMq.addEventListener) darkMq.addEventListener("change", function(e){
+      if(lsGet("tensesThemeV1") !== null) return;
+      document.body.classList.toggle("dark", e.matches);
+      applyThemeLabel(); applyColors(); syncFoot();
     });
   }
 
@@ -7958,6 +8425,8 @@
   var spVoice = null;   // английский голос системы; без него нет «на слух» и 🔊
   var spRun = null;     // {id, mode, i, wrong, missed, answered, pick, opts, build, feed, feedOk, bad}
 
+  var SP_ICONS = {"🤝":"handshake","🌙":"moon","🎒":"bag","🏨":"bed","💼":"briefcase","📅":"calendar","💊":"pill",
+    "📞":"phone","📊":"chart","📦":"box","🎧":"headphones","⭐":"star","🙋":"hand"};
   var SP_SCENES = [
     {
       id: "meet",
@@ -9120,7 +9589,7 @@
       var u = new SpeechSynthesisUtterance(text);
       u.voice = spVoice;
       u.lang = spVoice.lang;
-      u.rate = rate || 0.95;
+      u.rate = speechRate(rate);
       speechSynthesis.speak(u);
     }catch(e){}
   }
@@ -9129,7 +9598,7 @@
     if(typeof tkStopAll === "function") tkStopAll();
   }
   function spSayBtn(text){
-    return spVoice ? ' <button type="button" class="sp-say" data-say="'+spEsc(text)+'" aria-label="Прослушать">🔊</button>' : "";
+    return spVoice ? ' <button type="button" class="sp-say" data-say="'+spEsc(text)+'" aria-label="Прослушать">' + svgIcon("volume") + '</button>' : "";
   }
 
   // ----- разметка -----
@@ -9164,7 +9633,7 @@
     html += SP_SCENES.map(function(sc){
       var d = prog[sc.id] || {};
       return '<div class="sp-scene">' +
-        '<div class="sp-scene-head"><span class="sp-scene-icon">'+sc.icon+'</span>' +
+        '<div class="sp-scene-head"><span class="sp-scene-icon">'+(SP_ICONS[sc.icon] ? svgIcon(SP_ICONS[sc.icon]) : sc.icon)+'</span>' +
           '<span class="sp-scene-title">'+spEsc(sc.title)+'</span>' +
           '<span class="sp-count">'+sc.steps.length+' реплик</span></div>' +
         '<div class="sp-scene-sub">'+spEsc(sc.sub)+'</div>' +
@@ -9217,8 +9686,8 @@
         ? spBubble("Собеседник", "now", step.npc.en, step.npc.ru, true)
         : '<div class="sp-turn now"><div class="sp-who">Собеседник</div><div class="sp-bubble">' +
             '<div class="sp-en sp-hidden">• • •</div><div class="sp-listen">' +
-              '<button type="button" class="sp-say" data-say="'+spEsc(step.npc.en)+'">🔊 Послушать</button>' +
-              '<button type="button" class="sp-say" data-say="'+spEsc(step.npc.en)+'" data-rate="0.7">🐢 Медленнее</button>' +
+              '<button type="button" class="sp-say" data-say="'+spEsc(step.npc.en)+'">' + svgIcon("volume") + ' Послушать</button>' +
+              '<button type="button" class="sp-say" data-say="'+spEsc(step.npc.en)+'" data-rate="0.7">' + svgIcon("gauge") + ' Медленнее</button>' +
             '</div></div></div>';
       if(ans) goal = step.goal;
       body = '<div class="sp-opts">' + spRun.opts.map(function(o, idx){
@@ -9540,7 +10009,7 @@
     try{
       var u = new SpeechSynthesisUtterance(text);
       var v = (o.alt && tkV2) ? tkV2 : tkV1;
-      u.voice = v; u.lang = v.lang; u.rate = o.rate || 0.95;
+      u.voice = v; u.lang = v.lang; u.rate = speechRate(o.rate);
       if(o.alt && !tkV2) u.pitch = 1.25;
       var fin = function(){ if(t === tkTok && cb){ var c = cb; cb = null; c(); } };
       u.onend = fin; u.onerror = fin;
@@ -9551,7 +10020,7 @@
     }catch(e){ if(cb) cb(); }
   }
   function tkSayBtn(text, alt){
-    return tkV1 ? ' <button type="button" class="sp-say" data-tk="say" data-t="' + spEsc(text) + '"' + (alt ? ' data-alt="1"' : '') + ' aria-label="Прослушать">🔊</button>' : "";
+    return tkV1 ? ' <button type="button" class="sp-say" data-tk="say" data-t="' + spEsc(text) + '"' + (alt ? ' data-alt="1"' : '') + ' aria-label="Прослушать">' + svgIcon("volume") + '</button>' : "";
   }
 
   // ----- таймер и сигнал -----
@@ -9716,7 +10185,7 @@
       (u.box ? '<div class="tk-box"><h4>' + spEsc(u.box.t) + '</h4>' + u.box.h + '</div>' : ""));
 
     h += tkSec(3, spEsc(u.model.t), "Прочитай вслух, послушай, закрой — и расскажи <b>своё</b> по той же схеме. Это опора, а не текст для заучивания.",
-      '<div class="tk-tools">' + (tkV1 ? '<button type="button" class="sp-btn" data-tk="model">▶ Слушать целиком</button>' : "") +
+      '<div class="tk-tools">' + (tkV1 ? '<button type="button" class="sp-btn" data-tk="model">' + svgIcon("play") + ' Слушать целиком</button>' : "") +
       '<button type="button" class="sp-btn" data-tk="tr">' + (tkTr ? "Скрыть перевод" : "Показать перевод") + '</button></div>' +
       '<div id="tkModel" class="' + (tkTr ? "tk-withtr" : "") + '">' + u.model.lines.map(function(l){
         return '<div class="tk-ph"><div class="tk-ph-main"><div class="sp-en">' + spEsc(l[0]) + '</div><div class="sp-ru tk-tr">' + spEsc(l[1]) + '</div></div>' + tkSayBtn(l[0]) + '</div>';
@@ -9781,10 +10250,10 @@
     box.innerHTML = '<div class="tk-card"><div class="tk-qhead"><span>Вопрос ' + (d.i + 1) + ' / ' + u.warm.length + '</span>' +
       (tkV1 ? '<button type="button" class="tk-link" data-tk="dhide">' + (d.hide ? "Показать текст" : "Скрыть текст") + '</button>' : "") + '</div>' +
       '<div class="tk-qtext">' + (d.hide ? '<span class="sp-hidden">• • •</span>' : spEsc(q)) + '</div>' +
-      '<div class="tk-tools">' + (tkV1 ? '<button type="button" class="sp-btn" data-tk="dsay">🔊 Задать вопрос</button><button type="button" class="sp-btn" data-tk="dsay" data-rate="0.7">🐢 Медленнее</button>' : "") + '</div>' +
+      '<div class="tk-tools">' + (tkV1 ? '<button type="button" class="sp-btn" data-tk="dsay">' + svgIcon("volume") + ' Задать вопрос</button><button type="button" class="sp-btn" data-tk="dsay" data-rate="0.7">' + svgIcon("gauge") + ' Медленнее</button>' : "") + '</div>' +
       '<div class="tk-answer"><div class="tk-clock" id="tkDc">' + clock + '</div>' +
-        '<button type="button" class="sp-btn' + (d.timing ? " pri" : "") + '" data-tk="dclock">' + (d.timing ? "Стоп" : "⏱ Отвечать " + d.sec + " сек") + '</button>' +
-        (canRec ? '<button type="button" class="sp-btn' + (tkRec.active ? " pri" : "") + '" data-tk="drec">' + (tkRec.active ? "■ Остановить запись" : "🎙 Записать ответ") + '</button>' : "") + '</div>' +
+        '<button type="button" class="sp-btn' + (d.timing ? " pri" : "") + '" data-tk="dclock">' + (d.timing ? "Стоп" : svgIcon("timer") + " Отвечать " + d.sec + " сек") + '</button>' +
+        (canRec ? '<button type="button" class="sp-btn' + (tkRec.active ? " pri" : "") + '" data-tk="drec">' + (tkRec.active ? "■ Остановить запись" : svgIcon("mic") + " Записать ответ") + '</button>' : "") + '</div>' +
       (tkRec.err ? '<p class="sp-note">' + spEsc(tkRec.err) + '</p>' : "") +
       (tkRec.url ? '<audio controls src="' + tkRec.url + '" class="tk-audio"></audio><p class="tk-hint" style="margin:4px 0 0">Запись только на этой странице: закроешь тему — исчезнет.</p>' : "") +
       '<div class="sp-actions"><button type="button" class="sp-btn" data-tk="dprev"' + (d.i === 0 ? " disabled" : "") + '>← Назад</button>' +
@@ -9842,7 +10311,7 @@
     var h = '<h4 class="tk-h4">' + spEsc(d.t) + '</h4>';
     if(!r){
       h += '<div class="tk-log">' + lines.map(function(L){ return tkBubble(d, L, L.who === "b" ? "me" : "", true); }).join("") + '</div>' +
-        '<div class="tk-tools">' + (tkV1 ? '<button type="button" class="sp-btn" data-tk="dlisten" data-di="' + di + '">▶ Слушать диалог</button>' : "") +
+        '<div class="tk-tools">' + (tkV1 ? '<button type="button" class="sp-btn" data-tk="dlisten" data-di="' + di + '">' + svgIcon("play") + ' Слушать диалог</button>' : "") +
         '<button type="button" class="sp-btn pri" data-tk="drole" data-di="' + di + '" data-role="a">Играть за ' + spEsc(d.a) + '</button>' +
         '<button type="button" class="sp-btn pri" data-tk="drole" data-di="' + di + '" data-role="b">Играть за ' + spEsc(d.b) + '</button></div>';
       box.innerHTML = h; return;
@@ -10005,16 +10474,107 @@
   renderTimeBadges();
   renderProgress();
   renderContinueBlock();
+  renderToday();
+  applyColors();
+  syncFoot();
 })();
 </script>
+<div class="upd-bar" id="updBar" role="status" hidden><span>Доступно обновление курса</span><button type="button" class="upd-go" id="updGo">Обновить</button><button type="button" class="upd-x" id="updX" aria-label="Закрыть">×</button></div>
+
 <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function (err) {
-        console.error('SW registration failed:', err);
-      });
+/* Версию пишет tools/stamp-version.js — руками не править. */
+var APP_VERSION = "2026-12-07.4";
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function (err) {
+      console.error('SW registration failed:', err);
     });
+  });
+}
+
+/* ---------- версия и обновление (K2b, по образцу «Жалғау») ----------
+   При запуске и при возврате на вкладку приложение спрашивает version.json
+   (no-store; sw.js его не кэширует). Версия на сервере другая — плашка.
+   «Обновить»: registration.update() → новый воркер ждёт → ему шлют
+   SKIP_WAITING → controllerchange → один reload. Сам воркер без нажатия не
+   активируется, поэтому посреди занятия ничего не перезагружается. */
+(function(){
+  var updating = false, updLast = 0, seen = null;
+  document.querySelectorAll(".app-ver").forEach(function(e){ e.textContent = APP_VERSION; });
+  function showUpdBar(on){
+    document.getElementById("updBar").hidden = !on;
+    document.body.classList.toggle("has-update", on);
   }
+  function setUpdStatus(t){
+    var st = document.getElementById("updStatus");
+    if(st) st.textContent = t ? " · " + t : "";
+  }
+  // → "new" | "same" | "fail"
+  function checkUpdate(manual){
+    updLast = Date.now();
+    return fetch("version.json?_=" + Date.now(), {cache:"no-store"}).then(function(r){
+      if(!r.ok) throw 0;
+      return r.json();
+    }).then(function(j){
+      var sv = j && j.v;
+      if(!sv) return "fail";
+      if(sv === APP_VERSION){ showUpdBar(false); return "same"; }
+      seen = sv;
+      var skipped = false;
+      try{ skipped = sessionStorage.getItem("egUpdSkipV1") === sv; }catch(e){}
+      showUpdBar(manual || !skipped);
+      return "new";
+    }).catch(function(){ return "fail"; });
+  }
+  function hardReload(){
+    // reload() может отдать документ из кэша — сначала просим сервер заново.
+    fetch(location.pathname, {cache:"reload"}).catch(function(){}).then(function(){ location.reload(); });
+  }
+  function doUpdate(){
+    if(updating) return;
+    updating = true;
+    document.getElementById("updGo").disabled = true;
+    var swc = navigator.serviceWorker, reloaded = false;
+    function reloadOnce(){ if(reloaded) return; reloaded = true; location.reload(); }
+    if(!swc || !swc.getRegistration){ hardReload(); return; }
+    swc.getRegistration().then(function(reg){
+      if(!reg){ hardReload(); return; }
+      swc.addEventListener("controllerchange", reloadOnce);
+      setTimeout(function(){ if(!reloaded){ reloaded = true; hardReload(); } }, 8000);
+      function activate(w){ try{ w.postMessage("SKIP_WAITING"); }catch(e){ hardReload(); } }
+      function watch(w){
+        if(w.state === "installed"){ activate(w); return; }
+        w.addEventListener("statechange", function(){
+          if(w.state === "installed") activate(reg.waiting || w);
+          else if(w.state === "redundant" && !reloaded){ reloaded = true; hardReload(); }
+        });
+      }
+      reg.update().catch(function(){}).then(function(){
+        if(reg.waiting) activate(reg.waiting);
+        else if(reg.installing) watch(reg.installing);
+        else { reloaded = true; hardReload(); }   // воркер не менялся — хватит свежего документа
+      });
+    }).catch(hardReload);
+  }
+  document.getElementById("updGo").addEventListener("click", doUpdate);
+  document.getElementById("updX").addEventListener("click", function(){
+    showUpdBar(false);
+    try{ sessionStorage.setItem("egUpdSkipV1", seen); }catch(e){}
+  });
+  var chk = document.getElementById("updCheck");
+  if(chk) chk.addEventListener("click", function(){
+    setUpdStatus("проверяю…");
+    checkUpdate(true).then(function(r){
+      setUpdStatus(r === "new" ? "" : r === "same" ? "у вас последняя версия" : "не удалось проверить — нет сети?");
+    });
+  });
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible" && !updating && Date.now() - updLast > 30000) checkUpdate(false);
+  });
+  // Под file:// спрашивать нечего — там нет сервера.
+  if(location.protocol !== "file:") setTimeout(function(){ checkUpdate(false); }, 1200);
+})();
 </script>
 </body>
 </html>
