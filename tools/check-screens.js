@@ -54,6 +54,8 @@ const server = http.createServer((req, res) => {
       const tag = `${width}-${theme}`;
       const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 812 : 800 } });
       await ctx.addInitScript((t) => localStorage.setItem('tensesThemeV1', t), theme);
+      // без профиля героини открылась бы карточка имени и закрыла экран
+      await ctx.addInitScript(() => { if (!localStorage.getItem('egHeroV1')) localStorage.setItem('egHeroV1', '{}'); });
       const page = await ctx.newPage();
       page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') problems.push(`${tag} консоль: ${m.text()}`); });
       page.on('pageerror', (e) => problems.push(`${tag} ошибка: ${e.message}`));

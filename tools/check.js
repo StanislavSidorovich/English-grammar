@@ -7,7 +7,8 @@
  *  1. встроенные <script> и sw.js разбираются без синтаксических ошибок;
  *  2. в каждом диалоге тем число реплик равно числу строк перевода (<br>);
  *  3. контраст пар токенов в светлой и тёмной теме ≥ 4.5:1;
- *  4. версия: version.json, APP_VERSION, VERSION и хэш сходятся.
+ *  4. версия: version.json, APP_VERSION, VERSION и хэш сходятся;
+ *  5. токены имени {{...}} — только известные (design/world/plan.md, §6).
  *
  * Заготовка: сюда же лягут проверки следующих шагов ROADMAP.md.
  * Контраст на живых экранах скрипт не видит — только значения токенов.
@@ -102,6 +103,13 @@ console.log(`картинки: ${imgs.length} <img>, ${ids.size} разных`);
 const vp = ver.problems(ver.read());
 vp.forEach(fail);
 console.log('4. версия');
+
+/* 5. токены имени: опечатка в токене показала бы ученице фигурные скобки */
+const tokens = [...html.matchAll(/\{\{[^{}\n]*\}\}/g)];
+tokens.forEach((t) => {
+  if (!/^\{\{(spell|surname(\.и)?|(hero|daughter|son)(\.[ирдвтп])?)\}\}$/.test(t[0])) fail(`токен ${t[0]} в строке ${lineOf(t.index)} неизвестен`);
+});
+console.log(`5. токены имени: ${tokens.length}`);
 
 console.log(fails ? `\nпроблем: ${fails}` : '\nвсё сходится');
 process.exit(fails ? 1 : 0);
