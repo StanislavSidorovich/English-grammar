@@ -160,7 +160,7 @@ Keep this face, hair and body in every later image.
 | 3 | Бассейн с Рафаэлем в субботу | A2 · Present Simple (`screen-present-simple`) | `scene-pool.jpg` | зима (A2) |
 | 4 | Каролина и Алина в горах у озера | A1 · prepositions (`screen-a1-prepositions`) | `scene-lake.jpg` | осень (A1) |
 | 5 | Алина на конюшне в предгорьях | A1 · can (`screen-a1-can`) | `scene-stables.jpg` | осень (A1) |
-| 6 | Утро дома: завтрак, кошка, собака во дворе | A1 · imperatives (`screen-a1-imperatives`) | `scene-morning.jpg` | осень (A1) |
+| 6 | Утро дома: завтрак, кошка, собака во дворе (планировка — канон) | A1 · imperatives (`screen-a1-imperatives`) | `scene-morning.jpg` | осень (A1) |
 | 7 | Каролина в офисе за столом | A1 · this / that (`screen-a1-demonstratives`) | `scene-office.jpg` | осень (A1) |
 | 8 | Карта мира Каролины | экран мира (метки и темы — HTML поверх) | `world-map.jpg` | осень |
 
@@ -279,7 +279,7 @@ Calm, proud mood. Aspect ratio 4:3 landscape. No text, no signs, no logos, no nu
 
 ---
 
-## S6. SCENE-MORNING — Утро дома: завтрак, кошка, собака во дворе
+## S6. SCENE-MORNING — Утро дома: завтрак, кошка, собака во дворе (планировка — канон)
 
 - **Слот:** A1 · imperatives (`screen-a1-imperatives`), Текст 1: «Before I leave for a client meeting, I always give quick instructions at home».
 - **Сезон:** осень (A1).
@@ -291,16 +291,19 @@ STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark
 
 Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: KAROLINA (39, woman with long honey-blonde balayage hair); RAFAEL (8, her son, short messy brown hair); ALINA (16, her tall teenage daughter, long dark-blonde hair). The attached character sheets show the people in this scene: keep their faces, hair, age and body exactly as on the sheets (clothes may change as described). The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content. Only these characters from the sheets appear; all other people are strangers.
 
-The kitchen of a small private house in Almaty, an early autumn morning before work and school. Camera from the far corner of the kitchen at eye level, looking towards the table and a big window with a glass door to the yard.
+The open-plan kitchen-living room of a small one-storey private house in Almaty, an early October morning before work and school. CAMERA: standing in the open front door at eye level, looking straight into the room. Layout, exactly:
+- The RIGHT wall: a long straight row of kitchen units along the whole wall (light wood fronts, a worktop, a hob, a sink, a lavender kettle, a coffee machine), with a window above the sink.
+- The LEFT wall: a soft sage-green sofa against the wall and, in front of it, a wooden dining table with chairs. Just to the left of the front door (very near the camera, at the left edge) a closed white door to the shower room. Further along the left wall, an open doorway to the next room (a glimpse of a fold-out sofa inside).
+- The FAR wall facing the camera: a large window with a glass door to the yard.
 
-- KAROLINA (from the sheet) already in her WORK outfit, standing by the table, putting on her blazer, a cup of coffee in her other hand, giving instructions with a raised finger and a smile.
-- RAFAEL (from the sheet) at the table in his EVERYDAY clothes, eating porridge, his school backpack on the next chair.
-- ALINA (from the sheet) at the table in her EVERYDAY clothes, scrolling her phone (blank screen glow, no writing), a toast in her hand.
-- A fluffy grey-and-white cat sleeps on the windowsill.
-- Through the window, in the yard: a large calm light-fawn Central Asian shepherd dog sits by his wooden kennel near the green metal gate; an apple tree with red apples; a light-grey estate car parked by the gate (no badge, no number plate); snowy mountains beyond the fence.
-- Simple cosy kitchen: light wood, a lavender kettle, plants, a fruit bowl.
+People:
+- RAFAEL (from the sheet) in his EVERYDAY clothes and ALINA (from the sheet) in her EVERYDAY clothes sit at the dining table on the left, having breakfast: porridge, toast, tea; Rafael's school backpack on a chair, Alina glancing at her phone (blank screen, no writing).
+- KAROLINA (from the sheet), already in her WORK outfit, stands at the kitchen units on the right with a cup of coffee, turned towards the children, giving instructions with a raised finger and a warm smile.
+- A fluffy grey-and-white cat curled up asleep on the sofa.
 
-Busy but warm family morning. Aspect ratio 4:3 landscape. No text, no clock digits, no labels, no logos.
+Through the far window and glass door: the yard — a large calm light-fawn Central Asian shepherd dog sitting by his wooden kennel near a green metal gate, an apple tree with red apples, a light-grey estate car by the gate (no badge, no number plate), golden poplars and the snowy mountains beyond the fence.
+
+Simple, cosy, lived-in home. Busy but warm family morning. Aspect ratio 4:3 landscape. No text, no clock digits, no labels, no logos.
 ```
 
 ---
@@ -370,6 +373,277 @@ Place these buildings exactly, using a 3 x 3 grid (left / centre / right, top / 
 10. CENTRE-RIGHT, middle (x 68%, y 42%): THE HEROINE'S HOUSE — a small one-storey private house with a pitched roof, a yard with an apple tree, a green metal gate, a large light-fawn dog by a kennel, a light-grey estate car by the gate. It stands on a quiet street of other private houses with gardens, slightly closer to the foothills than the highway; make it a little more detailed than the other houses, but the same size.
 
 Between the places: quiet streets of small private houses with gardens and fences, poplars, aryks (small irrigation ditches), apple trees. Draw each listed place only once. Season: golden autumn, warm late-afternoon light. Calm, readable, uncluttered. Absolutely no text anywhere.
+```
+
+---
+
+# Сцены, вторая пачка: S9–S18 (с 07.12)
+
+Приоритет — A1 и A2 и офисная линия Speaking/Talk. Формат и правило те же: листы героев, **последним** — `out/old/cast-karolina-v1.jpg` (только стиль). Сцены дома — строго по планировке «Дом изнутри» (`design/world/plan.md`, раздел 0), она вставлена в промпт. Люди не с листов (Зарина, коллеги, закупщик, ассистентка) описаны в промпте словами.
+
+| S# | Сцена | Слот | Файл | Встраивать |
+|---|---|---|---|---|
+| S9 | Вечер без света, свечи | A2 · Past Continuous (`screen-past-continuous`) | `blackout.jpg` | сразу |
+| S10 | Кино с Рафаэлем | Talk TK3 «Weekends and plans» | `cinema.jpg` | после партии 5 (Speaking/Talk: в диалоге сейчас Mia / Jack) |
+| S11 | Фитнес-клуб с подругой Зариной | Talk TK3 | `fitness.jpg` | сразу |
+| S12 | Конференция в Астане: стенд компании | A2 · Future Continuous (`screen-future-continuous`) | `astana-conference.jpg` | сразу |
+| S13 | Новогодняя ночь с детьми | A2 · Future Continuous (`screen-future-continuous`) | `new-year.jpg` | сразу (картинка к тексту про салют; рамка — в партии 2) |
+| S14 | Встреча с закупщиком сети в переговорной | Speaking «Meeting a client» (`client`) | `client-meeting.jpg` | сразу (на картинке отрасль не видна; реплики правит партия 5) |
+| S15 | Звонок в офис клиента | Speaking «Calling a client's office» (`call`) | `phone-call.jpg` | сразу (фамилия и компания в репликах — партия 5) |
+| S16 | Алина собирает учебники в библиотеку | A1 · question words (`screen-a1-questionwords`) | `alina-books.jpg` | сразу (подругу на картинке не показываем; её имя правит партия 1) |
+| S17 | Август в горах: ужин у костра и звёзды | A2 · Past Simple (`screen-past-simple`) | `august-trip.jpg` | сразу |
+| S18 | В супермаркете с Алиной | A1 · plurals (`screen-a1-plurals`) | `supermarket.jpg` | сразу (говорящие A/B станут Каролиной и Алиной в партии 1; на картинке имён нет) |
+
+## S9. SCENE-BLACKOUT — Вечер без света, свечи
+
+- **Слот:** A2 · Past Continuous (`screen-past-continuous`), Текст 1: «the electricity suddenly went off while we were having dinner… looking for candles… my son was telling jokes».
+- **Встраивать:** сразу.
+- **Сезон:** зима (A2).
+- **Файл:** `blackout.jpg`, 4:3.
+- **Приложить (по порядку):** `out/cast-karolina.jpg`, `out/cast-son.jpg`, `out/cast-daughter.jpg`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: Almaty, Kazakhstan — snowy peaks of the Trans-Ili Alatau always visible behind the city, poplars, small private houses with gardens. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, screens with writing, licence plates or clock digits; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
+
+Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: KAROLINA (39, woman with long honey-blonde balayage hair); RAFAEL (8, her son, short messy brown hair); ALINA (16, her tall teenage daughter, long dark-blonde hair). The attached character sheets show the people in this scene: keep their faces, hair, age and body exactly as on the sheets (clothes may change as described). The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content. Only these characters from the sheets appear; all other people are strangers.
+
+HOUSE LAYOUT (fixed for every home scene): a small one-storey house. The front door opens straight into an open-plan kitchen-living room. Seen from the front door: along the whole RIGHT wall a long straight row of kitchen units (light wood fronts, worktop, hob, sink, lavender kettle); along the LEFT wall a sage-green sofa and, in front of it, a wooden dining table with chairs; just left of the front door a closed white door to the shower room; further along the left wall an open doorway to a walk-through living room; on the FAR wall a large window and a glass door to the yard.
+
+A winter evening at home during a power cut. CAMERA: standing in the open front door at eye level, looking straight into the kitchen-living room (layout above). The room is dark except for warm candlelight: three candles in jars on the dining table on the left and the cold blue glow of snow outside the far window.
+
+- ALINA (from the sheet) in her EVERYDAY hoodie sits at the dining table on the left, laughing, holding a candle jar a little higher.
+- RAFAEL (from the sheet) kneels on a chair at the table, arms spread, telling a funny story with a big grin; plates with half-eaten dinner in front of them.
+- KAROLINA (from the sheet) in a soft lavender home sweater and jeans stands at the kitchen units on the right, searching in an open drawer with one hand and holding a small flashlight in the other; she is laughing too.
+- The fluffy grey-and-white cat sits on the sofa, eyes shining in the dark.
+- Through the far window: the snowy yard in moonlight, the dark shape of the kennel, the neighbours' houses also dark, white mountains under the night sky.
+
+Cosy, funny, warm family moment in the dark. Aspect ratio 4:3 landscape. No text, no clock digits, no logos.
+```
+
+---
+
+## S10. SCENE-CINEMA — Кино с Рафаэлем
+
+- **Слот:** Talk TK3 «Weekends and plans», диалог «Планы на выходные» (поход в кино в субботу днём).
+- **Встраивать:** после партии 5 (Speaking/Talk: в диалоге сейчас Mia / Jack).
+- **Сезон:** осень (Talk, блок 1).
+- **Файл:** `cinema.jpg`, 4:3.
+- **Приложить (по порядку):** `out/cast-karolina.jpg`, `out/cast-son.jpg`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: Almaty, Kazakhstan — snowy peaks of the Trans-Ili Alatau always visible behind the city, poplars, small private houses with gardens. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, screens with writing, licence plates or clock digits; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
+
+Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: KAROLINA (39, woman with long honey-blonde balayage hair); RAFAEL (8, her son, short messy brown hair). The attached character sheets show the people in this scene: keep their faces, hair, age and body exactly as on the sheets (clothes may change as described). The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content. Only these characters from the sheets appear; all other people are strangers.
+
+A modern cinema hall on a Saturday afternoon. CAMERA: in the row in front, low, turned back towards the audience, so we see Karolina and Rafael from the front, lit by the screen light; the big screen itself is behind the camera (we only see its blue-white glow on their faces).
+
+- RAFAEL (from the sheet) in a plain navy T-shirt sits in a big dark recliner seat, leaning forward, eyes wide, mouth half open, a large paper bucket of popcorn on his knees (plain, no print).
+- KAROLINA (from the sheet) in a light quilted jacket over a burgundy sweater sits next to him on the right, not watching the film but smiling at her son, a paper cup with a straw in her hand.
+- Dark rows of seats around them, a few other people far behind (small, strangers), soft blue light beams.
+
+Warm, funny mother-and-son moment. Aspect ratio 4:3 landscape. No text, no seat numbers, no logos, no prints on the popcorn.
+```
+
+---
+
+## S11. SCENE-FITNESS — Фитнес-клуб с подругой Зариной
+
+- **Слот:** Talk TK3, ролевая игра «Договориться о встрече» («суббота утро — спортзал»); Speaking «Plans for the weekend» (звонок подруге).
+- **Встраивать:** сразу.
+- **Сезон:** осень (Talk, блок 1).
+- **Файл:** `fitness.jpg`, 4:3.
+- **Приложить (по порядку):** `out/cast-karolina.jpg`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: Almaty, Kazakhstan — snowy peaks of the Trans-Ili Alatau always visible behind the city, poplars, small private houses with gardens. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, screens with writing, licence plates or clock digits; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
+
+Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: KAROLINA (39, woman with long honey-blonde balayage hair). The attached character sheets show the people in this scene: keep their faces, hair, age and body exactly as on the sheets (clothes may change as described). The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content. Only these characters from the sheets appear; all other people are strangers.
+
+A bright modern fitness club on a Saturday morning. Big windows along the left wall with golden autumn poplars and the snowy mountains outside. CAMERA: at chest height in the middle of the gym floor, a little to the side, looking towards the windows.
+
+- KAROLINA (from the sheet) in her SPORT outfit (dark leggings, plain teal sports top, hair in a high ponytail) does a side plank on a lavender mat in the foreground, focused but smiling.
+- Next to her on a second mat, her friend ZARINA — a Kazakh woman of about 37, athletic, black hair in a high ponytail, dark eyes, a plain raspberry sports top and black leggings (she is NOT on the character sheet; draw her as described) — is in the same plank, laughing and saying something to Karolina.
+- Dumbbells on a rack, a water bottle and a towel on the floor, two or three other people far away (small, strangers).
+
+Energetic, friendly mood. Aspect ratio 4:3 landscape. No text, no numbers on weights, no logos.
+```
+
+---
+
+## S12. SCENE-ASTANA — Конференция в Астане: стенд компании
+
+- **Слот:** A2 · Future Continuous (`screen-future-continuous`), Текст 1: «checking in at the registration desk… My colleagues will be setting up our booth while I am preparing my slides».
+- **Встраивать:** сразу.
+- **Сезон:** зима (A2).
+- **Файл:** `astana-conference.jpg`, 4:3.
+- **Приложить (по порядку):** `out/cast-karolina.jpg`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: Almaty, Kazakhstan — snowy peaks of the Trans-Ili Alatau always visible behind the city, poplars, small private houses with gardens. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, screens with writing, licence plates or clock digits; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
+
+Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: KAROLINA (39, woman with long honey-blonde balayage hair). The attached character sheets show the people in this scene: keep their faces, hair, age and body exactly as on the sheets (clothes may change as described). The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content. Only these characters from the sheets appear; all other people are strangers.
+
+A large modern conference hall in Astana, a winter morning before the opening. Through a huge glass wall at the back: a snowy city of modern towers under a pale blue sky, with a tall white tower crowned by a golden sphere in the distance. CAMERA: at eye level in the aisle in front of the company booth, looking at it straight on.
+
+- The booth: sage-green and lavender panels (blank, no writing), a small counter with neat stacks of blank brochures and white product boxes, a tall plant, a screen showing only soft coloured shapes.
+- KAROLINA (from the sheet) in her WORK outfit, a conference lanyard with a blank badge around her neck, stands at the counter with her laptop open, checking her slides one last time, concentrated.
+- Two colleagues (strangers, not on the sheets): a Kazakh man of about 35 in a white shirt with rolled sleeves (MARAT) is fixing a panel; a Kazakh woman of about 32 with a black bob and a mustard cardigan (AIGERIM) is unpacking a box of brochures. Both are busy and cheerful.
+- Other booths and a few early visitors in the background, small.
+
+Busy, excited, professional mood. Aspect ratio 4:3 landscape. No text, no logos, no writing on badges, panels or screens.
+```
+
+---
+
+## S13. SCENE-NEWYEAR — Новогодняя ночь с детьми
+
+- **Слот:** A2 · Future Continuous (`screen-future-continuous`), Текст 2 «Культура — новогодняя ночь в городе» (рамку «Каролина с детьми смотрит салют» добавит партия 2).
+- **Встраивать:** сразу (картинка к тексту про салют; рамка — в партии 2).
+- **Сезон:** зима (A2).
+- **Файл:** `new-year.jpg`, 4:3.
+- **Приложить (по порядку):** `out/cast-karolina.jpg`, `out/cast-son.jpg`, `out/cast-daughter.jpg`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: Almaty, Kazakhstan — snowy peaks of the Trans-Ili Alatau always visible behind the city, poplars, small private houses with gardens. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, screens with writing, licence plates or clock digits; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
+
+Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: KAROLINA (39, woman with long honey-blonde balayage hair); RAFAEL (8, her son, short messy brown hair); ALINA (16, her tall teenage daughter, long dark-blonde hair). The attached character sheets show the people in this scene: keep their faces, hair, age and body exactly as on the sheets (clothes may change as described). The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content. Only these characters from the sheets appear; all other people are strangers.
+
+New Year's Eve at midnight in the snowy yard of a small private house in Almaty. CAMERA: behind the three of them at the back door of the house, slightly above, so we see them from behind and three-quarter, and the sky in front of them.
+
+- KAROLINA (from the sheet) in a long warm coat and a knitted hat, one arm around RAFAEL (from the sheet), who is in a puffy winter jacket and hat, pointing up at the sky, jumping with joy.
+- ALINA (from the sheet) in a winter jacket and scarf stands on the other side, holding up a sparkler, smiling.
+- Above the dark city: colourful fireworks over the rooftops, and the moonlit white mountains behind.
+- In the yard: fresh snow, the green metal gate, a large light-fawn Central Asian shepherd dog by his kennel looking up at the fireworks, an apple tree with fairy lights, warm light from the window behind them.
+
+Magical, happy family moment. Aspect ratio 4:3 landscape. No text, no numbers, no logos.
+```
+
+---
+
+## S14. SCENE-CLIENT-MEETING — Встреча с закупщиком сети в переговорной
+
+- **Слот:** Speaking «Meeting a client» (`client`), Talk TK7 диалог «Встреча с закупщиком».
+- **Встраивать:** сразу (на картинке отрасль не видна; реплики правит партия 5).
+- **Сезон:** зима (Talk, блок 2).
+- **Файл:** `client-meeting.jpg`, 4:3.
+- **Приложить (по порядку):** `out/cast-karolina.jpg`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: Almaty, Kazakhstan — snowy peaks of the Trans-Ili Alatau always visible behind the city, poplars, small private houses with gardens. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, screens with writing, licence plates or clock digits; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
+
+Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: KAROLINA (39, woman with long honey-blonde balayage hair). The attached character sheets show the people in this scene: keep their faces, hair, age and body exactly as on the sheets (clothes may change as described). The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content. Only these characters from the sheets appear; all other people are strangers.
+
+A meeting room in the head office of a pharmacy chain in Almaty, a winter morning. A window with snowy roofs and the white mountains. CAMERA: at the end of the table, at seated eye level, so we see both of them in profile facing each other across the table.
+
+- KAROLINA (from the sheet) in her WORK outfit sits on the left, leaning slightly forward, showing a printed chart (only coloured bars, no writing) and a plain white product box, open laptop next to her (screen facing away). Confident, friendly.
+- The BUYER — MR AKHMETOV, a Kazakh man of about 50 (a stranger, not on the sheets): grey at the temples, short neat hair, rimless glasses, a dark-grey suit with no tie, a strict but fair face — sits on the right, arms crossed, thinking, one eyebrow raised.
+- On the table: two cups of tea, a notepad, a pen, a glass of water.
+
+Focused negotiation, polite tension. Aspect ratio 4:3 landscape. No text, no logos, no writing on paper or boxes.
+```
+
+---
+
+## S15. SCENE-CALL — Звонок в офис клиента
+
+- **Слот:** Speaking «Calling a client's office» (`call`), Talk TK7 диалог «Звонок в офис клиента».
+- **Встраивать:** сразу (фамилия и компания в репликах — партия 5).
+- **Сезон:** конец зимы (Talk, блок 2).
+- **Файл:** `phone-call.jpg`, 4:3.
+- **Приложить (по порядку):** `out/cast-karolina.jpg`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: Almaty, Kazakhstan — snowy peaks of the Trans-Ili Alatau always visible behind the city, poplars, small private houses with gardens. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, screens with writing, licence plates or clock digits; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
+
+Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: KAROLINA (39, woman with long honey-blonde balayage hair). The attached character sheets show the people in this scene: keep their faces, hair, age and body exactly as on the sheets (clothes may change as described). The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content. Only these characters from the sheets appear; all other people are strangers.
+
+A split picture divided vertically into two halves by a thin wavy line, like a storybook phone call.
+
+LEFT HALF — KAROLINA (from the sheet) in her WORK outfit at her desk in an open-plan office on the fifth floor, a late-winter morning; behind her a big window with melting snow on the roofs and the white mountains. She holds her phone to her ear and spells something carefully, counting the letters on her fingers of her other hand; a notepad with only scribbles (no letters) in front of her.
+
+RIGHT HALF — the reception of a pharmacy chain office: a young Kazakh woman of about 25 (a stranger, not on the sheets), the buyer's ASSISTANT, with a neat dark ponytail, a white blouse and a headset, sits at a reception desk, writing down a message on a sticky note (only lines, no letters), with a polite smile. Behind her, a closed door of a meeting room.
+
+CAMERA: at eye level in both halves, each person in three-quarter view, turned slightly towards the centre line as if facing each other.
+
+Friendly, professional mood. Aspect ratio 4:3 landscape. No text, no letters, no numbers, no logos.
+```
+
+---
+
+## S16. SCENE-ALINA-BOOKS — Алина собирает учебники в библиотеку
+
+- **Слот:** A1 · question words (`screen-a1-questionwords`), Текст 1: «Where are you going?» — «To the library, to study for my exam».
+- **Встраивать:** сразу (подругу на картинке не показываем; её имя правит партия 1).
+- **Сезон:** осень (A1).
+- **Файл:** `alina-books.jpg`, 4:3.
+- **Приложить (по порядку):** `out/cast-daughter.jpg`, `out/cast-karolina.jpg`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: Almaty, Kazakhstan — snowy peaks of the Trans-Ili Alatau always visible behind the city, poplars, small private houses with gardens. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, screens with writing, licence plates or clock digits; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
+
+Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: ALINA (16, her tall teenage daughter, long dark-blonde hair); KAROLINA (39, woman with long honey-blonde balayage hair). The attached character sheets show the people in this scene: keep their faces, hair, age and body exactly as on the sheets (clothes may change as described). The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content. Only these characters from the sheets appear; all other people are strangers.
+
+HOUSE LAYOUT (fixed for every home scene): a small one-storey house. The front door opens straight into an open-plan kitchen-living room. Seen from the front door: along the whole RIGHT wall a long straight row of kitchen units (light wood fronts, worktop, hob, sink, lavender kettle); along the LEFT wall a sage-green sofa and, in front of it, a wooden dining table with chairs; just left of the front door a closed white door to the shower room; further along the left wall an open doorway to a walk-through living room; on the FAR wall a large window and a glass door to the yard.
+
+A Saturday afternoon in October at home. CAMERA: standing in the open front door at eye level, looking straight into the kitchen-living room (layout above).
+
+- ALINA (from the sheet) in her EVERYDAY outfit (wide light jeans, raspberry hoodie) stands at the dining table on the left, quickly packing a pile of thick textbooks, notebooks and a pencil case into her canvas tote bag; earphones around her neck, a bus card in her teeth.
+- KAROLINA (from the sheet) in a soft lavender home sweater and jeans stands at the kitchen units on the right with a cup of tea, turned to her daughter, asking questions with a curious, amused smile.
+- On the table: more books with blank covers, a highlighter, a mug.
+- The fluffy grey-and-white cat lies on the sofa next to the open bag, trying to sit on a notebook.
+- Through the far window: the sunny autumn yard with golden leaves, the dog by the kennel, the mountains.
+
+Light, everyday mother-and-daughter moment. Aspect ratio 4:3 landscape. No text, no writing on books, no logos.
+```
+
+---
+
+## S17. SCENE-AUGUST-TRIP — Август в горах: ужин у костра и звёзды
+
+- **Слот:** A2 · Past Simple (`screen-past-simple`), Текст 1: «Last August, we went to the mountains… we cooked dinner outside and watched the stars».
+- **Встраивать:** сразу.
+- **Сезон:** лето — воспоминание (текст A2 о прошлом августе).
+- **Файл:** `august-trip.jpg`, 4:3.
+- **Приложить (по порядку):** `out/cast-karolina.jpg`, `out/cast-son.jpg`, `out/cast-daughter.jpg`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: Almaty, Kazakhstan — snowy peaks of the Trans-Ili Alatau always visible behind the city, poplars, small private houses with gardens. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, screens with writing, licence plates or clock digits; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
+
+Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: KAROLINA (39, woman with long honey-blonde balayage hair); RAFAEL (8, her son, short messy brown hair); ALINA (16, her tall teenage daughter, long dark-blonde hair). The attached character sheets show the people in this scene: keep their faces, hair, age and body exactly as on the sheets (clothes may change as described). The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content. Only these characters from the sheets appear; all other people are strangers.
+
+A summer evening by a mountain lake far from the city, last August. CAMERA: at ground level a little behind the campfire, looking past the fire at the family and the lake, with the sky taking the upper half of the picture.
+
+- KAROLINA (from the sheet) in jeans and a light fleece sits on a camping blanket, stirring a pot over a small campfire with a long spoon.
+- RAFAEL (from the sheet), wrapped in a towel, wet hair after swimming, sits next to her eating from a bowl, pointing up at the stars.
+- ALINA (from the sheet) in her HIKING outfit lies on her back on the blanket with her camera, taking a photo of the starry sky.
+- Behind them: a still lake reflecting dark mountain ridges and the last orange light of sunset, the Milky Way and many stars above; a light-grey estate car (no badge, no number plate) parked on the grass, a small tent.
+
+Calm, happy, nostalgic mood. Aspect ratio 4:3 landscape. No text, no logos, no number plates.
+```
+
+---
+
+## S18. SCENE-SUPERMARKET — В супермаркете с Алиной
+
+- **Слот:** A1 · plurals (`screen-a1-plurals`), диалог «в супермаркете»: «boxes of tea… tomatoes and potatoes… the children need new shoes».
+- **Встраивать:** сразу (говорящие A/B станут Каролиной и Алиной в партии 1; на картинке имён нет).
+- **Сезон:** осень (A1).
+- **Файл:** `supermarket.jpg`, 4:3.
+- **Приложить (по порядку):** `out/cast-karolina.jpg`, `out/cast-daughter.jpg`, `out/old/cast-karolina-v1.jpg` (последний — только стиль).
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural proportions, realistic body types, expressive but simple faces. Setting: Almaty, Kazakhstan — snowy peaks of the Trans-Ili Alatau always visible behind the city, poplars, small private houses with gardens. NO text of any kind: no letters, words, numbers, logos, brand marks, signs, shop names, price tags, screens with writing, licence plates or clock digits; signs may exist only as blank coloured shapes; clothes have no prints or logos. Opaque background.
+
+Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: KAROLINA (39, woman with long honey-blonde balayage hair); ALINA (16, her tall teenage daughter, long dark-blonde hair). The attached character sheets show the people in this scene: keep their faces, hair, age and body exactly as on the sheets (clothes may change as described). The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content. Only these characters from the sheets appear; all other people are strangers.
+
+A bright supermarket in Almaty on an autumn evening after work. CAMERA: at eye level at the end of the vegetable aisle, looking along it.
+
+- KAROLINA (from the sheet) in her WORK outfit with the blazer open pushes a shopping trolley with two boxes of tea (plain, no print), a bag of potatoes and a bunch of bananas; she is holding up two tomatoes and asking her daughter something.
+- ALINA (from the sheet) in her EVERYDAY outfit stands next to the vegetable stand, choosing tomatoes into a paper bag and nodding, phone in her back pocket.
+- Stands full of tomatoes, potatoes, apples, cucumbers, melons; at the end of the aisle a glimpse of a shoe rack in the next department.
+- A few other shoppers far away (small, strangers).
+
+Ordinary, friendly everyday moment. Aspect ratio 4:3 landscape. No text, no price tags, no labels, no logos.
 ```
 
 ---

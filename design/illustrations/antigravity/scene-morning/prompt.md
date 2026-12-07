@@ -1,4 +1,4 @@
-# SCENE-MORNING — Утро дома: завтрак, кошка, собака во дворе (Antigravity)
+# SCENE-MORNING — Утро дома: завтрак, кошка, собака во дворе (планировка — канон) (Antigravity)
 
 Та же карточка, что в `design/illustrations/gemini-cards.md` (раздел «Сцены и карта»). Слот в курсе: A1 · imperatives (`screen-a1-imperatives`), Текст 1: «Before I leave for a client meeting, I always give quick instructions at home».
 
@@ -22,14 +22,17 @@ STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark
 
 Scene in the STYLE above, aspect ratio 4:3 landscape. Characters from the attached sheets: KAROLINA (39, woman with long honey-blonde balayage hair); RAFAEL (8, her son, short messy brown hair); ALINA (16, her tall teenage daughter, long dark-blonde hair). The attached character sheets show the people in this scene: keep their faces, hair, age and body exactly as on the sheets (clothes may change as described). The LAST attached image is only a style reference: take only the drawing style and palette from it, not the face, not the layout, not the content. Only these characters from the sheets appear; all other people are strangers.
 
-The kitchen of a small private house in Almaty, an early autumn morning before work and school. Camera from the far corner of the kitchen at eye level, looking towards the table and a big window with a glass door to the yard.
+The open-plan kitchen-living room of a small one-storey private house in Almaty, an early October morning before work and school. CAMERA: standing in the open front door at eye level, looking straight into the room. Layout, exactly:
+- The RIGHT wall: a long straight row of kitchen units along the whole wall (light wood fronts, a worktop, a hob, a sink, a lavender kettle, a coffee machine), with a window above the sink.
+- The LEFT wall: a soft sage-green sofa against the wall and, in front of it, a wooden dining table with chairs. Just to the left of the front door (very near the camera, at the left edge) a closed white door to the shower room. Further along the left wall, an open doorway to the next room (a glimpse of a fold-out sofa inside).
+- The FAR wall facing the camera: a large window with a glass door to the yard.
 
-- KAROLINA (from the sheet) already in her WORK outfit, standing by the table, putting on her blazer, a cup of coffee in her other hand, giving instructions with a raised finger and a smile.
-- RAFAEL (from the sheet) at the table in his EVERYDAY clothes, eating porridge, his school backpack on the next chair.
-- ALINA (from the sheet) at the table in her EVERYDAY clothes, scrolling her phone (blank screen glow, no writing), a toast in her hand.
-- A fluffy grey-and-white cat sleeps on the windowsill.
-- Through the window, in the yard: a large calm light-fawn Central Asian shepherd dog sits by his wooden kennel near the green metal gate; an apple tree with red apples; a light-grey estate car parked by the gate (no badge, no number plate); snowy mountains beyond the fence.
-- Simple cosy kitchen: light wood, a lavender kettle, plants, a fruit bowl.
+People:
+- RAFAEL (from the sheet) in his EVERYDAY clothes and ALINA (from the sheet) in her EVERYDAY clothes sit at the dining table on the left, having breakfast: porridge, toast, tea; Rafael's school backpack on a chair, Alina glancing at her phone (blank screen, no writing).
+- KAROLINA (from the sheet), already in her WORK outfit, stands at the kitchen units on the right with a cup of coffee, turned towards the children, giving instructions with a raised finger and a warm smile.
+- A fluffy grey-and-white cat curled up asleep on the sofa.
 
-Busy but warm family morning. Aspect ratio 4:3 landscape. No text, no clock digits, no labels, no logos.
+Through the far window and glass door: the yard — a large calm light-fawn Central Asian shepherd dog sitting by his wooden kennel near a green metal gate, an apple tree with red apples, a light-grey estate car by the gate (no badge, no number plate), golden poplars and the snowy mountains beyond the fence.
+
+Simple, cosy, lived-in home. Busy but warm family morning. Aspect ratio 4:3 landscape. No text, no clock digits, no labels, no logos.
 ```
