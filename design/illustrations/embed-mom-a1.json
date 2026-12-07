@@ -1,0 +1,95 @@
+{
+ "images": [
+  {
+   "id": "mom-a1-tobe",
+   "world": "travel",
+   "screen": "a1-tobe",
+   "anchor": "Текст 3 · Диалог — в лифте, новая соседка",
+   "alt": "The lift opens on the seventh floor: {{hero}} with a bag of apples meets Hannah, a new neighbour hidden behind moving boxes; snowy mountains in the landing window"
+  },
+  {
+   "id": "mom-a1-havegot",
+   "world": "travel",
+   "screen": "a1-havegot",
+   "anchor": "Текст 3 · Диалог — интервью с бабушкой по видео",
+   "alt": "{{hero}} solemnly holds up a small cactus to a tablet, and {{gdau}} laughs on the screen with her notebook; a big window with mountains behind"
+  },
+  {
+   "id": "mom-a1-articles",
+   "world": "travel",
+   "screen": "a1-articles",
+   "anchor": "Текст 1 · Из жизни",
+   "alt": "In a new white kitchen with a green velvet sofa, Aigul happily gives {{hero}} a white envelope; tall old windows with yellow trees and mountains"
+  },
+  {
+   "id": "mom-a1-plurals",
+   "world": "travel",
+   "screen": "a1-plurals",
+   "anchor": "Текст 1 · Из жизни",
+   "alt": "At a building market, Vera happily carries two lamps to a dark grey car while a tired {{hero}} pushes long shelf boxes into the open boot; poplars and mountains behind"
+  },
+  {
+   "id": "mom-a1-pronouns",
+   "world": "travel",
+   "screen": "a1-pronouns",
+   "anchor": "Текст 1 · Из жизни",
+   "alt": "In her small study {{hero}} puts three family photos on new shelves: {{son1}} with {{gdau}}, {{dau}} on a bike and baby {{gson}}; mountains in the window"
+  },
+  {
+   "id": "mom-a1-demonstratives",
+   "world": "travel",
+   "screen": "a1-demonstratives",
+   "anchor": "Текст 3 · Диалог — на Зелёном базаре",
+   "alt": "At the Green Bazaar a smiling seller gives {{gdau}} a big red apple as {{hero}} points at the mountains; piles of apples, apricots and nuts on the counter"
+  },
+  {
+   "id": "mom-a1-thereis",
+   "world": "travel",
+   "screen": "a1-thereis",
+   "anchor": "Текст 1 · Из жизни",
+   "alt": "In her small room {{gdau}} holds up a pair of jeans over her open bag with a tragic face, while {{hero}} laughs in the doorway with the tickets on her phone"
+  },
+  {
+   "id": "mom-a1-prepositions",
+   "world": "travel",
+   "screen": "a1-prepositions",
+   "anchor": "Текст 3 · Диалог — где телефон?",
+   "alt": "At the front door in their coats, {{gdau}} pulls {{hero}}'s phone out of a bag full of tile samples, and {{hero}} laughs with relief"
+  },
+  {
+   "id": "mom-a1-questionwords",
+   "world": "travel",
+   "screen": "a1-questionwords",
+   "anchor": "Текст 3 · Диалог — видеозвонок из лиссабонского трамвая",
+   "alt": "In a taxi at dusk {{gdau}} waves at {{hero}}'s phone, where {{son1}} laughs from an old yellow tram; the lit Palace of the Republic ahead"
+  },
+  {
+   "id": "mom-a1-imperatives",
+   "world": "travel",
+   "screen": "a1-imperatives",
+   "anchor": "Текст 3 · Диалог — скрипач из Вены",
+   "alt": "In front of the Palace of the Republic, {{hero}} shows the way to a violinist with a violin case while {{gdau}} whispers a hint; evening lights and mountains"
+  },
+  {
+   "id": "mom-a1-can",
+   "world": "travel",
+   "screen": "a1-can",
+   "anchor": "Текст 3 · Диалог — в антракте",
+   "alt": "In the foyer during the break, {{gdau}} with an ice cream looks up and asks {{hero}} a big question; {{hero}} stops in surprise by the glass wall"
+  },
+  {
+   "id": "mom-a1-someany",
+   "world": "travel",
+   "screen": "a1-someany",
+   "anchor": "Текст 1 · Из жизни",
+   "alt": "Late at night in the kitchen, {{gdau}} jumps up from the table with her arms raised while {{hero}} smiles over her tea; bread, cheese and apples on the table, city lights outside"
+  },
+  {
+   "id": "mom-a1-pastbe",
+   "world": "travel",
+   "screen": "a1-pastbe",
+   "anchor": "Текст 1 · Из жизни",
+   "alt": "At the concert {{hero}} and {{gdau}} sit in row seven; the orchestra plays on the big stage, and their violinist in the second row smiles at them"
+  }
+ ]
+}

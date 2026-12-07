@@ -17,7 +17,7 @@ const CACHE_NAME = 'grammar-a1-b2-v5';
 //  - VERSION — штамп релиза (tools/stamp-version.js). Нужен, чтобы sw.js
 //    менялся при каждом релизе: браузер видит новый воркер и ставит его.
 //    Кэши он не трогает — их имя выше. Руками не править.
-const VERSION = '2026-12-07.18';
+const VERSION = '2026-12-07.19';
 
 //  - Картинки (assets/img/*.webp) — отдельный кэш, который activate не стирает.
 //    Версии -640 кладутся сразу при установке, полные — при первом показе;
@@ -27,7 +27,9 @@ const IMG_CACHE = 'grammar-img-v1';
 const IMG_PRECACHE = [
   'scene-pharmacy', 'scene-football', 'scene-pool', 'scene-lake', 'scene-stables', 'scene-office',
   'scene-morning', 'scene-blackout', 'scene-fitness', 'scene-astana', 'scene-newyear', 'scene-client', 'scene-call', 'scene-alina-books', 'scene-august', 'scene-supermarket',
-  'cast-karolina', 'cast-son', 'cast-daughter', 'world-map'
+  'cast-karolina', 'cast-son', 'cast-daughter', 'world-map',
+  'mom-a1-tobe', 'mom-a1-havegot', 'mom-a1-articles', 'mom-a1-plurals', 'mom-a1-pronouns', 'mom-a1-demonstratives', 'mom-a1-thereis',
+  'mom-a1-prepositions', 'mom-a1-questionwords', 'mom-a1-imperatives', 'mom-a1-can', 'mom-a1-someany', 'mom-a1-pastbe'
 ].map((id) => './assets/img/' + id + '-640.webp');
 
 // Anything matched here is served network-first.
