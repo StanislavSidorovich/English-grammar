@@ -1,75 +1,296 @@
-# Карточки для Gemini — второй мир (героиня около 57, дети в Европе)
+# Карточки для Gemini — мир героини (дети в Европе)
 
-Тот же порядок и стиль, что в `gemini-cards.md` (мир Karolina). Канон:
-`design/world-mom/plan.md`, раздел 1. Пока только **лист героини**: без
-него сцены рисовать нельзя.
+Листы героев по реальным фото. Тот же порядок и стиль, что в
+`gemini-cards.md` (мир Karolina). Имён здесь нет, только роли: канон
+(`design/world-mom/plan.md`) переписывается. Мужа и партнёра в картинках
+этого мира нет.
 
-**Статус: ждёт фото.** Папки `images/mom/` нет, фото героини никто не
-видел. Карточка ниже — по словесному описанию из брифа, внешность
-(лицо, волосы, рост) **[предл.]**: результат будет «дженериком». Когда
-фото появятся в `images/mom/` (вне git, репозиторий публичный), внешность
-описывается по ним, промпт обновляется, к карточке добавляется строка
-«Приложить».
+## Как пользоваться
 
-Как пользоваться — как в `gemini-cards.md`: новый чат Gemini на карточку,
-блок целиком, результат — в `design/illustrations/out/` под именем из
-строки «Файл», старая версия — в `out/archive/`. Та же карточка для
-Antigravity — `antigravity/cast-mom/prompt.md`.
+1. **Новый чат Gemini на каждую карточку.**
+2. **Приложи файлы строго в порядке из строки «Приложить».** Образец стиля —
+   всегда **последним**, иначе Gemini копирует с него лицо.
+3. **Скопируй блок целиком** и отправь.
+4. **Результат** сохрани в `design/illustrations/out/` под именем из строки
+   «Файл», старую версию — в `out/archive/`.
+5. Что-то не так — фразы-поправки в конце, в том же чате.
+
+Фото обозначены метками (H1, S1, D1…). Какой это файл — в `photo-map.md`,
+рядом с самими фото в `images/` (вне git: не коммитить и не копировать).
+Образец стиля — `design/illustrations/out/old/cast-karolina-v1.jpg`
+(ниже просто «образец стиля»).
+
+**Дети.** В карточках 5 и 6 фото детей **не прикладываются**: внешность дана
+словами и обобщённо. Портретная точность не нужна, а фото ребёнка не уходит
+во внешний сервис.
+
+**Порядок:** 1 героиня (лицо и фигура) → 2 старший сын → 3 второй сын →
+4 дочь → 5 внучка → 6 внук → 7 гардероб героини → 8 общий лист семьи.
+Сначала добейся сходства в карточке 1: карточки 7 и 8 берут её результат.
+
+## Кто как выглядит (по фото)
+
+| Кто | Лицо и волосы | Фигура, рост | Одежда, детали |
+|---|---|---|---|
+| Героиня | овал, высокие скулы, тёмные изогнутые брови, карие глаза, широкая лукавая улыбка; прямые очень тёмные, почти чёрные каштановые волосы чуть ниже плеч | стройная, среднего телосложения; на голову ниже старшего сына | джинсы, футболки, тёмная кофта на молнии в мелкий рисунок, рубашка в мелкий горошек; крупные солнечные очки в тонкой золотистой оправе |
+| Старший сын | высокий лоб с залысинами, очень короткие тёмные волосы ёжиком, прямые густые брови, тёмные глаза, лёгкая щетина, смуглее остальных | крепкий, спортивный, высокий | тёмно-синее и чёрное: футболка, поло, водолазка, худи на молнии; без очков |
+| Второй сын | вытянутое лицо, взъерошенные каштановые волосы с чёлкой вверх и проседью, короткая борода и усы, светлые серо-зелёные глаза, светлая кожа | стройный; рост **[предл.]**: как у брата | свободная одежда тёплых цветов: оливковая льняная рубашка, горчичный свитер |
+| Дочь | округлый овал, мягкие щёки, тёмные глаза, густые брови; каре до плеч, сейчас довольно насыщенного синего цвета (на фото ещё каштановое и светло-голубое); колечко в носу | среднего телосложения, выше мамы примерно на полголовы | свободные тёмные футболки, цепочка, белые накладные наушники на шее |
+| Внучка, 10 лет | длинные тёмно-каштановые волосы: назад с заколкой или два низких хвостика, тонкие пряди у лица; карие глаза | тонкая, высокая для возраста: героине примерно до плеча или подбородка | светлая футболка, серые шорты до колен или светлые джинсы, кроссовки на липучках; блузка в леопардовый рисунок |
+| Внук, ~полгода | круглые щёки, серо-голубые глаза, мягкие светло-рыжеватые волосы | пухлый малыш, уже сидит с поддержкой и лежит на животе | мягкие комбинезоны приглушённых цветов |
+
+**Решить хозяину:**
+
+- **Чьи дети внуки** — в карточках не сказано: по фото это не видно.
 
 ---
 
-## Стиль курса (уже вставлен в карточку)
+## 1. CAST-HEROINE — лицо и фигура героини
 
-Тот же STYLE, что у Karolina, — картинки двух миров должны быть одним
-курсом. Изменена только последняя фраза про места: в этом мире кроме
-Алматы — Амстердам и Лиссабон (для листа героини не важно, фон чистый).
-
----
-
-## 1. CAST-MOM — лист героини
-
-- **Файл:** `cast-mom.png`, 3:2, альбомный.
-- **Приложить (Gemini):** пока ничего. После фото — 1–2 снимка из
-  `images/mom/` (лицо крупно и в полный рост).
-- **Кадр:** три фигуры одной женщины в ряд на чистом фоне — дома за
-  работой над проектом (анфас), в дорогу с чемоданом (три четверти),
-  вечер в театре (в профиль) — и портрет головы крупно в правом верхнем
-  углу.
+- **Файл:** `cast-mom.png`, 3:2.
+- **Приложить, в этом порядке:**
+  1. **H1** (анфас, с букетом);
+  2. **H2** (женщина **слева**);
+  3. **H3** (женщина **слева**, в очках);
+  4. образец стиля — **последним**.
+- **Запасное, если сходство или фигура не те:** **H4** (полный рост). Целиком
+  не отправлять: на нём ребёнок и чужие люди. Сначала обрежь до одной героини
+  (левая женщина в чёрно-белом платье), внучку, дочь, остальных людей и надписи
+  отрежь. Вставь перед образцом стиля и допиши в чат:
+  `The extra photo shows the same woman: use it for the face and body shape only, not the clothes.`
 
 ```
-STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. People have natural adult proportions, realistic body types, expressive but simple faces. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no prints or logos.
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. Natural adult proportions, realistic body types, expressive but simple faces. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no printed pictures, slogans or logos.
 
-Character reference sheet, aspect ratio 3:2 landscape, in the STYLE above.
+Character reference sheet, aspect ratio 3:2 landscape. A stylised illustrated character inspired by the woman in the first three photos: recognisable by type, not a photographic portrait.
+- Photo 1: the woman with the bouquet. Photo 2: use ONLY the woman on the LEFT. Photo 3: use ONLY the woman on the LEFT.
+- Do not copy backgrounds, flowers, sunglasses, T-shirt pictures or any other person from the photos.
+- The LAST attached image is a style reference only: take only the drawing style from it, not the face, not the hair, not the age, not the clothes.
 
-THE HEROINE — a woman of about 57 from Almaty, Kazakhstan; an energetic, confident grandmother who designs interiors for friends, drives her own car and flies alone to visit her grown-up children in Europe. She looks her age in a good way: lively, well-groomed, warm, a little ironic. Medium height, slightly soft natural figure, straight posture. Oval face, fine smile lines at the eyes, warm brown eyes, neat eyebrows, light natural make-up. Short-to-medium hair in a neat, softly layered cut, warm light-brown with a few natural silver strands. Small pearl stud earrings, a thin wristwatch, reading glasses on a cord or pushed up on her head.
+THE HEROINE — a mature woman in her fifties from Almaty: energetic, warm, ironic, well-groomed, clearly not young and not an old lady.
+- Face: oval, with high cheekbones; dark, finely arched eyebrows; warm brown eyes with fine smile lines; a straight nose with a rounded tip; a wide, slightly mischievous smile that lifts the cheeks, head often tilted a little.
+- Hair: straight, just below the shoulders, very dark brown, almost black (not light or medium chestnut, even if some photos look warmer in sunlight), parted slightly off-centre, sometimes tucked behind one ear.
+- Body: slim to medium, average height, relaxed straight posture.
+- A thin ring on one hand.
 
-On a plain warm off-white background with a soft floor shadow, no scenery, no names, no labels. From left to right, full body, the same woman three times:
-1. DESIGN WORK, front view: wide cream trousers, a soft sage-green cardigan over a white top, comfortable low shoes; she holds a fan of colour and fabric samples in one hand and a folded paper floor plan in the other.
-2. TRAVEL, three-quarter view: dark-blue jeans, a light lavender trench coat, white sneakers, a cross-body bag; she pulls a medium teal suitcase on wheels and holds a passport and a phone.
-3. THEATRE EVENING, side view: a simple raspberry midi dress, a light shawl over her shoulders, low heels, a small clutch; hair neatly styled.
-In the top-right corner: a large head-and-shoulders portrait of her, three-quarter view, warm confident smile.
-
-Keep this face, hair and body in every later image.
+On a plain warm off-white background with a soft floor shadow, no scenery, no names, no labels. The same woman, from left to right:
+1. FULL BODY, front view: blue jeans, a plain dark-navy top with tiny white dots, an open dark zip cardigan with a very small white flower pattern, comfortable flat shoes, one hand on her hip.
+2. FULL BODY, three-quarter view: the same clothes.
+3. FULL BODY, side view: the same clothes.
+On the right: two large head-and-shoulders portraits, one calm three-quarter view and one laughing front view.
 ```
 
 ---
 
-## На будущее (не делать сейчас)
+## 2. CAST-ELDER-SON — старший сын
 
-- **Семья сына** (сын около 30 [уточнить], невестка-голландка, внук 4
-  [предл.], рыжий терьер), **Аня**, **Артём**, **соседка Вера** — листы
-  после того, как хозяин ответит на вопросы 4–6 в `world-mom/plan.md`.
-- **Места:** квартира сына в два этажа с общим въездом для машин и
-  велосипедов; аэропорт и пересадка; театр в Алматы (без названия и
-  узнаваемого фасада); Лиссабон — холмы и трамвай без номеров.
-- **Машина героини:** небольшой кроссовер тёмно-вишнёвого цвета, без
-  значков и номеров [предл.].
-- Мужа и партнёра в картинках этого мира нет.
+- **Файл:** `cast-mom-elder-son.png`, 3:2.
+- **Приложить, в этом порядке:**
+  1. **S1** (анфас крупно);
+  2. **S2** (улыбка);
+  3. **B1** (мужчина **слева**);
+  4. образец стиля — **последним**.
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. Natural adult proportions, realistic body types, expressive but simple faces. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no printed pictures, slogans or logos.
+
+Character reference sheet, aspect ratio 3:2 landscape. A stylised illustrated character inspired by the man in the first three photos: recognisable by type, not a photographic portrait.
+- In photo 3 use ONLY the man on the LEFT.
+- Do not copy backgrounds, food, bags or any other person from the photos.
+- The LAST attached image is a style reference only: take only the drawing style from it, not the face, not the gender, not the clothes.
+
+ELDER SON — a man of about forty (40): calm, reliable, with a quiet dry humour.
+- Face: oval with a firm jaw and chin; high forehead with receding temples; thick, straight dark eyebrows; dark eyes; a straight nose; ears slightly noticeable; light stubble; a closed-mouth half-smile; warm olive skin.
+- Hair: very short dark hair, clipped at the sides, a little spiky on top.
+- Body: tall, sturdy and fit, broad shoulders, clearly taller than his mother.
+- No glasses.
+
+On a plain warm off-white background with a soft floor shadow, no scenery, no names, no labels. The same man, from left to right:
+1. FULL BODY, front view: a plain dark-navy T-shirt, dark jeans, white sneakers.
+2. FULL BODY, three-quarter view: a slate-blue turtleneck sweater, grey chinos.
+3. FULL BODY, side view: a navy zip hoodie, jeans, a backpack on one shoulder.
+In the top-right corner: a large head-and-shoulders portrait, three-quarter view, half-smile.
+```
+
+---
+
+## 3. CAST-SECOND-SON — второй сын
+
+- **Файл:** `cast-mom-second-son.png`, 3:2.
+- **Приложить, в этом порядке:**
+  1. **Y1** (свежее фото: борода, оливковая рубашка);
+  2. **B1** (мужчина **справа**,
+     там он моложе);
+  3. образец стиля — **последним**.
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. Natural adult proportions, realistic body types, expressive but simple faces. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no printed pictures, slogans or logos.
+
+Character reference sheet, aspect ratio 3:2 landscape. A stylised illustrated character inspired by the man in the first two photos: recognisable by type, not a photographic portrait.
+- Photo 1 is the main reference and shows his current age. In photo 2 use ONLY the man on the RIGHT; he is younger there.
+- Do not copy backgrounds, the wine glass, food or any other person from the photos.
+- The LAST attached image is a style reference only: take only the drawing style from it, not the face, not the gender, not the clothes.
+
+SECOND SON — a man in his early thirties (33): relaxed, thoughtful, with an ironic raised-eyebrow look.
+- Face: longish oval; straight dark-brown eyebrows, often slightly raised; light grey-green eyes; a straight nose; a short trimmed beard and moustache; fair skin.
+- Hair: medium-short, tousled, brushed up and to the side with volume in front, medium brown with a few silver-grey strands.
+- Body: slim to medium, about the same height as his elder brother, taller than his mother.
+- No glasses.
+
+On a plain warm off-white background with a soft floor shadow, no scenery, no names, no labels. The same man, from left to right:
+1. FULL BODY, front view: an olive-green linen camp-collar shirt, light beige trousers, loafers.
+2. FULL BODY, three-quarter view: a mustard-brown knit sweater, dark jeans, boots.
+3. FULL BODY, side view: a plain cream T-shirt, loose shorts, sandals.
+In the top-right corner: a large head-and-shoulders portrait, three-quarter view, one eyebrow slightly raised.
+```
+
+---
+
+## 4. CAST-DAUGHTER — дочь
+
+- **Файл:** `cast-mom-daughter.png`, 3:2.
+- **Приложить, в этом порядке:**
+  1. **H3** (девушка **справа**);
+  2. **D1** (волосы там светлее нынешних: цвет
+     задан словами);
+  3. образец стиля — **последним**.
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. Natural adult proportions, realistic body types, expressive but simple faces. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no printed pictures, slogans or logos.
+
+Character reference sheet, aspect ratio 3:2 landscape. A stylised illustrated character inspired by the young woman in the first two photos: recognisable by type, not a photographic portrait.
+- In photo 1 use ONLY the young woman on the RIGHT. Photo 2 shows the same person: use it for the face and the haircut. Ignore the hair colour in both photos: take it from the text below.
+- Do not copy backgrounds, objects, T-shirt lettering, headphone brand marks or any other person from the photos.
+- The LAST attached image is a style reference only: take only the drawing style from it, not the face, not the hair, not the clothes.
+
+DAUGHTER — a young woman of about eighteen: independent, creative, a bit shy and then suddenly cheerful.
+- Face: soft rounded oval with full cheeks; dark, fairly thick eyebrows; dark brown eyes; a rounded nose tip with a small thin nose ring; an open smile; fair skin.
+- Hair: a straight layered bob down to the shoulders, dyed a rich, clearly blue colour (a deep medium blue, not pale, not turquoise), loose parting, a long strand falling to one side of the face.
+- Body: slim to medium build, about half a head taller than her mother.
+
+On a plain warm off-white background with a soft floor shadow, no scenery, no names, no labels. The same young woman, from left to right:
+1. FULL BODY, front view: an oversized washed-grey T-shirt without any print, black wide trousers, chunky sneakers, a thin long chain, plain white over-ear headphones around her neck.
+2. FULL BODY, three-quarter view: a dark-navy sweatshirt, loose blue jeans, a canvas tote bag.
+3. FULL BODY, side view: a lavender raincoat, black jeans, boots, a backpack.
+In the top-right corner: a large head-and-shoulders portrait, three-quarter view, open smile.
+```
+
+**Если волосы вышли бледными или бирюзовыми:** `Make her hair a deeper, richer blue. Keep everything else.`
+
+---
+
+## 5. CAST-GRANDDAUGHTER — внучка
+
+- **Файл:** `cast-mom-granddaughter.png`, 3:2.
+- **Приложить:** только образец стиля. Фото не нужны.
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. Natural child proportions, expressive but simple face. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no printed pictures, slogans or logos.
+
+Character reference sheet, aspect ratio 3:2 landscape. The attached image is a style reference only: take only the drawing style from it, not the face, not the age, not the clothes.
+
+GRANDDAUGHTER — a girl of 10: lively, curious, a little cheeky. She must look 10, not younger and not a teenager.
+- Oval face, dark brown eyes, dark eyebrows, light olive skin, a small closed-mouth smile.
+- Long dark-brown hair, pulled back with one plain clip or tied in two low pigtails, thin loose strands around the face.
+- Slim, rather tall for her age.
+
+On a plain warm off-white background with a soft floor shadow, no scenery, no names, no labels. The same girl, from left to right:
+1. FULL BODY, front view: a plain white T-shirt, grey knee-length shorts, grey sneakers with straps.
+2. FULL BODY, three-quarter view: a leopard-pattern blouse with short ruffled sleeves, dark leggings.
+3. FULL BODY, side view: a teal jacket, a small backpack, hair in a ponytail.
+In the top-right corner: a large head-and-shoulders portrait, three-quarter view, making a victory sign.
+```
+
+---
+
+## 6. CAST-GRANDSON — внук
+
+- **Файл:** `cast-mom-grandson.png`, 3:2.
+- **Приложить:** только образец стиля. Фото не нужны.
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. Natural baby proportions, expressive but simple face. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no printed pictures, slogans or logos.
+
+Character reference sheet, aspect ratio 3:2 landscape. The attached image is a style reference only: take only the drawing style from it, not the face and not the layout of adults.
+
+GRANDSON — a baby of about six months: calm, attentive, curious. He must look six months old, not a toddler: he cannot stand or walk.
+- Round face with chubby cheeks, big grey-blue eyes, fair skin, a small open mouth.
+- Fine, soft, light strawberry-blond hair, very short.
+- Chubby little arms and hands.
+
+On a plain warm off-white background with soft shadows, no scenery, no names, no labels. The same baby:
+1. LYING ON HIS TUMMY, head up: a grey-blue sweatshirt and sage-green soft trousers.
+2. SITTING, held under the arms by an adult's hands only: a dusty-blue romper with a tiny pattern.
+3. SLEEPING on his back: a soft cream sleepsuit.
+In the top-right corner: a large head-and-shoulders portrait, looking at the viewer.
+```
+
+---
+
+## 7. CAST-HEROINE-WARDROBE — одежда героини для сцен
+
+- **Файл:** `cast-mom-wardrobe.png`, 3:2.
+- **Приложить, в этом порядке:**
+  1. `out/cast-mom.png` (принятый результат карточки 1);
+  2. образец стиля — **последним**.
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. Natural adult proportions. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no printed pictures, slogans or logos.
+
+Wardrobe sheet, aspect ratio 3:2 landscape, of the woman on the FIRST attached image (THE HEROINE). Keep her face, age, hair, body and height exactly as there. The LAST attached image is a style reference only: take only the drawing style from it, not the face and not the clothes.
+
+On a plain warm off-white background with a soft floor shadow, no scenery, no names, no labels. The same woman five times, full body, from left to right:
+1. ALMATY, EVERYDAY AND DESIGN WORK: blue jeans, a white T-shirt, a long sage-green cardigan, white sneakers, a roomy shoulder bag; she holds a fan of fabric and colour samples and a rolled floor plan.
+2. ALMATY, WINTER: a warm amber puffer coat, a lavender knit scarf, dark trousers, winter ankle boots, car keys in her hand.
+3. TRAVEL: comfortable dark jeans, a sky-blue plain T-shirt, a light lavender trench coat, white sneakers, a cross-body bag, large sunglasses with a thin gold frame pushed up on her head, a medium teal suitcase on wheels, a phone in her hand.
+4. CONCERT: a simple raspberry midi dress with long sleeves, a light shawl, low heels, small earrings, a small clutch, hair neatly styled and smooth.
+5. SUMMER / FAMILY EVENT: a loose midi dress with a large black-and-white botanical pattern and short puffed sleeves, flat strappy sandals, a small bag on a shoulder strap.
+```
+
+---
+
+## 8. CAST-FAMILY — общий лист семьи
+
+- **Файл:** `cast-mom-family.png`, 3:2.
+- **Приложить, в этом порядке** (только принятые рисунки, без фото):
+  1. `out/cast-mom.png`;
+  2. `out/cast-mom-elder-son.png`;
+  3. `out/cast-mom-second-son.png`;
+  4. `out/cast-mom-daughter.png`;
+  5. `out/cast-mom-granddaughter.png`;
+  6. `out/cast-mom-grandson.png`;
+  7. образец стиля — **последним**.
+
+Если чат не берёт 7 файлов: сначала взрослые (1–4 и образец), потом в том же
+чате `Now add the girl and the baby from these two images` с файлами 5 и 6.
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours, no pure black backgrounds. Natural adult and child proportions, expressive but simple faces. NO text of any kind: no letters, words, numbers, logos, brand marks or signs; clothes have no printed pictures, slogans or logos.
+
+Family line-up sheet, aspect ratio 3:2 landscape. The first six attached images are the character sheets of: 1 the heroine, 2 her elder son, 3 her second son, 4 her daughter, 5 her granddaughter (10), 6 her baby grandson (6 months). Keep every face, hairstyle and body exactly as on those sheets. The LAST attached image is a style reference only: take only the drawing style from it; the woman on it is NOT part of this family and must not appear.
+
+Exactly six people, full body, standing in one row, relaxed and warm, everyday clothes from their sheets. From left to right: elder son, second son, daughter, THE HEROINE in the centre-right holding the baby in her arms, granddaughter beside her.
+Relative height: the elder son and the second son are the tallest and about equal; the heroine is a head shorter than the sons; the daughter is about half a head TALLER than the heroine and still a little shorter than the sons; the granddaughter reaches between the heroine's shoulder and chin; the baby is a small six-month-old.
+No other adults, no husband or partner for anyone. Plain warm off-white background with a soft floor shadow, no scenery, no names, no labels.
+```
+
+---
 
 ## Поправки (в том же чате)
 
-- **Слишком молодо/старо:** `She is about 57. Adjust the age, keep everything else.`
+- **Лицо не похоже:** `Make the face closer to the attached photos: same face shape, eyebrows, eyes and hair. Keep the style, clothes and layout.`
+- **Скопировано лицо с образца стиля:** `Take only the drawing style from the last image, not the face. Use the face from the photos.`
+- **Волосы героини светлые:** `Make her hair much darker: very dark brown, almost black. Keep everything else.`
+- **Героиня слишком молодая:** `She is a mature woman in her fifties: fine lines around the eyes and mouth, a slightly softer jawline. Keep everything else.`
+- **Героиня «бабушка из сказки»:** `She is an active, modern woman, not an old lady: straight posture, modern clothes. Keep the face.`
 - **Стиль уплыл** (фото, 3D, аниме): `Redraw in the flat storybook illustration style described above. Keep the content.`
-- **Появился текст или логотип:** `Remove all text, letters, numbers, logos and prints. Keep everything else the same.`
-- **«Бабушка из сказки»** (платок, сутулость, трость): `She is an active, modern woman of 57, not an old lady: straight posture, modern clothes, confident. Keep the face.`
-- **После фото — лицо не похоже:** `Make her face closer to the attached photos: same face shape, eyes and hair. Keep the style, clothes and layout.`
+- **Текст или логотип:** `Remove all text, letters, numbers, logos and prints. Keep everything else the same.`
+- **Скопирован фон фото:** `Plain warm off-white background only, no room, no street, no furniture.`
+- **Общий лист: рост перепутан:** `Fix the relative heights as described. Keep all faces and clothes.`
+
+## На будущее (сделать после канона)
+
+Места (квартиры, города, аэропорт, концертный зал или театр без названия и
+узнаваемого фасада), машина героини, люди вне семьи. Старая карточка
+`antigravity/cast-mom/prompt.md` написана по словесному описанию и
+**устарела**: не использовать.
