@@ -1,0 +1,63 @@
+{
+ "images": [
+  {
+   "id": "scene-morning",
+   "screen": "a1-imperatives",
+   "anchor": "Текст 1 · Из жизни",
+   "alt": "Morning at home: Rafael and Alina have breakfast at a wooden table while Karolina, in a green jacket with a cup, gives instructions; a cat on the sofa and a dog in the yard"
+  },
+  {
+   "id": "scene-blackout",
+   "screen": "past-continuous",
+   "anchor": "Текст 1 · Из жизни",
+   "alt": "A dark kitchen lit by candles: Alina and Rafael laugh at the table while Karolina looks for something in a drawer with a flashlight"
+  },
+  {
+   "id": "scene-astana",
+   "screen": "future-continuous",
+   "anchor": "Текст 1 · Из жизни",
+   "alt": "At a conference in Astana, Karolina checks her laptop at the company booth while two colleagues set up panels and unpack a box; city towers behind the glass"
+  },
+  {
+   "id": "scene-newyear",
+   "screen": "future-continuous",
+   "anchor": "Текст 2 · Культура — новогодняя ночь",
+   "alt": "Karolina, Rafael and Alina watch fireworks from the snowy yard; Alina holds a sparkler and the dog sits by the kennel"
+  },
+  {
+   "id": "scene-alina-books",
+   "screen": "a1-questionwords",
+   "anchor": "Текст 1 · Из жизни",
+   "alt": "Alina packs a pile of textbooks into a bag at the dining table; Karolina stands by the kitchen with a cup, and a cat lies on the sofa"
+  },
+  {
+   "id": "scene-august",
+   "screen": "past-simple",
+   "anchor": "Текст 1 · Из жизни",
+   "alt": "A summer evening by a mountain lake: Karolina cooks over a campfire, Rafael points at the stars and Alina takes a photo; a tent and a car behind them"
+  },
+  {
+   "id": "scene-supermarket",
+   "screen": "a1-plurals",
+   "anchor": "Текст 3 · Диалог — в супермаркете",
+   "alt": "In a supermarket, Karolina with a trolley holds two tomatoes and Alina fills a paper bag at the vegetable stand"
+  }
+ ],
+ "inScript": [
+  {
+   "id": "scene-fitness",
+   "where": "Talk TK3, ролевая игра 1 (TK_FIG)",
+   "alt": "Karolina and her friend Zarina hold a side plank on mats in a bright gym; autumn poplars and mountains in the windows"
+  },
+  {
+   "id": "scene-client",
+   "where": "Speaking client, карточка сцены (SP_FIG)",
+   "alt": "Karolina shows a chart and a white box to a buyer in glasses across a meeting table; snowy roofs and mountains outside"
+  },
+  {
+   "id": "scene-call",
+   "where": "Speaking call, карточка сцены (SP_FIG)",
+   "alt": "A split picture of a phone call: Karolina at her office desk on the left, an assistant with a headset writing a note on the right"
+  }
+ ]
+}

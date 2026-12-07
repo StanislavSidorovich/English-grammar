@@ -17,7 +17,7 @@ const CACHE_NAME = 'grammar-a1-b2-v5';
 //  - VERSION — штамп релиза (tools/stamp-version.js). Нужен, чтобы sw.js
 //    менялся при каждом релизе: браузер видит новый воркер и ставит его.
 //    Кэши он не трогает — их имя выше. Руками не править.
-const VERSION = '2026-12-07.10';
+const VERSION = '2026-12-07.11';
 
 //  - Картинки (assets/img/*.webp) — отдельный кэш, который activate не стирает.
 //    Версии -640 кладутся сразу при установке, полные — при первом показе;
@@ -26,6 +26,7 @@ const VERSION = '2026-12-07.10';
 const IMG_CACHE = 'grammar-img-v1';
 const IMG_PRECACHE = [
   'scene-pharmacy', 'scene-football', 'scene-pool', 'scene-lake', 'scene-stables', 'scene-office',
+  'scene-morning', 'scene-blackout', 'scene-fitness', 'scene-astana', 'scene-newyear', 'scene-client', 'scene-call', 'scene-alina-books', 'scene-august', 'scene-supermarket',
   'cast-karolina', 'cast-son', 'cast-daughter', 'world-map'
 ].map((id) => './assets/img/' + id + '-640.webp');
 
