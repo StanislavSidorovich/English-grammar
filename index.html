@@ -594,6 +594,35 @@
   .world-card b{display:block; font-family:var(--font-en); font-weight:800; font-size:0.95rem;}
   .world-card small{display:block; font-size:0.8rem; color:var(--muted); line-height:1.4;}
   .world-lead{margin:0 0 16px;}
+  /* «Читать историю»: вход и экран */
+  .story-card{display:flex; align-items:center; gap:14px; width:100%; max-width:420px; margin:10px auto 0; padding:12px 16px; min-height:56px;
+    background:var(--card); color:var(--ink); border:1.5px solid var(--line); border-radius:var(--r-lg); cursor:pointer; text-align:left; font-family:var(--font-ru);}
+  .story-card .ic{width:26px; height:26px; flex:none; color:var(--accent-ink);}
+  .story-card b{display:block; font-size:0.95rem;}
+  .story-card small{display:block; font-size:0.8rem; color:var(--muted); line-height:1.4;}
+  #screen-world .story-card{width:calc(100% - 32px); max-width:640px; margin-top:12px;}
+  .story-resume{margin:0 0 14px;}
+  .story-resume[hidden]{display:none;}
+  .story-chapter{border-top:1px solid var(--line); padding:0;}
+  .story-chapter summary, .story-chapter.soon{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:12px 0; min-height:44px;}
+  .story-chapter summary{cursor:pointer; list-style:none;}
+  .story-chapter summary::-webkit-details-marker{display:none;}
+  .story-chapter summary small::after{content:" ▾";}
+  .story-chapter[open] summary small::after{content:" ▴";}
+  .story-chapter small{font-size:0.8rem; color:var(--muted); white-space:nowrap;}
+  .story-chapter.soon{color:var(--muted);}
+  .story-chapter ol{margin:0 0 10px; padding:0; list-style:none; counter-reset:story;}
+  .story-chapter li button{display:flex; gap:10px; width:100%; min-height:44px; align-items:center; background:none; border:0; padding:4px 0; color:var(--ink); font:inherit; font-size:0.9rem; text-align:left; cursor:pointer;}
+  .story-chapter li button i{font-style:normal; min-width:1.6em; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .story-pane .tap-hint{margin:14px 0 0;}
+  .story-part{margin-top:30px; padding-top:20px; border-top:2px solid var(--line); scroll-margin-top:8px;}
+  .story-title{margin:0 0 12px; font-size:1.2rem; line-height:1.35;}
+  .story-pane .mini-text .storytext{font-size:1.05rem; line-height:1.7;}
+  .story-pane .dline{font-size:1rem; line-height:1.65;}
+  .story-pane .reading-block .text-label{margin-top:18px;}
+  .story-gram{display:block; width:100%; min-height:44px; margin-top:8px; padding:8px 0; background:none; border:0; font-family:var(--font-ru); font-size:0.84rem; color:var(--muted); text-align:left; cursor:pointer;}
+  .story-gram span{color:var(--accent-ink); font-weight:700;}
+  .story-end{margin:30px 0 0; padding-bottom:56px; text-align:center; color:var(--muted); font-size:0.9rem;}
   .cast-list{list-style:none; margin:0 0 20px; padding:0;}
   .cast-list li{padding:9px 0; border-top:1px solid var(--line); line-height:1.45;}
   .cast-list li:first-child{border-top:none;}
@@ -1168,8 +1197,9 @@
        Список тем — в левой панели (K2). */
     .today-wrap{display:block;}
     #home.home-today .hero{display:flex; flex-direction:column; align-items:stretch; gap:0; text-align:left;}
-    #home.home-today .hero-main > :not(.today-wrap):not(.about-link):not(.world-card){display:none;}
+    #home.home-today .hero-main > :not(.today-wrap):not(.about-link):not(.world-card):not(.story-card){display:none;}
     #home.home-today .world-card{align-self:flex-start; margin:14px 0 0;}
+    #home.home-today .story-card{align-self:flex-start; margin:10px 0 0;}
     #home.home-today .about-link{align-self:flex-start; margin:16px 0 0;}
     #home.home-today .hero-side{margin-top:16px;}
     #home.home-today .hero-side .continue-block, #home.home-today .hero-side .review-block{display:none !important;}
@@ -1224,7 +1254,7 @@
     #home > main{display:none;}
     #home .hero{padding-bottom:48px;}
     #home .hero-start{display:inline-flex; margin:16px 16px 0 0; text-decoration:none;}
-    #home .world-card{margin-left:0;}
+    #home .world-card, #home .story-card{margin-left:0;}
     #home.home-today .hero-start{display:none;}
 
     /* ---------- левая панель ---------- */
@@ -1458,6 +1488,10 @@
   </button>
   <button type="button" class="world-card" data-open="world" data-world="travel">
     <span><b>{{hero}}'s world</b><small>Мир {{hero.р}}: дом в Алматы, дети в Европе →</small></span>
+  </button>
+  <button type="button" class="story-card" data-open="story">
+    <svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>
+    <span><b>Читать историю</b><small>Жизнь {{hero.р}} подряд, без&nbsp;грамматики&nbsp;→</small></span>
   </button>
   <button type="button" class="about-link world-switch" data-foot="world">Сменить мир (сейчас: <b class="world-name en"></b>)</button>
  </div>
@@ -1978,6 +2012,10 @@
   </div>
   <div class="topic-subtitle" data-world="karolina">Мир {{hero.р}}: одни и те же люди и места в Алматы.</div>
   <div class="topic-subtitle" data-world="travel">Мир {{hero.р}}: дом в Алматы, дети в Европе.</div>
+  <button type="button" class="story-card" data-open="story">
+    <svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>
+    <span><b>Читать историю</b><small>Жизнь {{hero.р}} подряд, без&nbsp;грамматики&nbsp;→</small></span>
+  </button>
   <div class="pane active" data-world="travel">
     <div class="reading-block">
       <div class="text-label">The family · семья</div>
@@ -2188,6 +2226,16 @@
 <!-- ============ SPEAKING ============
      Экран без data-tense: сцены рисуются кодом из SP_SCENES, а не лежат
      в разметке, поэтому к счётчику тем курса и к квизам он не относится. -->
+<div class="screen topic-screen a1" id="screen-story">
+  <div class="topic-topbar"><button type="button" class="back-btn" data-back>← Все темы</button></div>
+  <div class="topic-header">
+    <span class="marker" style="background:var(--a1)"></span>
+    <h2>Читать историю</h2>
+  </div>
+  <div class="topic-subtitle">Жизнь {{hero.р}} подряд, без грамматики.</div>
+  <div class="pane story-pane" id="storyBody"></div>
+</div>
+
 <div class="screen topic-screen" id="screen-speaking" style="--tint-color:var(--adv)">
   <div class="topic-topbar"><button type="button" class="back-btn" data-back>← Все темы</button></div>
   <div class="topic-header">
@@ -8076,6 +8124,7 @@
     karolina: {
       title: "Karolina's world", who: "Каролина, 39 лет, Алматы: работа в фармкомпании, дочь и сын-школьники, кошка, собака и горы.",
       heroKey: "egHeroV1",
+      story: {ready:["a1"], titles:{a1:"Кто я", a2:"Конференция и дом", b1:"Чего я хочу", b2:"Решение"}},
       hero: {en:"Karolina", ru:ruForms("Каролина Каролины Каролине Каролину Каролиной Каролине"), surname:"Sokolova", surnameRu:"Соколова"},
       cast: {
         daughter:{en:"Alina", ru:ruForms("Алина Алины Алине Алину Алиной Алине")},
@@ -8086,6 +8135,7 @@
     travel: {
       title: "Four countries", who: "Героиня живёт в Алматы, дети учатся и работают в Европе: перелёты, визы, внуки и свой дизайн интерьеров.",
       heroKey: "egHeroV1.travel",
+      story: {ready:["a1"], titles:{a1:"Два билета", a2:"Звонок в дверь", b1:"Письмо из Лиссабона", b2:"Четыре страны, два чемодана"}},
       hero: null,   // имени по умолчанию нет: вводит ученица (или приходит в семейной ссылке)
       // публичные условные имена (plan.md §7); семейная версия заменяет их из #cast=
       cast: {
@@ -9726,6 +9776,132 @@
     if(placeSel >= 0) document.getElementById("worldPanel").scrollIntoView({block:"nearest"});
   });
 
+  /* ---------- Читать историю ----------
+     Своих текстов у экрана нет: часть = блоки «Тексты» темы до «Бонуса»
+     (уже только своего мира и с подставленными именами), поэтому правки в
+     темах попадают в историю сами. Объяснения грамматики не берём. */
+  var STORY_KEY = "egStoryV1." + WORLD;
+  var storyScreen = document.getElementById("screen-story");
+  var storyParts = [], storyBuilt = false, storyY = 0;
+
+  function storyPart(id){
+    var pane = document.querySelector("#screen-" + id + " .pane-texts");
+    var blocks = [], el = pane && pane.firstElementChild, title = "", fig = null;
+    for(; el && !el.classList.contains("bonus-head"); el = el.nextElementSibling){
+      if(el.classList.contains("reading-block") && !el.classList.contains("world-soon-block")) blocks.push(el.cloneNode(true));
+    }
+    if(!blocks.length) return null;
+    blocks.forEach(function(b){
+      b.querySelectorAll(".why-note").forEach(function(n){ n.remove(); });
+      b.querySelectorAll(".show-translation").forEach(function(n){ n.classList.remove("show-translation"); });
+      b.querySelectorAll(".btn-translate").forEach(function(n){ n.textContent = "Показать перевод"; });
+      b.querySelectorAll(".tap-word.active").forEach(function(n){ n.classList.remove("active"); });
+      var f = b.querySelector("figure.scene-img");
+      if(f && !fig){ fig = f; f.remove(); }
+      var label = b.querySelector(".text-label");
+      if(!label) return;
+      if(b.querySelector(".dialogue")){
+        // «Текст 3 · Диалог — в кофейне»: место диалога становится названием части
+        title = label.textContent.replace(/^.*?Диалог\s*—\s*/, "");
+        label.textContent = "Диалог";
+      } else label.remove();
+    });
+    var r = rowInfo(id);
+    title = title ? title.charAt(0).toUpperCase() + title.slice(1) : r.title;
+    return {id:id, title:title, topic:(r.num + " " + r.title).trim(), figure:fig, blocks:blocks};
+  }
+
+  function buildStory(){
+    if(storyBuilt) return;
+    storyBuilt = true;
+    var body = document.getElementById("storyBody"), toc = "";
+    var chapters = LEVEL_DEFS.map(function(lvl){
+      var parts = [];
+      if(W.story.ready.indexOf(lvl.id) !== -1){
+        lvl.groups.forEach(function(key){
+          blockTopics(key).forEach(function(id){
+            var p = storyPart(id);
+            if(p) parts.push(p);
+          });
+        });
+      }
+      return {name: lvl.label + " «" + W.story.titles[lvl.id] + "»", parts: parts};
+    });
+    chapters.forEach(function(ch){
+      if(!ch.parts.length){
+        toc += '<div class="story-chapter soon"><b>' + spEsc(ch.name) + '</b><small>скоро</small></div>';
+        return;
+      }
+      var n = ch.parts.length;
+      toc += '<details class="story-chapter"><summary><b>' + spEsc(ch.name) + '</b><small>' + n + " " + plural(n, "часть", "части", "частей") + '</small></summary><ol>' +
+        ch.parts.map(function(p, i){
+          return '<li><button type="button" data-story-go="' + p.id + '"><i>' + (i + 1) + '</i>' + spEsc(p.title) + '</button></li>';
+        }).join("") + '</ol></details>';
+    });
+    body.innerHTML = '<button type="button" class="pane-next-btn story-resume" hidden></button>' +
+      '<nav aria-label="Главы">' + toc + '</nav>' +
+      '<p class="tap-hint">' + svgIcon("lightbulb") + ' Нажми на любое слово в тексте — появится перевод</p>';
+    chapters.forEach(function(ch){
+      ch.parts.forEach(function(p, i){
+        var sec = document.createElement("section");
+        sec.className = "story-part";
+        sec.dataset.part = p.id;
+        sec.innerHTML = '<div class="text-label">' + spEsc(ch.name) + ' · часть ' + (i + 1) + ' из ' + ch.parts.length + '</div>' +
+          '<h3 class="story-title">' + spEsc(p.title) + '</h3>';
+        if(p.figure) sec.appendChild(p.figure);
+        p.blocks.forEach(function(b){ sec.appendChild(b); });
+        sec.insertAdjacentHTML("beforeend", '<button type="button" class="story-gram" data-topic-link="' + p.id + '">Грамматика этой части: <span>' + spEsc(p.topic) + ' →</span></button>' +
+          (ch.parts[i + 1] ? '<button type="button" class="pane-next-btn" data-story-go="' + ch.parts[i + 1].id + '">Следующая часть <span class="pane-next-arrow">→</span></button>' : ""));
+        body.appendChild(sec);
+        storyParts.push({id:p.id, title:p.title, num:i + 1, el:sec});
+      });
+      if(ch.parts.length) body.insertAdjacentHTML("beforeend", '<p class="story-end">Конец главы ' + spEsc(ch.name) + '. Продолжение скоро.</p>');
+    });
+  }
+
+  function renderStory(){
+    buildStory();
+    var saved = lsGet(STORY_KEY), btn = storyScreen.querySelector(".story-resume");
+    var part = storyParts.filter(function(p){ return p.id === saved; })[0];
+    btn.hidden = !part || part === storyParts[0];
+    if(!btn.hidden){
+      btn.dataset.storyGo = part.id;
+      btn.textContent = "Продолжить с части " + part.num + ": " + part.title + " →";
+    }
+    storyScreen.querySelectorAll("details").forEach(function(d){ d.open = false; });
+  }
+
+  function storyGo(id){
+    var part = storyParts.filter(function(p){ return p.id === id; })[0];
+    if(!part) return;
+    storyScreen.querySelectorAll("details").forEach(function(d){ d.open = false; });
+    part.el.scrollIntoView({block:"start", behavior:"instant"});
+    lsSet(STORY_KEY, id);
+  }
+
+  storyScreen.addEventListener("click", function(e){
+    var t = e.target.closest(".btn-translate");
+    if(t){
+      var shown = t.closest(".mini-text").classList.toggle("show-translation");
+      t.textContent = shown ? "Скрыть перевод" : "Показать перевод";
+      return;
+    }
+    var go = e.target.closest("[data-story-go]");
+    if(go){ storyGo(go.dataset.storyGo); return; }
+    var link = e.target.closest("[data-topic-link]");
+    if(link){ storyY = window.scrollY; lsSet(STORY_KEY, link.dataset.topicLink); goTopic(link.dataset.topicLink); }
+  });
+
+  // место чтения — последняя часть, чей верх поднялся выше 40% экрана
+  window.addEventListener("scroll", function(){
+    if(!storyScreen.classList.contains("active")) return;
+    storyY = window.scrollY;
+    if(!storyY) return;
+    var line = window.innerHeight * 0.4, cur = null;
+    for(var i = 0; i < storyParts.length && storyParts[i].el.getBoundingClientRect().top <= line; i++) cur = storyParts[i];
+    if(cur && cur.id !== lsGet(STORY_KEY)) lsSet(STORY_KEY, cur.id);
+  }, {passive:true});
+
   function openTopic(id){
     if(id === "test-diagnostic"){
       var gateOK = false;
@@ -9743,13 +9919,15 @@
     if(id === "speaking"){ spOpen(); }
     if(id === "talk"){ tkShow(null); }
     if(id === "world"){ renderWorld(); }
+    if(id === "story"){ renderStory(); }
     el.querySelectorAll(".subnav-btn").forEach(function(b){ b.classList.toggle("active", b.dataset.pane==="rule"); });
     var hasSubnav = el.querySelectorAll(".subnav-btn").length > 0;
     el.querySelectorAll(".pane").forEach(function(p){
       p.classList.toggle("active", hasSubnav ? p.classList.contains("pane-rule") : true);
     });
-    if(id !== "world"){ try{ localStorage.setItem(LAST_TOPIC_KEY, id); }catch(e){} }
-    window.scrollTo(0,0);
+    if(id !== "world" && id !== "story"){ try{ localStorage.setItem(LAST_TOPIC_KEY, id); }catch(e){} }
+    if(id === "story") window.scrollTo({top:0, behavior:"instant"});
+    else window.scrollTo(0,0);
     updateFloatBack();
     updateShell();
   }
@@ -9833,7 +10011,9 @@
       var el = document.getElementById("screen-" + view.id);
       if(el){
         // Уже открытую тему не переоткрываем — иначе перетасуется пул теста.
+        var backY = view.id === "story" && !el.classList.contains("active") ? storyY : 0;
         if(!el.classList.contains("active")) openTopic(view.id);
+        if(backY) window.scrollTo({top:backY, behavior:"instant"});
         if(view.id === "talk") tkShow(view.unit || null);
         if(el.querySelector(".subnav-btn")) switchPane(el, view.pane || "rule");
         return;
@@ -12187,6 +12367,7 @@
       '<button type="button" class="side-ibtn" data-side="toggle"></button></div>' +
       '<div class="side-scroll"><button type="button" class="side-home" data-side="home" title="Сегодня">' + svgIcon("flag") + '<span class="slbl">Сегодня</span></button>' +
       '<button type="button" class="stool" data-nav="world" title="' + heroText("{{hero}}’s world") + '">' + svgIcon("map") + '<span class="slbl">' + heroText("{{hero}}’s world") + '</span></button>' +
+      '<button type="button" class="stool" data-nav="story" title="Читать историю">' + svgIcon("book") + '<span class="slbl">Читать историю</span></button>' +
       '<button type="button" class="stool" data-foot="world" title="Сменить мир">' + svgIcon("compass") + '<span class="slbl">Сменить мир</span></button>' +
       '<div class="side-sec" id="sideTotal"></div>';
     LEVEL_DEFS.forEach(function(lvl){
@@ -12514,7 +12695,7 @@
 
 <script>
 /* Версию пишет tools/stamp-version.js — руками не править. */
-var APP_VERSION = "2026-12-08.3";
+var APP_VERSION = "2026-12-08.6";
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
