@@ -1195,7 +1195,10 @@
 
     /* «Сегодня»: у кого есть прогресс, вместо вводной шапки — план занятия.
        Список тем — в левой панели (K2). */
-    .today-wrap{display:block;}
+    .today-wrap{display:block; border-radius:var(--radius);}
+    .today-wrap.flash{animation:today-flash .7s ease-out;}
+    @keyframes today-flash{from{box-shadow:0 0 0 8px var(--accent-tint); background:var(--accent-tint);} to{box-shadow:0 0 0 8px transparent; background:transparent;}}
+    @media (prefers-reduced-motion:reduce){.today-wrap.flash{animation:none;}}
     #home.home-today .hero{display:flex; flex-direction:column; align-items:stretch; gap:0; text-align:left;}
     #home.home-today .hero-main > :not(.today-wrap):not(.about-link):not(.world-card):not(.story-card){display:none;}
     #home.home-today .world-card{align-self:flex-start; margin:14px 0 0;}
@@ -1341,6 +1344,18 @@
     body.has-update{padding-bottom:72px;}
   }
 
+  /* ---------- ширина панели мышью: только ноутбук, на тач-экранах не меняется ---------- */
+  .side-grip{display:none;}
+  @media (min-width:1024px) and (hover:hover) and (pointer:fine){
+    body:not(.side-min){--side-w:min(var(--side-user, 272px), 40vw);}
+    .side-grip{display:block; position:absolute; top:0; bottom:0; right:-4px; width:9px; cursor:col-resize; touch-action:none; z-index:1;}
+    .side-grip::after{content:""; position:absolute; top:0; bottom:0; left:3px; width:3px; background:transparent; transition:background .15s;}
+    .side-grip:hover::after, .side-grip:focus-visible::after, body.side-resizing .side-grip::after{background:var(--accent-ink);}
+    .side-grip:focus{outline:none;}
+    .side-min .side-grip{display:none;}
+    body.side-resizing{cursor:col-resize; user-select:none; -webkit-user-select:none;}
+  }
+
   /* ---------- ПЛАНШЕТ ГОРИЗОНТАЛЬНО (840–1023; MatePad 10.4 — 860×439) ----------
      Тот же каркас в две колонки: узкий список тем и урок. Высоты мало, поэтому
      шапки ниже, а подвал панели прокручивается вместе со списком (placeFoot).
@@ -1413,6 +1428,25 @@
 </head>
 <body>
 <script>
+/* Страховка старта: курс не запустился (ошибка, оборванная загрузка, старый
+   браузер) — вместо пустого экрана сообщение и кнопка. Кнопка стирает только
+   кэш и воркер; прогресс и имена в localStorage не трогает. */
+document.addEventListener("DOMContentLoaded", function(){
+  if(window.egBooted) return;
+  var box = document.createElement("div");
+  box.id = "bootFail"; box.setAttribute("role", "alert");
+  box.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:999;overflow:auto;padding:40px 24px;text-align:center;background:#fff;color:#1c2430;font:18px/1.5 sans-serif";
+  box.innerHTML = '<p style="font-size:22px;font-weight:700">Курс не открылся</p><p>Прогресс сохранён. Проверьте интернет и нажмите кнопку.</p>' +
+    '<button type="button" style="font:700 18px sans-serif;padding:14px 22px;border:0;border-radius:10px;background:#1c2430;color:#fff">Сбросить кэш и перезагрузить</button>';
+  document.body.appendChild(box);
+  box.querySelector("button").onclick = function(){
+    var jobs = [];
+    try{ jobs.push(caches.keys().then(function(keys){ return Promise.all(keys.filter(function(k){ return k.indexOf("grammar-") === 0; }).map(function(k){ return caches.delete(k); })); })); }catch(e){}
+    try{ jobs.push(navigator.serviceWorker.getRegistration().then(function(r){ return r && r.unregister(); })); }catch(e){}
+    var done = function(){ location.reload(); };
+    Promise.all(jobs).then(done, done);
+  };
+});
 (function(){
   try{
     document.body.classList.add("hero-pending");   // пока в разметке токены имени
@@ -8734,11 +8768,15 @@
     var a = n % 10, b = n % 100;
     return a === 1 && b !== 11 ? one : (a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many);
   }
+  // Щёлкнули «Сегодня» в панели — план нужен и тому, у кого прогресса ещё нет.
+  var todayAsked = false, LAST_LESSON_KEY = "egLastLessonV1";
   function renderToday(){
     var wrap = document.getElementById("todayWrap"), home = document.getElementById("home");
     if(!wrap || !home) return;
     var p = loadProgress(), order = homeOrder(), last = null;
     try{ last = localStorage.getItem(LAST_TOPIC_KEY); }catch(e){}
+    // последним открывали Speaking, Talk или тест — план всё равно ведёт от последней темы
+    if(order.indexOf(last) === -1) last = lsGet(LAST_LESSON_KEY);
     if(order.indexOf(last) === -1) last = null;
     var touched = order.filter(function(id){ return p[id]; });
     if(!last && touched.length) last = touched[touched.length - 1];
@@ -8748,6 +8786,7 @@
       if(!isDone(p[last])) t = last;
       else t = order.slice(order.indexOf(last) + 1).concat(order).filter(function(id){ return !isDone(p[id]); })[0] || null;
     }
+    if(!t && todayAsked) t = order.filter(function(id){ return !isDone(p[id]); })[0] || null;
     home.classList.toggle("home-today", !!t);
     if(!t){ wrap.innerHTML = ""; return; }
     var r = rowInfo(t), v = p[t];
@@ -8789,9 +8828,9 @@
     }
     var day = new Date().toLocaleDateString("ru-RU", {weekday:"long"});
     wrap.innerHTML = '<div class="today-eyebrow">Сегодня · ' + day + '</div>' +
-      '<h1>Продолжим с <span class="en">' + r.num + ' ' + spEsc(r.title) + '</span></h1>' +
+      '<h1>' + (last ? "Продолжим" : "Начнём") + ' с <span class="en">' + r.num + ' ' + spEsc(r.title) + '</span></h1>' +
       '<p class="today-sub">Занятие на 20–30 минут: повторить слабое → одна тема → сцена в Speaking.</p>' +
-      '<div class="today"><div class="tcard"><span class="lab">Продолжить</span><h2><span class="n">' + r.num + '</span>' + spEsc(r.title) + '</h2>' +
+      '<div class="today"><div class="tcard"><span class="lab">' + (last ? "Продолжить" : "Первая тема") + '</span><h2><span class="n">' + r.num + '</span>' + spEsc(r.title) + '</h2>' +
       (r.ru ? '<p>' + spEsc(r.ru) + '</p>' : '') + '<div class="step">' + step + '</div><div class="go">' + go + mins + '</div></div>' + rep + '</div>' + fin;
   }
   document.getElementById("todayWrap").addEventListener("click", function(e){
@@ -9926,6 +9965,7 @@
       p.classList.toggle("active", hasSubnav ? p.classList.contains("pane-rule") : true);
     });
     if(id !== "world" && id !== "story"){ try{ localStorage.setItem(LAST_TOPIC_KEY, id); }catch(e){} }
+    if(homeOrder().indexOf(id) !== -1) lsSet(LAST_LESSON_KEY, id);
     if(id === "story") window.scrollTo({top:0, behavior:"instant"});
     else window.scrollTo(0,0);
     updateFloatBack();
@@ -10187,6 +10227,8 @@
     btn.dataset.confirming = "0";
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(LAST_TOPIC_KEY);
+    localStorage.removeItem(LAST_LESSON_KEY);
+    todayAsked = false;
     localStorage.removeItem(SP_KEY);
     localStorage.removeItem("tkProgV1");
     localStorage.removeItem("tkMyV1");
@@ -12417,7 +12459,8 @@
       if(b.dataset.nav){ sideOpen(b.dataset.nav); return; }
       var act = b.dataset.side;
       if(act === "home"){
-        if(topicIdOfActive()) goHome(); else window.scrollTo(0, 0);
+        if(b.classList.contains("side-home")) openToday();
+        else if(topicIdOfActive()) goHome(); else window.scrollTo(0, 0);
       } else if(act === "toggle"){
         setSideMin(!document.body.classList.contains("side-min"));
       } else if(act === "lvl"){
@@ -12432,10 +12475,70 @@
     var min = false;
     try{ min = localStorage.getItem(SIDE_KEY) === "min"; }catch(e){}
     setSideMin(min);
+    initSideGrip();
+  }
+  // «Сегодня»: план занятия сверху и короткая подсветка, чтобы щелчок был виден,
+  // даже когда этот план уже на экране.
+  function openToday(){
+    todayAsked = true;
+    function show(){
+      window.scrollTo({top:0, behavior:"instant"});
+      var wrap = document.getElementById("todayWrap");
+      wrap.classList.remove("flash"); void wrap.offsetWidth; wrap.classList.add("flash");
+    }
+    if(!topicIdOfActive()){ renderToday(); show(); return; }
+    // назад по истории браузер сам возвращает прокрутку — поднимаемся после него
+    window.addEventListener("popstate", function(){ setTimeout(show, 60); }, {once:true});
+    goHome();
   }
   function sideLevel(id){
     sideEl.querySelectorAll(".slvl").forEach(function(h){ h.setAttribute("aria-expanded", String(h.dataset.lvl === id)); });
     sideEl.querySelectorAll(".sblk").forEach(function(box){ box.classList.toggle("lvl-closed", box.dataset.of !== id); });
+  }
+  var SIDE_W_KEY = "egSideWV1", SIDE_W = {def:272, min:220, max:440};
+  function setSideWidth(w){
+    w = Math.round(Math.max(SIDE_W.min, Math.min(SIDE_W.max, w || SIDE_W.def)));
+    document.documentElement.style.setProperty("--side-user", w + "px");
+    var g = sideEl.querySelector(".side-grip");
+    g.setAttribute("aria-valuenow", w);
+    return w;
+  }
+  function initSideGrip(){
+    var g = document.createElement("div");
+    g.className = "side-grip"; g.tabIndex = 0; g.title = "Потяните, чтобы изменить ширину · двойной щелчок — как было";
+    g.setAttribute("role", "separator"); g.setAttribute("aria-orientation", "vertical"); g.setAttribute("aria-label", "Ширина панели");
+    g.setAttribute("aria-valuemin", SIDE_W.min); g.setAttribute("aria-valuemax", SIDE_W.max);
+    sideEl.appendChild(g);
+    var width = setSideWidth(Number(lsGet(SIDE_W_KEY)));
+    function save(w){ width = setSideWidth(w); lsSet(SIDE_W_KEY, String(width)); }
+    g.addEventListener("pointerdown", function(e){
+      if(e.button !== 0) return;
+      e.preventDefault();
+      // от видимой ширины: на узком окне она меньше сохранённой
+      var x = e.clientX, from = sideEl.getBoundingClientRect().width, moved = false;
+      g.setPointerCapture(e.pointerId);
+      document.body.classList.add("side-resizing");
+      function move(ev){
+        if(ev.clientX === x && !moved) return;
+        moved = true;
+        width = setSideWidth(Math.min(from + ev.clientX - x, window.innerWidth * 0.4));
+      }
+      function up(){
+        g.removeEventListener("pointermove", move);
+        g.removeEventListener("lostpointercapture", up);
+        document.body.classList.remove("side-resizing");
+        if(moved) save(width);
+      }
+      g.addEventListener("pointermove", move);
+      g.addEventListener("lostpointercapture", up);
+    });
+    g.addEventListener("dblclick", function(){ save(SIDE_W.def); });
+    g.addEventListener("keydown", function(e){
+      var step = e.key === "ArrowLeft" ? -16 : e.key === "ArrowRight" ? 16 : 0;
+      if(!step) return;
+      e.preventDefault();
+      save(width + step);
+    });
   }
   function setSideMin(on){
     document.body.classList.toggle("side-min", on);
@@ -12687,6 +12790,7 @@
   applyColors();
   syncFoot();
   updateShell();
+  window.egBooted = true;   // дошли до конца — страховка старта не нужна
   if(!WORLD_CHOSEN) worldDialog(true);
   else if(lsGet(HERO_KEY) === null) heroDialog(true);
 })();
@@ -12695,7 +12799,7 @@
 
 <script>
 /* Версию пишет tools/stamp-version.js — руками не править. */
-var APP_VERSION = "2026-12-08.6";
+var APP_VERSION = "2026-12-08.8";
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
