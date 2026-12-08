@@ -34,7 +34,7 @@
 | 1 | to be | `a1-tobe` | Текст 1, Текст 3 (в лифте с Hannah); задания 1–5 — по желанию | «Ready for what? That is a secret — for now.» |
 | 2 | have got | `a1-havegot` | Текст 1, Текст 3 (интервью внучки по видео); задания 1, 5, 6 — по желанию | «Has {{gdau}} got a passport? No, she hasn't. Not yet.» |
 | 3 | articles | `a1-articles` | Текст 1 (кухня Айгуль), Текст 3 (кофейня) | «Two tickets. Check your phone!» |
-| 4 | plurals | `a1-plurals` | Текст 1, Текст 3 (строительный рынок с Верой) | «…{{gdau}}'s autumn holidays are in two weeks!» |
+| 4 | plurals | `a1-plurals` | Текст 1, Текст 3 (строительный рынок с {{nb.т}}) | «…{{gdau}}'s autumn holidays are in two weeks!» |
 | 5 | pronouns | `a1-pronouns` | Текст 1 (кабинет → комната внучки), Текст 3 (образцы с Айгуль) | «It is our secret — mine and Aigul's.» |
 | 6 | demonstratives | `a1-demonstratives` | Текст 1 (Зелёный базар), Текст 3 (продавец яблок) | «In the evening I show her the tickets. She screams.» |
 | 7 | there is / are | `a1-thereis` | Текст 1 (билеты раскрыты), Текст 3 (касса Дворца); задания 1, 2 — по желанию | «There isn't a dress in {{gdau}}'s bag — only jeans.» |
@@ -43,12 +43,12 @@
 | 10 | imperatives | `a1-imperatives` | Текст 1 (правила внучки + дорога скрипачу), Текст 3 (Stefan); задания 1, 2 — по желанию | «Look for me — second violin!» |
 | 11 | can | `a1-can` | Текст 1 (кто что умеет, антракт), Текст 3 (тот самый вопрос внучки); задание 5 — по желанию | «Grandma, can I come to Europe with you?» |
 | 12 | some / any | `a1-someany` | Текст 1 (ночь на кухне, ответ), Текст 3 ({{son1}} по видео); задание 3 — по желанию | «Summer. Europe. Me and {{gdau}}.» |
-| 13 | past of be | `a1-pastbe` | Текст 1 (итоги), Текст 3 (Вера); задания 1, 4 — по желанию | крючок A1 → A2: «English for travellers» |
+| 13 | past of be | `a1-pastbe` | Текст 1 (итоги), Текст 3 ({{nb.и}}); задания 1, 4 — по желанию | крючок A1 → A2: «English for travellers» |
 
-Говорящие в диалогах: Hannah, Aigul, Vera, Stefan — по канону §1; без имён —
+Говорящие в диалогах: Hannah, Aigul, {{nb}} (соседка, публично Vera), Stefan — по канону §1; без имён —
 Barista, Seller, Cashier. Регистр в русских переводах: «вы» — с продавцом,
 кассиром, бариста, Stefan; с Hannah при первой встрече тоже «вы»
-(informal-polite); семья, Вера, Айгуль — «ты». Вера лет на десять старше героини, но давняя подруга и соседка — тоже «ты», последовательно во всех темах (4, 13); уважение — в тоне, не в местоимении.
+(informal-polite); семья, соседка ({{nb}}), Айгуль — «ты». Соседка лет на десять старше героини, но давняя подруга и соседка — тоже «ты», последовательно во всех темах (4, 13); уважение — в тоне, не в местоимении.
 
 ---
 
@@ -198,9 +198,9 @@ Barista, Seller, Cashier. Регистр в русских переводах: �
 <div class="reading-block" data-world="mom">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
-<p class="storytext">This week my days are busy. Today Vera and I are at the building market, in my car. On Saturdays we go to the weekend fair in her car. We need two shelves, three boxes and two lamps — for Aigul's flat and for a small room in my flat. There are a lot of people here: men, women and children. At home I open the bags: two pillows, ten pencils, three puzzles with cities and countries, some books and a kilo of apples. The shelves are for Aigul, and the pillows and the puzzles are for {{gdau}}. My feet are tired, and my hands are tired too. And Vera's feet? They aren't tired at all! But the small room is nearly ready, because {{gdau}}'s autumn holidays are in two weeks!</p>
+<p class="storytext">This week my days are busy. Today {{nb}} and I are at the building market, in my car. On Saturdays we go to the weekend fair in her car. We need two shelves, three boxes and two lamps — for Aigul's flat and for a small room in my flat. There are a lot of people here: men, women and children. At home I open the bags: two pillows, ten pencils, three puzzles with cities and countries, some books and a kilo of apples. The shelves are for Aigul, and the pillows and the puzzles are for {{gdau}}. My feet are tired, and my hands are tired too. And {{nb}}'s feet? They aren't tired at all! But the small room is nearly ready, because {{gdau}}'s autumn holidays are in two weeks!</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
-<p class="ru-translation">На этой неделе у меня насыщенные дни. Сегодня мы с Верой на строительном рынке, на моей машине. А по субботам ездим на ярмарку выходного дня — на её. Нам нужны две полки, три коробки и две лампы — для квартиры Айгуль и для маленькой комнаты у меня. Здесь много людей: мужчины, женщины, дети. Дома я разбираю сумки: две подушки, десять карандашей, три пазла с городами и странами, несколько книг и килограмм яблок. Полки — для Айгуль, а подушки и пазлы — для {{gdau.р}}. Ноги устали, и руки тоже. А ноги у Веры? Ни капли не устали! Но маленькая комната почти готова, потому что осенние каникулы у {{gdau.р}} — через две недели!</p>
+<p class="ru-translation">На этой неделе у меня насыщенные дни. Сегодня мы с {{nb.т}} на строительном рынке, на моей машине. А по субботам ездим на ярмарку выходного дня — на её. Нам нужны две полки, три коробки и две лампы — для квартиры Айгуль и для маленькой комнаты у меня. Здесь много людей: мужчины, женщины, дети. Дома я разбираю сумки: две подушки, десять карандашей, три пазла с городами и странами, несколько книг и килограмм яблок. Полки — для Айгуль, а подушки и пазлы — для {{gdau.р}}. Ноги устали, и руки тоже. А ноги у {{nb.р}}? Ни капли не устали! Но маленькая комната почти готова, потому что осенние каникулы у {{gdau.р}} — через две недели!</p>
 <p class="why-note"><b>Почему так:</b> обычно + -s: lamps, pillows, puzzles. После s, x, sh, ch — -es: boxes. Согласная + y → -ies: cities, countries. f → -ves: shelf → shelves. Исключения — наизусть: man → men, woman → women, person → people, child → children, foot → feet.</p>
 </div>
 </div>
@@ -212,15 +212,15 @@ Barista, Seller, Cashier. Регистр в русских переводах: �
 <div class="mini-text">
 <div class="dialogue">
 <p class="dline"><span class="speaker">{{hero}}:</span> We need two shelves and three boxes.</p>
-<p class="dline"><span class="speaker">Vera:</span> And these lamps? They're nice.</p>
+<p class="dline"><span class="speaker">{{nb}}:</span> And these lamps? They're nice.</p>
 <p class="dline"><span class="speaker">{{hero}}:</span> Yes! Two lamps, please — one for Aigul, one for {{gdau}}.</p>
-<p class="dline"><span class="speaker">Vera:</span> How many pillows have you got for her?</p>
+<p class="dline"><span class="speaker">{{nb}}:</span> How many pillows have you got for her?</p>
 <p class="dline"><span class="speaker">{{hero}}:</span> Two. And ten pencils, and three puzzles.</p>
-<p class="dline"><span class="speaker">Vera:</span> Ten pencils? For one girl?</p>
+<p class="dline"><span class="speaker">{{nb}}:</span> Ten pencils? For one girl?</p>
 <p class="dline"><span class="speaker">{{hero}}:</span> She's got a lot of ideas. And ideas need pencils!</p>
 </div>
 <button class="btn btn-translate" type="button">Показать перевод</button>
-<p class="ru-translation"><b>{{hero.и}}:</b> Нам нужны две полки и три коробки.<br><b>Вера:</b> А эти лампы? Симпатичные.<br><b>{{hero.и}}:</b> Да! Две лампы, пожалуйста — одну для Айгуль, одну для {{gdau.р}}.<br><b>Вера:</b> Сколько у тебя для неё подушек?<br><b>{{hero.и}}:</b> Две. И десять карандашей, и три пазла.<br><b>Вера:</b> Десять карандашей? На одну девочку?<br><b>{{hero.и}}:</b> У неё много идей. А идеям нужны карандаши!</p>
+<p class="ru-translation"><b>{{hero.и}}:</b> Нам нужны две полки и три коробки.<br><b>{{nb.и}}:</b> А эти лампы? Симпатичные.<br><b>{{hero.и}}:</b> Да! Две лампы, пожалуйста — одну для Айгуль, одну для {{gdau.р}}.<br><b>{{nb.и}}:</b> Сколько у тебя для неё подушек?<br><b>{{hero.и}}:</b> Две. И десять карандашей, и три пазла.<br><b>{{nb.и}}:</b> Десять карандашей? На одну девочку?<br><b>{{hero.и}}:</b> У неё много идей. А идеям нужны карандаши!</p>
 <p class="why-note"><b>Почему так:</b> во множественном числе -s получает существительное, а не глагол: ideas need — без -s у need. one girl — одна, ten pencils — много. How many — «сколько» только с тем, что можно посчитать: how many pillows.</p>
 </div>
 </div>
@@ -364,9 +364,9 @@ Barista, Seller, Cashier. Регистр в русских переводах: �
 <div class="reading-block" data-world="mom">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
-<p class="storytext">It is Saturday, the day of the concert. And there is a dress for {{gdau}}! It is from Vera's granddaughter, and now it is on a chair in {{gdau}}'s room. Her new shoes are under the bed. The programme is on the table, between my glasses and a cup of tea. My building is near the Palace — ten minutes by car. We are on the seventh floor, and the lift is next to the stairs. The concert is at seven. At six we are at the door, in our coats. And my phone? Where is my phone? The tickets are in it!</p>
+<p class="storytext">It is Saturday, the day of the concert. And there is a dress for {{gdau}}! It is from {{nb}}'s granddaughter, and now it is on a chair in {{gdau}}'s room. Her new shoes are under the bed. The programme is on the table, between my glasses and a cup of tea. My building is near the Palace — ten minutes by car. We are on the seventh floor, and the lift is next to the stairs. The concert is at seven. At six we are at the door, in our coats. And my phone? Where is my phone? The tickets are in it!</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
-<p class="ru-translation">Суббота, день концерта. И платье для {{gdau.р}} есть! Оно от внучки Веры, и теперь оно на стуле в комнате {{gdau.р}}. Её новые туфли — под кроватью. Программка — на столе, между моими очками и чашкой чая. Мой дом рядом с Дворцом — десять минут на машине. Мы на седьмом этаже, а лифт — рядом с лестницей. Концерт в семь. В шесть мы у двери, в пальто. А мой телефон? Где мой телефон? Билеты — в нём!</p>
+<p class="ru-translation">Суббота, день концерта. И платье для {{gdau.р}} есть! Оно от внучки {{nb.р}}, и теперь оно на стуле в комнате {{gdau.р}}. Её новые туфли — под кроватью. Программка — на столе, между моими очками и чашкой чая. Мой дом рядом с Дворцом — десять минут на машине. Мы на седьмом этаже, а лифт — рядом с лестницей. Концерт в семь. В шесть мы у двери, в пальто. А мой телефон? Где мой телефон? Билеты — в нём!</p>
 <p class="why-note"><b>Почему так:</b> in — внутри (in the room, in it), on — на поверхности (on a chair, on the table) и на этаже (on the seventh floor), under — под, between — между двумя, next to — вплотную рядом, near — недалеко. at — точка (at the door) и время по часам (at six, at seven).</p>
 </div>
 </div>
@@ -590,20 +590,20 @@ Barista, Seller, Cashier. Регистр в русских переводах: �
 
 ```html
 <div class="reading-block" data-world="mom">
-<div class="text-label">Текст 3 · Диалог — Вера на лестнице</div>
+<div class="text-label">Текст 3 · Диалог — {{nb.и}} на лестнице</div>
 <div class="mini-text">
 <div class="dialogue">
-<p class="dline"><span class="speaker">Vera:</span> Where were you all week? Your door was always closed!</p>
+<p class="dline"><span class="speaker">{{nb}}:</span> Where were you all week? Your door was always closed!</p>
 <p class="dline"><span class="speaker">{{hero}}:</span> I was at home with {{gdau}}. And on Saturday we were at the concert!</p>
-<p class="dline"><span class="speaker">Vera:</span> Was the dress OK?</p>
+<p class="dline"><span class="speaker">{{nb}}:</span> Was the dress OK?</p>
 <p class="dline"><span class="speaker">{{hero}}:</span> It was perfect. Thank you — and thank your granddaughter!</p>
-<p class="dline"><span class="speaker">Vera:</span> Was she happy?</p>
+<p class="dline"><span class="speaker">{{nb}}:</span> Was she happy?</p>
 <p class="dline"><span class="speaker">{{hero}}:</span> She was very happy. And I was too.</p>
-<p class="dline"><span class="speaker">Vera:</span> Were there a lot of people?</p>
+<p class="dline"><span class="speaker">{{nb}}:</span> Were there a lot of people?</p>
 <p class="dline"><span class="speaker">{{hero}}:</span> Yes, there were. And one of them was our violinist from Vienna!</p>
 </div>
 <button class="btn btn-translate" type="button">Показать перевод</button>
-<p class="ru-translation"><b>Вера:</b> Где ты была всю неделю? У тебя всё время дверь закрыта!<br><b>{{hero.и}}:</b> Я была дома с {{gdau.т}}. А в субботу мы были на концерте!<br><b>Вера:</b> Платье подошло?<br><b>{{hero.и}}:</b> Идеально. Спасибо тебе — и твоей внучке!<br><b>Вера:</b> Она была довольна?<br><b>{{hero.и}}:</b> Очень. И я тоже.<br><b>Вера:</b> Народу было много?<br><b>{{hero.и}}:</b> Да, много. И один из них — наш скрипач из Вены!</p>
+<p class="ru-translation"><b>{{nb.и}}:</b> Где ты была всю неделю? У тебя всё время дверь закрыта!<br><b>{{hero.и}}:</b> Я была дома с {{gdau.т}}. А в субботу мы были на концерте!<br><b>{{nb.и}}:</b> Платье подошло?<br><b>{{hero.и}}:</b> Идеально. Спасибо тебе — и твоей внучке!<br><b>{{nb.и}}:</b> Она была довольна?<br><b>{{hero.и}}:</b> Очень. И я тоже.<br><b>{{nb.и}}:</b> Народу было много?<br><b>{{hero.и}}:</b> Да, много. И один из них — наш скрипач из Вены!</p>
 <p class="why-note"><b>Почему так:</b> Where were you? — вопросительное слово + were + подлежащее. Was the dress OK? — Yes, it was. Was she happy? — она одна, поэтому was. there were — прошедшее от there are: Were there a lot of people? — Yes, there were.</p>
 </div>
 </div>

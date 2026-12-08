@@ -113,7 +113,7 @@ Karolina с сёстрами. В русских переводах — как о
 | Кто | Что о нём | Где в курсе | Регистр |
 |---|---|---|---|
 | **Hannah** | новая соседка по площадке на 7-м этаже, ирландка, учит детей английскому в Алматы; первая, с кем героиня говорит по-английски каждый день | A1 to be; A2 present simple; Speaking meet | informal-polite → informal |
-| **Vera** (Вера) | соседка и подруга, лет на десять старше героини — пожилая, бодрая; живёт в том же доме этажом ниже. Вместе ездят на ярмарку выходного дня за продуктами, подвозят друг друга по делам; иногда вместе в театр и на концерты; поливает цветы, когда героиня в Европе (возраст в текстах цифрой не называть) | A1 plurals (ярмарка), past of be; B1 so/such, question tags | informal |
+| **Vera** (Вера), в текстах `{{nb}}` | соседка и подруга, лет на десять старше героини — пожилая, бодрая; живёт в том же доме этажом ниже. Вместе ездят на ярмарку выходного дня за продуктами, подвозят друг друга по делам; иногда вместе в театр и на концерты; поливает цветы, когда героиня в Европе (возраст в текстах цифрой не называть) | A1 plurals (ярмарка), past of be; B1 so/such, question tags | informal |
 | **Aigul** (Айгуль) | подруга со школы, заказчица: кухня и гостиная в старой квартире в центре; её сын работает во Дворце Республики — отсюда билеты на концерт | A1 articles, pronouns; Speaking client | neutral |
 | **Bakhyt** (Бахыт) | прораб, надёжный, но вечно «завтра» | A2 past continuous; B2 modal perfects | neutral |
 | **скрипач из Вены** | музыкант Венского симфонического, потерялся у Дворца Республики; героиня с внучкой показали дорогу; потом машет им со сцены. Имя — **Stefan** | A1 imperatives, can, past of be; B2 финал | polite |
@@ -296,7 +296,7 @@ Karolina с сёстрами. В русских переводах — как о
   are tired after the building market»).
 - **Грамматика:** -s / -es / -ies, неправильные формы.
 - **Крючок:** «{{gdau}}'s autumn holidays are in two weeks!»
-- **Диалог:** {{hero}} / **Vera** на ярмарке выходного дня (Вера за рулём,
+- **Диалог:** {{hero}} / **{{nb}}** на ярмарке выходного дня ({{nb.и}} за рулём,
   в следующий раз — героиня): «We need two kilos of potatoes and three
   boxes of apples.» — «And tomatoes for {{gdau}}?» (informal). Полки и
   коробки для Айгуль — в Тексте 1.
@@ -339,7 +339,7 @@ Karolina с сёстрами. В русских переводах — как о
   — «Yes, there is.» — «Are there programmes in English?» (formal)
 
 **8. prepositions** · `a1-prepositions` · ноябрь, день концерта
-- **Текст 1.** Утро концерта: платье нашлось у Веры (у её внучки) — оно
+- **Текст 1.** Утро концерта: платье нашлось у {{nb.р}} (у её внучки) — оно
   на стуле *in* the room; туфли *under* the bed; программа *on* the table.
   «My building is near the Palace — ten minutes by car. We are on the
   seventh floor, the lift is next to the stairs.» Выход в 18:00.
@@ -413,7 +413,7 @@ Karolina с сёстрами. В русских переводах — как о
 - **Грамматика:** was / were, wasn't / weren't, *Was it…?*
 - **Крючок A1 → A2:** «Yesterday I was at the bookshop. Now there is a new
   book on my table: "English for travellers".» (без бренда)
-- **Диалог:** **Vera** / {{hero}}: «Where were you all week?» — «I was at
+- **Диалог:** **{{nb}}** / {{hero}}: «Where were you all week?» — «I was at
   home with {{gdau}}. We were at the concert!» — «Was she happy?» — «She
   was the happiest girl in the Palace.» (informal; последнее — упростить
   до «She was very happy», если superlative не по уровню)
@@ -427,7 +427,7 @@ Karolina с сёстрами. В русских переводах — как о
 
 | Тема | Текст 1 · Из жизни | Диалог (Текст 3) | Крючок |
 |---|---|---|---|
-| past simple | Новый год: «On 31 December I cooked all day. At ten the doorbell rang. I opened the door — and there was {{son1}}!» | {{hero}} / **Vera**: «Did you know?» — «No! {{dau}} knew!» | «He stayed three days. Then he said: "Mum, about the summer…"» |
+| past simple | Новый год: «On 31 December I cooked all day. At ten the doorbell rang. I opened the door — and there was {{son1}}!» | {{hero}} / **{{nb}}**: «Did you know?» — «No! {{dau}} knew!» | «He stayed three days. Then he said: "Mum, about the summer…"» |
 | past continuous | «I was cutting the salad and talking to {{dau}} on video when the doorbell rang. She was smiling — she knew!» | «Алиби»-сцена → **Bakhyt** / {{hero}}: «What were you doing when the water came through the ceiling?» (neutral, у Айгуль) | — |
 | present simple | Обычная зимняя неделя: урок английского с Hannah по вторникам, проекты, звонок Лео по воскресеньям. | {{hero}} / **Hannah**: кто что делает по утрам (informal) | «On Fridays {{gdau}} calls me — in English» |
 | present continuous | Фото на паспорт: «{{gdau}} is sitting in the photo booth. She is smiling again. The man is shaking his head.» Лео по видео: «he is laughing, his first tooth is coming». | {{dau}} / {{hero}}: «Are you studying?» — «I'm writing an exam tomorrow!» (informal) | «Fifth photo. She isn't smiling. Her eyes are.» |
@@ -443,15 +443,15 @@ Karolina с сёстрами. В русских переводах — как о
 | perfect continuous | «I've been learning English since September. I've been practising with Hannah every Tuesday.» | **Hannah** / {{hero}}: урок (informal) |
 | comparatives | Четыре города маршрута: «Tenerife is warmer than Amsterdam. Lisbon is hillier than Leuven. Almaty has the most beautiful mountains.» | {{dau}} / {{hero}}: где лучше жить студенту (informal) |
 | gerund / infinitive | «I enjoy designing kitchens. I decided to learn English properly. I hate asking people to repeat.» | {{hero}} / **Hannah** (informal) |
-| modals: obligation | Визы: «A child must have a letter from her parent. You have to bring the original. You don't have to print the tickets.» | {{hero}} / **Vera**: что нельзя в ручную кладь (informal) |
+| modals: obligation | Визы: «A child must have a letter from her parent. You have to bring the original. You don't have to print the tickets.» | {{hero}} / **{{nb}}**: что нельзя в ручную кладь (informal) |
 | modals: deduction | Посылка с письмом: «It must be in Almaty already. It can't be lost. It might be at the airport.» | сказка про медведей — бонус, как в мире Karolina |
 | passive | Кухня на Тенерифе: «The old cupboards were removed. The new tiles were ordered from Madrid. The plan was sent on Monday.» | {{hero}} / **{{dil}}'s mum** по видео: планёрка (polite) |
 | conditionals | «If the letter comes on Friday, we'll get the visas. If I lived in Lisbon, I would walk by the ocean every day.» | {{hero}} / {{son1}} (informal) |
 | quantifiers | Чемодан: «There's too little space and too many gifts. I have a few euros and a lot of plans.» | {{hero}} / {{gdau}}: что брать (informal) |
 | relative clauses | «{{dil}}'s parents, who live in Tenerife, need a new kitchen. The builders, who speak only Spanish and English, send me photos.» | {{hero}} / {{dil}}: «the man who brought the tiles» (informal) |
-| reported speech | «The visa officer said that everything was fine. {{gdau}}'s teacher told me she was the best in English.» | **Vera** / {{hero}}: что сказали в визовом центре (informal) |
+| reported speech | «The visa officer said that everything was fine. {{gdau}}'s teacher told me she was the best in English.» | **{{nb}}** / {{hero}}: что сказали в визовом центре (informal) |
 | used to | Детство в Алматы и маленькие дети: «{{son1}} used to read under the blanket. {{dau}} used to draw on the walls.» | {{hero}} / {{son2}}: воспоминания (informal) |
-| question tags | «You've got the passports, haven't you? The flight isn't at six, is it?» | {{hero}} / **Vera** перед отъездом (informal) |
+| question tags | «You've got the passports, haven't you? The flight isn't at six, is it?» | {{hero}} / **{{nb}}** перед отъездом (informal) |
 | so / such | «It was such a good day! The visas were so beautiful — I took a photo of them.» Наурыз с Hannah [реал. праздник]. | {{hero}} / **Hannah**: первый Наурыз (informal) |
 
 ### B2 · лето
@@ -485,7 +485,7 @@ Karolina с сёстрами. В русских переводах — как о
 |---|---|---|
 | meet | **Hannah** на площадке: имя, этаж, «my children live in Europe» | informal-polite |
 | day | видеозвонок {{dau}}: что делала сегодня | informal |
-| weekend | **Vera**: ярмарка выходного дня, концерт, звонок Лео | informal |
+| weekend | **{{nb}}**: ярмарка выходного дня, концерт, звонок Лео | informal |
 | hotel | гостиница в Лёвене рядом с дочерью (B2) | formal |
 | job | гость на дне рождения Лео: «What do you do?» — «I design interiors» | polite |
 | calendar | {{son2}} / {{dil}}: когда прилетать, кто встречает | informal |
@@ -566,7 +566,7 @@ Karolina, `world/plan.md` §6). Мир мамы использует тот же
 | дочь | `{{dau}}` | `{{dau.и}}` … | Sonya / Соня, Сони, Соне, Соню, Соней, Соне |
 | внучка | `{{gdau}}` | `{{gdau.и}}` … | Amira / Амира, Амиры, Амире, Амиру, Амирой, Амире |
 | внук | `{{gson}}` | `{{gson.и}}` … | Leo / Лео (не склоняется: все формы «Лео») |
-| соседка | `{{nb}}` | `{{nb.и}}` … | Vera / Вера, Веры, Вере, Веру, Верой, Вере — в семейной ссылке можно «Имя Отчество»; пока токен стоит только на экране мира, в текстах тем — «Vera» |
+| соседка | `{{nb}}` | `{{nb.и}}` … | Vera / Вера, Веры, Вере, Веру, Верой, Вере — в семейной ссылке можно «Имя Отчество»; токен стоит на экране мира и во всех текстах тем мира travel (с 08.12); «Vera / Вера» — только публичная подстановка |
 | двоюродная сестра 1 (съёмный слот) | `{{cous1}}` | `{{cous1.и}}` … | Lyuba / Люба, Любы, Любе, Любу, Любой, Любе |
 | двоюродная сестра 2 (съёмный слот) | `{{cous2}}` | `{{cous2.и}}` … | Nadya / Надя, Нади, Наде, Надю, Надей, Наде |
 
@@ -586,7 +586,7 @@ Karolina, `world/plan.md` §6). Мир мамы использует тот же
 5. **Род постоянный:** героиня и дочь, внучка, невестка — женский; сыновья,
    внук — мужской. Пол в анкете не меняется.
 6. **Обращения:** дети — *Mum* / «мама», внуки — *Grandma* / «бабушка».
-   По имени героиню зовут Hannah, Vera, Aigul, Carmen.
+   По имени героиню зовут Hannah, {{nb}}, Aigul, Carmen.
 7. **Кто на «вы» в русских переводах:** визовый центр, аэропорт, кассир,
    гардероб, Stefan, Carmen, поставщики, родители невестки до B2.
 8. **Сверка** ищет вне токенов: Mark, Марк, Anton, Антон, Polina, Полин,
