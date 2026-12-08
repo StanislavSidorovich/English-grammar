@@ -600,12 +600,10 @@
   .cast-list .en{display:block; font-family:var(--font-en); font-size:0.95rem;}
   .cast-list small{display:block; font-size:0.84rem; color:var(--muted);}
   .map-hint{color:var(--muted); font-size:0.88rem; margin:0 0 10px;}
-  /* мир travel: люди с инициалом (своих портретов нет) и места */
-  .who-list li{display:flex; gap:12px; align-items:flex-start;}
-  .who-list li > div{min-width:0;}
+  /* мир travel: люди и места */
+  .who-list li{border-top:none; padding-top:0;}
   .who-list b.en{display:block; font-weight:800;}
-  .who-av, .spot-plate{display:flex; align-items:center; justify-content:center; background:var(--accent-tint); color:var(--accent-ink); font-family:var(--font-en); font-weight:800;}
-  .who-av{flex:none; width:40px; height:40px; margin-top:2px; border-radius:50%;}
+  .spot-plate{display:flex; align-items:center; justify-content:center; background:var(--accent-tint); color:var(--accent-ink); font-family:var(--font-en); font-weight:800;}
   .spot{margin-top:18px;}
   .spot .place-name{margin:0 0 4px;}
   .spot .cast-list{margin:0;}
@@ -620,6 +618,9 @@
   .map-route.soon{stroke:var(--muted); stroke-dasharray:3 6; opacity:.55;}
   .map-dot{fill:var(--a1); stroke:var(--card); stroke-width:2;}
   .map-dot.soon{fill:var(--muted);}
+  .map-dot.main{fill:var(--b1);}
+  .map-mount{fill:var(--line-strong);}
+  .map-road{fill:none; stroke:var(--line); stroke-width:6; stroke-linecap:round;}
   .trip-map text{paint-order:stroke; stroke:var(--card); stroke-width:3px; stroke-linejoin:round;}
   .map-city{fill:var(--ink); font-family:var(--font-en); font-size:15px; font-weight:800;}
   .map-ev{fill:var(--ink); font-size:12px; font-weight:600;}
@@ -1980,49 +1981,61 @@
   <div class="pane active" data-world="travel">
     <div class="reading-block">
       <div class="text-label">The family · семья</div>
+      <figure class="scene-img"><img src="assets/img/cast-mom-family.webp" srcset="assets/img/cast-mom-family-640.webp 640w, assets/img/cast-mom-family.webp 1600w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1600" height="1067" alt="The family: {{son1}}, {{son2}}, {{dau}}, {{hero}} with baby {{gson}} in her arms, and {{gdau}}, standing in a row"></figure>
+      <figure class="scene-img"><img src="assets/img/cast-mom-hero.webp" srcset="assets/img/cast-mom-hero-640.webp 640w, assets/img/cast-mom-hero.webp 1600w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1600" height="1067" alt="Character sheet of {{hero}}: in jeans and a dark hooded cardigan from the front, three-quarters and the side, and two close-ups of her face"></figure>
       <ul class="cast-list who-list">
-        <li><span class="who-av" aria-hidden="true" data-initial="{{hero}}"></span><div><b class="en">{{hero}}</b><span class="en">She lives in Almaty, on the seventh floor. She designs interiors for her friends, and she is learning English.</span><small>Героиня. Живёт в Алматы на седьмом этаже, делает интерьеры для знакомых и учит английский, чтобы самой ездить к детям.</small></div></li>
-        <li><span class="who-av" aria-hidden="true" data-initial="{{son1}}"></span><div><b class="en">{{son1}}</b><span class="en">Her elder son is a student in Lisbon. He studies data. He is {{gdau}}’s dad.</span><small>Старший сын, учится в Лиссабоне. Папа {{gdau.р}}.</small></div></li>
-        <li><span class="who-av" aria-hidden="true" data-initial="{{son2}}"></span><div><b class="en">{{son2}}</b><span class="en">Her second son lives in Amsterdam. He has got his own company.</span><small>Второй сын, живёт в Амстердаме, у него свой стартап.</small></div></li>
-        <li><span class="who-av" aria-hidden="true" data-initial="{{dau}}"></span><div><b class="en">{{dau}}</b><span class="en">Her daughter is a student in Leuven, in Belgium. She has got a bike.</span><small>Дочь, учится в Лёвене, в Бельгии. Ездит на велосипеде.</small></div></li>
-        <li><span class="who-av" aria-hidden="true" data-initial="{{gdau}}"></span><div><b class="en">{{gdau}}</b><span class="en">Her granddaughter is ten. She lives in Shymkent and asks a lot of questions.</span><small>Внучка, ей десять лет, живёт в Шымкенте. Любопытная и любит командовать бабушкой.</small></div></li>
-        <li><span class="who-av" aria-hidden="true" data-initial="{{gson}}"></span><div><b class="en">{{gson}}</b><span class="en">{{son2}}’s baby son. He can smile, but he can’t talk.</span><small>Внук, живёт в Амстердаме. Пока только улыбается.</small></div></li>
+        <li><b class="en">{{hero}}</b><span class="en">She lives in Almaty, on the seventh floor. She designs interiors for her friends, and she is learning English.</span><small>Героиня. Живёт в Алматы на седьмом этаже, делает интерьеры для знакомых и учит английский, чтобы самой ездить к детям.</small></li>
+      </ul>
+      <figure class="scene-img"><img src="assets/img/cast-mom-son1.webp" srcset="assets/img/cast-mom-son1-640.webp 640w, assets/img/cast-mom-son1.webp 1600w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1600" height="1067" alt="Character sheet of {{son1}}: in a dark T-shirt, in a turtleneck, in a hoodie with a backpack, and a close-up of his face"></figure>
+      <ul class="cast-list who-list">
+        <li><b class="en">{{son1}}</b><span class="en">Her elder son is a student in Lisbon. He studies data. He is {{gdau}}’s dad.</span><small>Старший сын, учится в Лиссабоне. Папа {{gdau.р}}.</small></li>
+      </ul>
+      <figure class="scene-img"><img src="assets/img/cast-mom-son2.webp" srcset="assets/img/cast-mom-son2-640.webp 640w, assets/img/cast-mom-son2.webp 1600w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1600" height="1067" alt="Character sheet of {{son2}}: in an olive shirt, in a mustard jumper, in a light T-shirt and shorts, and a close-up of his face"></figure>
+      <ul class="cast-list who-list">
+        <li><b class="en">{{son2}}</b><span class="en">Her second son lives in Amsterdam. He has got his own company.</span><small>Второй сын, живёт в Амстердаме, у него свой стартап.</small></li>
+      </ul>
+      <figure class="scene-img"><img src="assets/img/cast-mom-dau.webp" srcset="assets/img/cast-mom-dau-640.webp 640w, assets/img/cast-mom-dau.webp 1600w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1600" height="1067" alt="Character sheet of {{dau}}: blue shoulder-length hair; with headphones, with a tote bag, in a violet coat with a backpack, and a close-up of her face"></figure>
+      <ul class="cast-list who-list">
+        <li><b class="en">{{dau}}</b><span class="en">Her daughter is a student in Leuven, in Belgium. She has got a bike.</span><small>Дочь, учится в Лёвене, в Бельгии. Ездит на велосипеде.</small></li>
+      </ul>
+      <figure class="scene-img"><img src="assets/img/cast-mom-gdau.webp" srcset="assets/img/cast-mom-gdau-640.webp 640w, assets/img/cast-mom-gdau.webp 1600w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1600" height="1067" alt="Character sheet of {{gdau}}: in a white T-shirt, in a leopard-print top, in a teal jacket with a pink backpack, and a close-up of her face"></figure>
+      <ul class="cast-list who-list">
+        <li><b class="en">{{gdau}}</b><span class="en">Her granddaughter is ten. She lives in Shymkent and asks a lot of questions.</span><small>Внучка, ей десять лет, живёт в Шымкенте. Любопытная и любит командовать бабушкой.</small></li>
+      </ul>
+      <figure class="scene-img"><img src="assets/img/cast-mom-gson.webp" srcset="assets/img/cast-mom-gson-640.webp 640w, assets/img/cast-mom-gson.webp 1600w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1600" height="1067" alt="Drawings of baby {{gson}}: lying on his tummy, sitting with help, sleeping, and a close-up of his face"></figure>
+      <ul class="cast-list who-list">
+        <li><b class="en">{{gson}}</b><span class="en">{{son2}}’s baby son. He can smile, but he can’t talk.</span><small>Внук, живёт в Амстердаме. Пока только улыбается.</small></li>
       </ul>
     </div>
 
     <div class="reading-block">
       <div class="text-label">Next door · соседка</div>
+      <figure class="scene-img"><img src="assets/img/cast-mom-nb.webp" srcset="assets/img/cast-mom-nb-640.webp 640w, assets/img/cast-mom-nb.webp 1264w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="1264" height="848" alt="Character sheet of {{nb}}: short silver hair and glasses; in a quilted vest with a shopping bag, in a mustard coat, with a watering can, and a close-up of her face"></figure>
       <ul class="cast-list who-list">
-        <li><span class="who-av" aria-hidden="true" data-initial="{{nb}}"></span><div><b class="en">{{nb}}</b><span class="en">A neighbour and an old friend from the same building. Together they go to the weekend fair.</span><small>Соседка и подруга из того же дома, очень бодрая. Вместе ездят на ярмарку и по делам.</small></div></li>
+        <li><b class="en">{{nb}}</b><span class="en">A neighbour and an old friend from the same building. Together they go to the weekend fair.</span><small>Соседка и подруга из того же дома, очень бодрая. Вместе ездят на ярмарку и по делам.</small></li>
       </ul>
     </div>
 
     <div class="reading-block">
-      <div class="text-label">The map · карта и события</div>
+      <div class="text-label">Europe of the story · Европа и события</div>
       <div class="trip-box">
-        <svg class="trip-map" viewBox="0 0 360 490" role="img" aria-label="Схема: Алматы и Шымкент на востоке, Амстердам, Лёвен, Вена, Лиссабон и Тенерифе на западе, с событиями истории по уровням">
-          <rect class="map-sea" x="0" y="0" width="360" height="490" rx="14"/>
-          <path class="map-land" d="M14 205 Q4 150 30 120 Q20 70 52 28 Q130 0 215 22 Q268 60 252 130 Q262 190 196 205 Q140 214 112 250 Q60 292 22 266 Z"/>
-          <path class="map-land" d="M158 372 Q190 300 262 270 Q320 238 352 262 L352 478 Q260 492 176 470 Q140 424 158 372 Z"/>
-          <text class="map-region" x="236" y="42">ЕВРОПА</text>
-          <text class="map-region" x="262" y="472">КАЗАХСТАН</text>
-          <path class="map-route soon" d="M322 396 C180 320 8 330 36 232 L34 356 C6 270 6 120 44 46 L34 112"/>
-          <path class="map-route" d="M222 428 Q270 396 322 396"/>
-          <path class="map-route" d="M206 150 Q304 220 322 396"/>
-          <circle class="map-dot soon" cx="44" cy="46" r="6"/>
-          <text x="58" y="42" text-anchor="start"><tspan class="map-city">Amsterdam</tspan><tspan class="map-ev soon" x="58" dy="15">B2 · первый день рождения внука</tspan></text>
-          <circle class="map-dot soon" cx="34" cy="112" r="6"/>
-          <text x="48" y="108" text-anchor="start"><tspan class="map-city">Leuven</tspan><tspan class="map-ev soon" x="48" dy="15">B2 · в гостях у дочери</tspan></text>
-          <circle class="map-dot" cx="206" cy="150" r="6"/>
-          <text x="194" y="146" text-anchor="end"><tspan class="map-city">Vienna</tspan><tspan class="map-ev" x="194" dy="15">A1 · отсюда оркестр</tspan><tspan class="map-ev soon" x="194" dy="15">B2 · «А теперь в Вену?»</tspan></text>
-          <circle class="map-dot" cx="36" cy="232" r="6"/>
-          <text x="50" y="228" text-anchor="start"><tspan class="map-city">Lisbon</tspan><tspan class="map-ev" x="50" dy="15">A1 · звонки сыну</tspan><tspan class="map-ev soon" x="50" dy="15">B1 · письмо для визы</tspan><tspan class="map-ev soon" x="50" dy="15">B2 · начало путешествия</tspan></text>
-          <circle class="map-dot soon" cx="34" cy="356" r="6"/>
-          <text x="48" y="352" text-anchor="start"><tspan class="map-city">Tenerife</tspan><tspan class="map-ev soon" x="48" dy="15">B1 · кухня по видео</tspan><tspan class="map-ev soon" x="48" dy="15">B2 · кухня и вулкан</tspan></text>
-          <circle class="map-dot" cx="322" cy="396" r="6"/>
-          <text x="346" y="308" text-anchor="end"><tspan class="map-city">Almaty</tspan><tspan class="map-ev" x="346" dy="15">A1 · концерт во Дворце</tspan><tspan class="map-ev soon" x="346" dy="15">A2 · звонок в дверь</tspan><tspan class="map-ev soon" x="346" dy="15">B1 · визы и посылка</tspan><tspan class="map-ev soon" x="346" dy="15">B2 · домой с планами</tspan></text>
-          <circle class="map-dot" cx="222" cy="428" r="6"/>
-          <text x="222" y="448" text-anchor="middle"><tspan class="map-city">Shymkent</tspan><tspan class="map-ev" x="222" dy="15">A1 · внучка едет в гости</tspan></text>
+        <svg class="trip-map" viewBox="0 0 360 430" role="img" aria-label="Схема Европы истории: Амстердам, Лёвен, Вена, Лиссабон и Тенерифе с событиями по уровням">
+          <rect class="map-sea" x="0" y="0" width="360" height="430" rx="14"/>
+          <path class="map-land" d="M10 268 Q4 150 30 120 Q18 66 54 22 Q170 2 300 26 Q356 80 344 190 Q330 262 232 250 Q170 244 128 292 Q70 330 22 304 Z"/>
+          <path class="map-route soon" d="M352 262 C260 292 130 300 40 258 L36 372 C6 290 6 120 44 48 L34 118"/>
+          <path class="map-route" d="M246 150 Q320 156 356 214"/>
+          <circle class="map-dot soon" cx="44" cy="48" r="6"/>
+          <text x="58" y="44" text-anchor="start"><tspan class="map-city">Amsterdam</tspan><tspan class="map-ev soon" x="58" dy="15">B2 · первый день рождения внука</tspan></text>
+          <circle class="map-dot soon" cx="34" cy="118" r="6"/>
+          <text x="48" y="114" text-anchor="start"><tspan class="map-city">Leuven</tspan><tspan class="map-ev soon" x="48" dy="15">B2 · в гостях у дочери</tspan></text>
+          <circle class="map-dot" cx="246" cy="150" r="6"/>
+          <text x="234" y="146" text-anchor="end"><tspan class="map-city">Vienna</tspan><tspan class="map-ev" x="234" dy="15">A1 · отсюда оркестр</tspan><tspan class="map-ev soon" x="234" dy="15">B2 · «А теперь в Вену?»</tspan></text>
+          <circle class="map-dot" cx="40" cy="258" r="6"/>
+          <text x="56" y="214" text-anchor="start"><tspan class="map-city">Lisbon</tspan><tspan class="map-ev" x="56" dy="15">A1 · звонки сыну</tspan><tspan class="map-ev soon" x="56" dy="15">B1 · письмо для визы</tspan><tspan class="map-ev soon" x="56" dy="15">B2 · начало путешествия</tspan></text>
+          <circle class="map-dot soon" cx="36" cy="372" r="6"/>
+          <text x="50" y="368" text-anchor="start"><tspan class="map-city">Tenerife</tspan><tspan class="map-ev soon" x="50" dy="15">B1 · кухня по видео</tspan><tspan class="map-ev soon" x="50" dy="15">B2 · кухня и вулкан</tspan></text>
+          <text class="map-region" x="250" y="34">ЕВРОПА</text>
+          <text class="map-ev" x="348" y="284" text-anchor="end">в Алматы →</text>
         </svg>
       </div>
       <ul class="cast-list chapter-list">
@@ -2034,7 +2047,37 @@
     </div>
 
     <div class="reading-block">
-      <div class="text-label">Almaty and Shymkent · дома</div>
+      <div class="text-label">Almaty of the story · Алматы и Шымкент</div>
+      <div class="trip-box">
+        <svg class="trip-map" viewBox="0 0 360 470" role="img" aria-label="Схема Алматы истории: дом героини, Дворец Республики, Зелёный базар, ярмарка выходного дня, строительный рынок и другие места; горы на юге">
+          <rect class="map-sea" x="0" y="0" width="360" height="470" rx="14"/>
+          <rect class="map-land" x="8" y="8" width="344" height="400" rx="18"/>
+          <path class="map-mount" d="M0 470 L0 428 L46 396 L78 424 L124 384 L172 428 L214 398 L252 426 L300 386 L360 430 L360 470 Z"/>
+          <text class="map-region" x="180" y="458" text-anchor="middle">ГОРЫ · АЛАТАУ</text>
+          <path class="map-road" d="M20 98 H340 M20 262 H340 M190 20 V396"/>
+          <path class="map-route" d="M112 330 L268 330"/>
+          <text class="map-ev soon" x="190" y="348" text-anchor="middle">10 минут на машине</text>
+          <circle class="map-dot soon" cx="336" cy="36" r="5"/>
+          <text x="324" y="40" text-anchor="end"><tspan class="map-city">Airport</tspan><tspan class="map-ev soon" x="324" dy="15">аэропорт</tspan></text>
+          <circle class="map-dot" cx="30" cy="42" r="6"/>
+          <text x="44" y="38" text-anchor="start"><tspan class="map-city">Building market</tspan><tspan class="map-ev" x="44" dy="15">строительный рынок</tspan><tspan class="map-ev" x="44" dy="15">A1 · полки и лампы</tspan></text>
+          <circle class="map-dot" cx="30" cy="134" r="6"/>
+          <text x="44" y="130" text-anchor="start"><tspan class="map-city">Weekend fair</tspan><tspan class="map-ev" x="44" dy="15">ярмарка выходного дня</tspan><tspan class="map-ev" x="44" dy="15">по субботам с соседкой</tspan></text>
+          <circle class="map-dot" cx="212" cy="136" r="6"/>
+          <text x="226" y="132" text-anchor="start"><tspan class="map-city">Green Bazaar</tspan><tspan class="map-ev" x="226" dy="15">Зелёный базар</tspan><tspan class="map-ev" x="226" dy="15">A1 · яблоки</tspan></text>
+          <circle class="map-dot" cx="30" cy="214" r="5"/>
+          <text x="44" y="210" text-anchor="start"><tspan class="map-city">Old flat</tspan><tspan class="map-ev" x="44" dy="15">A1 · белая кухня</tspan></text>
+          <circle class="map-dot" cx="212" cy="214" r="5"/>
+          <text x="226" y="210" text-anchor="start"><tspan class="map-city">Café</tspan><tspan class="map-ev" x="226" dy="15">A1 · кофе и пирог</tspan></text>
+          <circle class="map-dot main" cx="112" cy="330" r="9"/>
+          <text x="112" y="290" text-anchor="middle"><tspan class="map-city">Home</tspan><tspan class="map-ev" x="112" dy="15">дом, 7-й этаж</tspan></text>
+          <circle class="map-dot main" cx="268" cy="330" r="9"/>
+          <text x="268" y="290" text-anchor="middle"><tspan class="map-city">Palace</tspan><tspan class="map-ev" x="268" dy="15">A1 · концерт</tspan></text>
+          <circle class="map-dot" cx="30" cy="380" r="5"/>
+          <text x="44" y="376" text-anchor="start"><tspan class="map-city">Bookshop</tspan><tspan class="map-ev" x="44" dy="15">A1 · новая книга</tspan></text>
+          <text class="map-ev" x="346" y="396" text-anchor="end">← Шымкент: внучка</text>
+        </svg>
+      </div>
       <p class="map-hint">Кнопки под местом открывают темы, где оно встречается.</p>
       <div class="spot">
         <figure class="scene-img"><img src="assets/img/mom-a1-pronouns.webp" srcset="assets/img/mom-a1-pronouns-640.webp 640w, assets/img/mom-a1-pronouns.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="720" alt="In her small study {{hero}} puts three family photos on new shelves: {{son1}} with {{gdau}}, {{dau}} on a bike and baby {{gson}}; mountains in the window"></figure>
@@ -9646,9 +9689,6 @@
   heroFill(PLACES);
   var placeSel = -1;
   function renderWorld(){
-    document.querySelectorAll("#screen-world [data-initial]").forEach(function(el){
-      el.textContent = el.getAttribute("data-initial").charAt(0);
-    });
     document.querySelectorAll("#screen-world .spot-links [data-topic-link]").forEach(function(b){
       var r = rowInfo(b.dataset.topicLink);
       b.innerHTML = '<i>' + r.num + '</i>' + spEsc(r.title);
@@ -12474,7 +12514,7 @@
 
 <script>
 /* Версию пишет tools/stamp-version.js — руками не править. */
-var APP_VERSION = "2026-12-08.2";
+var APP_VERSION = "2026-12-08.3";
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {

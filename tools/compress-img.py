@@ -6,6 +6,7 @@
 Сцены — до 960 px по ширине, листы героев и карта — до 1600.
 Перегенерировал картинку под тем же id — подними IMG_CACHE в sw.js.
 """
+import glob
 import os
 import sys
 
@@ -14,6 +15,8 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'design', 'illustrations', 'out')
 DST = os.path.join(ROOT, 'assets', 'img')
+# Рисунки мира travel лежат вне git: images/<папка>/out/. Имя папки здесь не пишем.
+MOM = (glob.glob(os.path.join(ROOT, 'images', '*', 'out')) or [SRC])[0]
 
 # id в приложении: (файл в out/, ширина полной версии)
 SOURCES = {
@@ -37,6 +40,14 @@ SOURCES = {
     'cast-son': ('cast-son.jpg', 1600),
     'cast-daughter': ('cast-daughter.jpg', 1600),
     'world-map': ('map.jfif', 1600),
+    'cast-mom-family': (os.path.join(MOM, 'whole family.jpeg'), 1600),
+    'cast-mom-hero': (os.path.join(MOM, 'mom.jpeg'), 1600),
+    'cast-mom-son1': (os.path.join(MOM, 'elder son.jpeg'), 1600),
+    'cast-mom-son2': (os.path.join(MOM, 'younger son.jpeg'), 1600),
+    'cast-mom-dau': (os.path.join(MOM, 'daughter.jpeg'), 1600),
+    'cast-mom-gdau': (os.path.join(MOM, 'granddaughter.jpeg'), 1600),
+    'cast-mom-gson': (os.path.join(MOM, 'grandson.jpeg'), 1600),
+    'cast-mom-nb': (os.path.join(MOM, 'cast-mom-vera.png'), 1600),
 }
 
 

@@ -276,6 +276,68 @@ No other adults, no husband or partner for anyone. Plain warm off-white backgrou
 
 ---
 
+## 9. MAP-EUROPE — «Europe of the story»
+
+- **Файл:** `map-mom-europe.png`, **4:3**.
+- **Приложить:** только образец стиля `out/old/cast-karolina-v1.jpg` — он же последний.
+- **Подписи в картинку не рисуются:** приложение кладёт их и метки поверх,
+  как на карте мира Karolina. Вокруг каждой точки нужно свободное место.
+
+| # | Точка | Где на картинке | Что нарисовать | Подпись в приложении |
+|---|---|---|---|---|
+| 1 | Amsterdam | вверху, левее центра | каналы, узкие дома, велосипед | B2 · первый день рождения внука |
+| 2 | Leuven | чуть ниже и южнее п. 1 | площадь старого города, ратуша, велосипеды | B2 · в гостях у дочери |
+| 3 | Vienna | справа, в середине | концертный зал, скрипка | A1 · отсюда оркестр · B2 · «А теперь в Вену?» |
+| 4 | Lisbon | слева, у океана | холмы, жёлтый трамвай | A1 · звонки сыну · B1 · письмо для визы · B2 · начало путешествия |
+| 5 | Tenerife | внизу слева, остров в океане | вулкан, белый дом | B1 · кухня по видео · B2 · кухня и вулкан |
+| — | Алматы | стрелка-самолёт за правым краем | самолётик и пунктир | в Алматы → |
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours. NO text of any kind: no letters, words, numbers, logos, brand marks or signs.
+
+Illustrated story map, aspect ratio 4:3 landscape, seen from above at a slight angle. The LAST attached image is a style reference only: take only the drawing style from it, no people from it.
+
+A simplified, friendly map of western and central Europe with soft blue sea and gentle land shapes, not geographically precise. Exactly five small landmark vignettes, well separated, each with clear empty space around it for a label:
+1. Top, left of centre: canals, narrow gabled houses and a bicycle.
+2. A little below and south of 1: a small old-town square with an ornate town hall and parked bicycles.
+3. Right side, middle: an elegant concert hall with a violin beside it.
+4. Left edge, middle, on the ocean coast: steep hills, tiled roofs and a yellow tram.
+5. Bottom left, a separate island in the ocean: a tall volcano and a white house with a terrace.
+A thin dotted flight path links 4, 5, 1 and 2, and a small plane leaves the picture to the right. No people, no flags, no text.
+```
+
+---
+
+## 10. MAP-ALMATY — «Almaty of the story»
+
+- **Файл:** `map-mom-almaty.png`, **4:3**.
+- **Приложить:** лист `place-mom-palace.png` (вид Дворца), лист `place-mom-flat.png`,
+  образец стиля — **последним**.
+- **Подписи не рисуются:** их кладёт приложение. Горы — вверху картинки (вид на юг).
+
+| # | Точка | Где на картинке | Что нарисовать | Подпись в приложении |
+|---|---|---|---|---|
+| 1 | Home | в центре, крупнее других | жилой дом с подсвеченным окном на 7-м этаже | дом героини, 7-й этаж |
+| 2 | Palace of the Republic | справа от дома, крупно | Дворец с широкой крышей, вечерние огни | A1 · концерт |
+| 3 | Green Bazaar | слева внизу от центра | крытый рынок, яблоки | A1 · яблоки и курага |
+| 4 | Weekend fair | слева | прилавки под навесами, овощи | ярмарка выходного дня, по субботам с соседкой |
+| 5 | Building market | внизу слева | доски, лампы, коробки | A1 · полки и лампы |
+| 6 | Old flat | между 1 и 3 | старый невысокий дом с большими окнами | A1 · белая кухня и конверт |
+| 7 | Café | рядом с 1 | маленькая кофейня со столиком | A1 · кофе и пирог |
+| 8 | Bookshop | рядом с 7 | витрина с книгами | A1 · новая книга |
+| 9 | Airport | у нижнего края справа | взлётная полоса и самолёт | аэропорт |
+| — | Шымкент | дорога уходит за левый край | поезд | ← Шымкент: внучка |
+
+```
+STYLE: warm flat illustration with subtle grain texture, soft shapes, clean dark-navy outlines (#1C2430), gentle shading, mid-century storybook feel; calm and friendly, not cartoonish, not anime, not photorealistic, not 3D. Palette: warm off-white background (#F7F4EE), lavender violet (#7C6FE0), sage green (#2E9E6B), raspberry (#C2447E), warm amber (#DC9A2E), teal (#2F9C93), soft sky blue; no neon colours. NO text of any kind: no letters, words, numbers, logos, brand marks or signs.
+
+Illustrated city map, aspect ratio 4:3 landscape, bird's-eye view. The first attached image shows the concert palace, the second shows the home building: keep their look. The LAST attached image is a style reference only: take only the drawing style from it, no people from it.
+
+A friendly simplified map of a leafy autumn city with straight tree-lined avenues; high snowy mountains run along the TOP edge. Nine places, well separated, each with clear empty space around it for a label: 1) centre, the largest: an apartment building with one warm lit window on the seventh floor; 2) to the right of it: the concert palace with a wide roof and evening lights; 3) lower left of centre: a covered food bazaar with piles of red apples; 4) left side: an open-air weekend fair with striped awnings and vegetables; 5) bottom left: a building-materials market with planks, lamps and boxes; 6) between 1 and 3: an old low house with big windows; 7) next to 1: a small café with one outdoor table; 8) next to the café: a bookshop window; 9) bottom right: a small airport with a plane on the runway. A railway leaves the picture on the left with a small train. No readable signs, no text.
+```
+
+---
+
 ## Поправки (в том же чате)
 
 - **Лицо не похоже:** `Make the face closer to the attached photos: same face shape, eyebrows, eyes and hair. Keep the style, clothes and layout.`
