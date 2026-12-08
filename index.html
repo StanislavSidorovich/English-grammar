@@ -12488,7 +12488,10 @@ document.addEventListener("DOMContentLoaded", function(){
     }
     if(!topicIdOfActive()){ renderToday(); show(); return; }
     // назад по истории браузер сам возвращает прокрутку — поднимаемся после него
-    window.addEventListener("popstate", function(){ setTimeout(show, 60); }, {once:true});
+    // и делает это плавно (scroll-behavior), перебивая нас; на этот переход плавность выключаем
+    var root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    window.addEventListener("popstate", function(){ setTimeout(function(){ show(); root.style.scrollBehavior = ""; }, 60); }, {once:true});
     goHome();
   }
   function sideLevel(id){
@@ -12799,7 +12802,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
 <script>
 /* Версию пишет tools/stamp-version.js — руками не править. */
-var APP_VERSION = "2026-12-08.8";
+var APP_VERSION = "2026-12-08.9";
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
