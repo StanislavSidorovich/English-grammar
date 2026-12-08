@@ -65,6 +65,8 @@ const NAME_TOKENS = {
   dau: { en: 'Sonya', ru: 'Соня Сони Соне Соню Соней Соне' },
   gdau: { en: 'Amira', ru: 'Амира Амиры Амире Амиру Амирой Амире' },
   gson: { en: 'Leo', ru: 'Лео Лео Лео Лео Лео Лео' },
+  // соседка: токен пока только на экране мира, в текстах «Vera» написана живьём — это не нарушение
+  nb: { en: 'Vera', ru: 'Вера Веры Вере Веру Верой Вере', literal: true },
   cous1: { en: 'Lyuba', ru: 'Люба Любы Любе Любу Любой Любе', not: 'Любой' },
   cous2: { en: 'Nadya', ru: 'Надя Нади Наде Надю Надей Наде' },
 };
@@ -336,6 +338,7 @@ function checkNameTokens(html, lineOf, locate) {
 
   // Живое имя вместо токена
   for (const [base, t] of Object.entries(NAME_TOKENS)) {
+    if (t.literal) continue;
     const latin = new RegExp(`(?<![A-Za-z])${t.en}(?![A-Za-z])`, 'g');
     for (const m of rest.matchAll(latin)) {
       report(m.index, 'name', `живое имя «${m[0]}» вместо {{${base}}}`);

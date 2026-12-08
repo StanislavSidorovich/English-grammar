@@ -108,7 +108,7 @@ console.log('4. версия');
 const tokens = [...html.matchAll(/\{\{[^{}\n]*\}\}/g)];
 tokens.forEach((t) => {
   // семья мира Karolina (daughter, son) и мира travel (design/world-mom/plan.md §7)
-  if (!/^\{\{(spell|surname(\.и)?|(hero|daughter|son|son1|son2|dil|dau|gdau|gson|cous1|cous2)(\.[ирдвтп])?)\}\}$/.test(t[0])) fail(`токен ${t[0]} в строке ${lineOf(t.index)} неизвестен`);
+  if (!/^\{\{(spell|surname(\.и)?|(hero|daughter|son|son1|son2|dil|dau|gdau|gson|nb|cous1|cous2)(\.[ирдвтп])?)\}\}$/.test(t[0])) fail(`токен ${t[0]} в строке ${lineOf(t.index)} неизвестен`);
 });
 console.log(`5. токены имени: ${tokens.length}`);
 

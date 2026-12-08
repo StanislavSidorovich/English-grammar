@@ -241,6 +241,13 @@
     display:flex; align-items:center; gap:10px;
   }
   .level-divider::after{content:""; flex:1; height:1px; background:var(--line);}
+  .level-divider.has-toggle::after{display:none;}
+  .lvl-toggle{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:48px; padding:10px 14px;
+    background:var(--card); color:var(--ink); border:1.5px solid var(--line); border-radius:var(--r-md); cursor:pointer; text-align:left; scroll-margin-top:64px;}
+  .level-divider .lvl-toggle span{color:var(--ink); font-size:0.8rem; white-space:normal;}
+  .lvl-toggle i{font-style:normal; font-size:1.3rem; line-height:1; color:var(--muted); transition:transform .15s;}
+  .lvl-toggle[aria-expanded="true"] i{transform:rotate(90deg);}
+  .topic-group.lvl-closed{display:none !important;}
   .level-divider span{
     font-family:var(--font-en); font-weight:800; font-size:0.72rem;
     letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);
@@ -603,6 +610,22 @@
   .spot .place-name{margin:0 0 4px;}
   .spot .cast-list{margin:0;}
   .spot-plate{height:72px; margin:0 0 10px; border-radius:var(--r-lg); font-size:1.8rem;}
+  /* мир travel: схематичная карта */
+  .trip-box{max-width:520px; margin:0 auto 10px;}
+  .trip-map{display:block; width:100%; height:auto; font-family:var(--font-ru);}
+  .map-sea{fill:var(--accent-tint);}
+  .map-land{fill:var(--card); stroke:var(--line-strong); stroke-width:1;}
+  .map-region{fill:var(--muted); font-size:11px; font-weight:700; letter-spacing:0.12em;}
+  .map-route{fill:none; stroke:var(--a1); stroke-width:2; stroke-linecap:round;}
+  .map-route.soon{stroke:var(--muted); stroke-dasharray:3 6; opacity:.55;}
+  .map-dot{fill:var(--a1); stroke:var(--card); stroke-width:2;}
+  .map-dot.soon{fill:var(--muted);}
+  .trip-map text{paint-order:stroke; stroke:var(--card); stroke-width:3px; stroke-linejoin:round;}
+  .map-city{fill:var(--ink); font-family:var(--font-en); font-size:15px; font-weight:800;}
+  .map-ev{fill:var(--ink); font-size:12px; font-weight:600;}
+  .map-ev.soon{fill:var(--muted); font-weight:400;}
+  .chapter-list b{display:block; font-size:0.92rem;}
+  .chapter-list li.soon b{color:var(--muted); font-weight:600;}
   .world-map{position:relative;}
   .world-map img{display:block; width:100%; height:auto; border-radius:var(--r-md);}
   body.dark .world-map img{filter:brightness(.88);}
@@ -1225,6 +1248,12 @@
     .slvl{display:flex; align-items:center; gap:8px; padding:8px 18px 4px; font-family:var(--font-en); font-weight:800; font-size:0.74rem; color:var(--lvl-ink); font-variant-numeric:tabular-nums;}
     .slvl::after{content:""; order:1; flex:1; height:2px; border-radius:2px; background:linear-gradient(90deg, var(--lvl) var(--fill, 0%), var(--track) var(--fill, 0%));}
     .slvl span{order:2; color:var(--muted);}
+    button.slvl{width:100%; min-height:32px; margin:0; background:none; border:0; cursor:pointer; text-align:left;}
+    button.slvl:hover{background:var(--accent-tint);}
+    button.slvl::before{content:"›"; font-size:1rem; line-height:1; color:var(--muted);}
+    button.slvl[aria-expanded="true"]::before{transform:rotate(90deg);}
+    .side-min button.slvl::before{display:none;}
+    .sblk.lvl-closed{display:none;}
     .sblk{margin:0 10px 2px;}
     .sblk-head{width:100%; padding:6px 8px;}
     .sblk-chip{width:22px; height:22px; border-radius:7px; background:var(--blk); color:#fff; font-family:var(--font-en); font-weight:800; font-size:0.72rem; display:grid; place-items:center; flex:none;}
@@ -1955,22 +1984,52 @@
         <li><span class="who-av" aria-hidden="true" data-initial="{{hero}}"></span><div><b class="en">{{hero}}</b><span class="en">She lives in Almaty, on the seventh floor. She designs interiors for her friends, and she is learning English.</span><small>Героиня. Живёт в Алматы на седьмом этаже, делает интерьеры для знакомых и учит английский, чтобы самой ездить к детям.</small></div></li>
         <li><span class="who-av" aria-hidden="true" data-initial="{{son1}}"></span><div><b class="en">{{son1}}</b><span class="en">Her elder son is a student in Lisbon. He studies data. He is {{gdau}}’s dad.</span><small>Старший сын, учится в Лиссабоне. Папа {{gdau.р}}.</small></div></li>
         <li><span class="who-av" aria-hidden="true" data-initial="{{son2}}"></span><div><b class="en">{{son2}}</b><span class="en">Her second son lives in Amsterdam. He has got his own company.</span><small>Второй сын, живёт в Амстердаме, у него свой стартап.</small></div></li>
-        <li><span class="who-av" aria-hidden="true" data-initial="{{dil}}"></span><div><b class="en">{{dil}}</b><span class="en">{{son2}}’s wife is from St Petersburg. Her parents live in Tenerife.</span><small>Невестка, из Петербурга, давно в Амстердаме. Её родители живут на Тенерифе.</small></div></li>
-        <li><span class="who-av" aria-hidden="true" data-initial="{{gson}}"></span><div><b class="en">{{gson}}</b><span class="en">The baby son of {{son2}} and {{dil}}. He can smile, but he can’t talk.</span><small>Внук, живёт с родителями в Амстердаме. Пока только улыбается.</small></div></li>
         <li><span class="who-av" aria-hidden="true" data-initial="{{dau}}"></span><div><b class="en">{{dau}}</b><span class="en">Her daughter is a student in Leuven, in Belgium. She has got a bike.</span><small>Дочь, учится в Лёвене, в Бельгии. Ездит на велосипеде.</small></div></li>
         <li><span class="who-av" aria-hidden="true" data-initial="{{gdau}}"></span><div><b class="en">{{gdau}}</b><span class="en">Her granddaughter is ten. She lives in Shymkent and asks a lot of questions.</span><small>Внучка, ей десять лет, живёт в Шымкенте. Любопытная и любит командовать бабушкой.</small></div></li>
+        <li><span class="who-av" aria-hidden="true" data-initial="{{gson}}"></span><div><b class="en">{{gson}}</b><span class="en">{{son2}}’s baby son. He can smile, but he can’t talk.</span><small>Внук, живёт в Амстердаме. Пока только улыбается.</small></div></li>
       </ul>
     </div>
 
     <div class="reading-block">
-      <div class="text-label">Friends and neighbours · люди рядом</div>
+      <div class="text-label">Next door · соседка</div>
       <ul class="cast-list who-list">
-        <li><span class="who-av" aria-hidden="true" data-initial="V"></span><div><b class="en">Vera</b><span class="en">A neighbour and an old friend. Together they go to the weekend fair.</span><small>Вера — соседка и подруга из того же дома, постарше и очень бодрая. Вместе ездят на ярмарку и по делам.</small></div></li>
-        <li><span class="who-av" aria-hidden="true" data-initial="H"></span><div><b class="en">Hannah</b><span class="en">A new neighbour on the seventh floor. She is from Ireland and teaches English.</span><small>Ханна — новая соседка по площадке, первая, с кем героиня говорит по-английски каждый день.</small></div></li>
-        <li><span class="who-av" aria-hidden="true" data-initial="A"></span><div><b class="en">Aigul</b><span class="en">A friend from school. She has got an old flat in the centre and a new white kitchen.</span><small>Айгуль — подруга со школы и заказчица: ей героиня делает кухню и гостиную.</small></div></li>
-        <li><span class="who-av" aria-hidden="true" data-initial="S"></span><div><b class="en">Stefan</b><span class="en">A violinist from Vienna. He plays second violin.</span><small>Стефан — скрипач из венского оркестра, заблудился у Дворца Республики.</small></div></li>
-        <li><span class="who-av" aria-hidden="true" data-initial="B"></span><div><b class="en">Bakhyt</b><span class="en">A good builder. His favourite word is “tomorrow”.</span><small>Бахыт — прораб: надёжный, но вечно «завтра». В историю войдёт на уровне A2.</small></div></li>
-        <li><span class="who-av" aria-hidden="true" data-initial="C"></span><div><b class="en">Carmen</b><span class="en">She has got a small design studio in Tenerife.</span><small>Кармен — хозяйка маленькой студии интерьеров на Тенерифе. В историю войдёт на уровне B2.</small></div></li>
+        <li><span class="who-av" aria-hidden="true" data-initial="{{nb}}"></span><div><b class="en">{{nb}}</b><span class="en">A neighbour and an old friend from the same building. Together they go to the weekend fair.</span><small>Соседка и подруга из того же дома, очень бодрая. Вместе ездят на ярмарку и по делам.</small></div></li>
+      </ul>
+    </div>
+
+    <div class="reading-block">
+      <div class="text-label">The map · карта и события</div>
+      <div class="trip-box">
+        <svg class="trip-map" viewBox="0 0 360 490" role="img" aria-label="Схема: Алматы и Шымкент на востоке, Амстердам, Лёвен, Вена, Лиссабон и Тенерифе на западе, с событиями истории по уровням">
+          <rect class="map-sea" x="0" y="0" width="360" height="490" rx="14"/>
+          <path class="map-land" d="M14 205 Q4 150 30 120 Q20 70 52 28 Q130 0 215 22 Q268 60 252 130 Q262 190 196 205 Q140 214 112 250 Q60 292 22 266 Z"/>
+          <path class="map-land" d="M158 372 Q190 300 262 270 Q320 238 352 262 L352 478 Q260 492 176 470 Q140 424 158 372 Z"/>
+          <text class="map-region" x="236" y="42">ЕВРОПА</text>
+          <text class="map-region" x="262" y="472">КАЗАХСТАН</text>
+          <path class="map-route soon" d="M322 396 C180 320 8 330 36 232 L34 356 C6 270 6 120 44 46 L34 112"/>
+          <path class="map-route" d="M222 428 Q270 396 322 396"/>
+          <path class="map-route" d="M206 150 Q304 220 322 396"/>
+          <circle class="map-dot soon" cx="44" cy="46" r="6"/>
+          <text x="58" y="42" text-anchor="start"><tspan class="map-city">Amsterdam</tspan><tspan class="map-ev soon" x="58" dy="15">B2 · первый день рождения внука</tspan></text>
+          <circle class="map-dot soon" cx="34" cy="112" r="6"/>
+          <text x="48" y="108" text-anchor="start"><tspan class="map-city">Leuven</tspan><tspan class="map-ev soon" x="48" dy="15">B2 · в гостях у дочери</tspan></text>
+          <circle class="map-dot" cx="206" cy="150" r="6"/>
+          <text x="194" y="146" text-anchor="end"><tspan class="map-city">Vienna</tspan><tspan class="map-ev" x="194" dy="15">A1 · отсюда оркестр</tspan><tspan class="map-ev soon" x="194" dy="15">B2 · «А теперь в Вену?»</tspan></text>
+          <circle class="map-dot" cx="36" cy="232" r="6"/>
+          <text x="50" y="228" text-anchor="start"><tspan class="map-city">Lisbon</tspan><tspan class="map-ev" x="50" dy="15">A1 · звонки сыну</tspan><tspan class="map-ev soon" x="50" dy="15">B1 · письмо для визы</tspan><tspan class="map-ev soon" x="50" dy="15">B2 · начало путешествия</tspan></text>
+          <circle class="map-dot soon" cx="34" cy="356" r="6"/>
+          <text x="48" y="352" text-anchor="start"><tspan class="map-city">Tenerife</tspan><tspan class="map-ev soon" x="48" dy="15">B1 · кухня по видео</tspan><tspan class="map-ev soon" x="48" dy="15">B2 · кухня и вулкан</tspan></text>
+          <circle class="map-dot" cx="322" cy="396" r="6"/>
+          <text x="346" y="308" text-anchor="end"><tspan class="map-city">Almaty</tspan><tspan class="map-ev" x="346" dy="15">A1 · концерт во Дворце</tspan><tspan class="map-ev soon" x="346" dy="15">A2 · звонок в дверь</tspan><tspan class="map-ev soon" x="346" dy="15">B1 · визы и посылка</tspan><tspan class="map-ev soon" x="346" dy="15">B2 · домой с планами</tspan></text>
+          <circle class="map-dot" cx="222" cy="428" r="6"/>
+          <text x="222" y="448" text-anchor="middle"><tspan class="map-city">Shymkent</tspan><tspan class="map-ev" x="222" dy="15">A1 · внучка едет в гости</tspan></text>
+        </svg>
+      </div>
+      <ul class="cast-list chapter-list">
+        <li><b>A1 · «Два билета»</b><small>Осень. Концерт венского оркестра во Дворце Республики и план на лето.</small></li>
+        <li class="soon"><b>A2 · «Звонок в дверь»</b><small>Зима. Новый год с сюрпризом, паспорт и маршрут на холодильнике. Ещё пишется.</small></li>
+        <li class="soon"><b>B1 · «Письмо из Лиссабона»</b><small>Весна. Визы и первый проект по-английски. Ещё пишется.</small></li>
+        <li class="soon"><b>B2 · «Четыре страны, два чемодана»</b><small>Лето. Большое путешествие к детям. Ещё пишется.</small></li>
       </ul>
     </div>
 
@@ -1978,21 +2037,21 @@
       <div class="text-label">Almaty and Shymkent · дома</div>
       <p class="map-hint">Кнопки под местом открывают темы, где оно встречается.</p>
       <div class="spot">
-        <figure class="scene-img"><img src="assets/img/mom-a1-tobe.webp" srcset="assets/img/mom-a1-tobe-640.webp 640w, assets/img/mom-a1-tobe.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="720" alt="The lift opens on the seventh floor: {{hero}} with a bag of apples meets Hannah, a new neighbour hidden behind moving boxes; snowy mountains in the landing window"></figure>
+        <figure class="scene-img"><img src="assets/img/mom-a1-pronouns.webp" srcset="assets/img/mom-a1-pronouns-640.webp 640w, assets/img/mom-a1-pronouns.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="720" alt="In her small study {{hero}} puts three family photos on new shelves: {{son1}} with {{gdau}}, {{dau}} on a bike and baby {{gson}}; mountains in the window"></figure>
         <h3 class="place-name">Home <small>· квартира на седьмом этаже</small></h3>
-        <ul class="cast-list"><li><span class="en">A flat near the centre of Almaty, with mountains in every window. Hannah lives on the same floor.</span><small>Дом героини: горы в окнах, лифт, на площадке — соседка.</small></li></ul>
+        <ul class="cast-list"><li><span class="en">A flat near the centre of Almaty, with mountains in every window and family photos on the shelves.</span><small>Дом героини: горы в окнах, на полках — фотографии семьи.</small></li></ul>
         <div class="spot-links"><button type="button" class="place-link" data-topic-link="a1-tobe"></button><button type="button" class="place-link" data-topic-link="a1-pronouns"></button><button type="button" class="place-link" data-topic-link="a1-prepositions"></button><button type="button" class="place-link" data-topic-link="a1-someany"></button></div>
       </div>
       <div class="spot">
-        <figure class="scene-img"><img src="assets/img/mom-a1-articles.webp" srcset="assets/img/mom-a1-articles-640.webp 640w, assets/img/mom-a1-articles.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="720" alt="In a new white kitchen with a green velvet sofa, Aigul happily gives {{hero}} a white envelope; tall old windows with yellow trees and mountains"></figure>
-        <h3 class="place-name">Aigul’s flat <small>· квартира Айгуль</small></h3>
-        <ul class="cast-list"><li><span class="en">An old flat in the centre: a white kitchen, a green sofa and an envelope.</span><small>Первый проект: белая кухня, зелёный диван и конверт с подарком.</small></li></ul>
+        <div class="spot-plate" aria-hidden="true">T</div>
+        <h3 class="place-name">The first project <small>· старая квартира в центре</small></h3>
+        <ul class="cast-list"><li><span class="en">An old flat in the centre: a white kitchen, a green sofa and an envelope.</span><small>Белая кухня, зелёный диван и конверт с подарком.</small></li></ul>
         <div class="spot-links"><button type="button" class="place-link" data-topic-link="a1-articles"></button><button type="button" class="place-link" data-topic-link="a1-pronouns"></button></div>
       </div>
       <div class="spot">
-        <figure class="scene-img"><img src="assets/img/mom-a1-plurals.webp" srcset="assets/img/mom-a1-plurals-640.webp 640w, assets/img/mom-a1-plurals.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="720" alt="At a building market, Vera happily carries two lamps to a dark grey car while a tired {{hero}} pushes long shelf boxes into the open boot; poplars and mountains behind"></figure>
+        <figure class="scene-img"><img src="assets/img/mom-a1-plurals.webp" srcset="assets/img/mom-a1-plurals-640.webp 640w, assets/img/mom-a1-plurals.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="720" alt="At a building market, {{nb}} happily carries two lamps to a dark grey car while a tired {{hero}} pushes long shelf boxes into the open boot; poplars and mountains behind"></figure>
         <h3 class="place-name">Building market <small>· строительный рынок и ярмарка</small></h3>
-        <ul class="cast-list"><li><span class="en">Shelves, boxes and lamps in the week; fruit and vegetables at the weekend fair on Saturdays.</span><small>За полками и лампами — на строительный рынок, по субботам с Верой — на ярмарку выходного дня.</small></li></ul>
+        <ul class="cast-list"><li><span class="en">Shelves, boxes and lamps in the week; fruit and vegetables at the weekend fair on Saturdays.</span><small>За полками и лампами — на строительный рынок, по субботам вместе с соседкой — на ярмарку выходного дня.</small></li></ul>
         <div class="spot-links"><button type="button" class="place-link" data-topic-link="a1-plurals"></button></div>
       </div>
       <div class="spot">
@@ -2002,7 +2061,7 @@
         <div class="spot-links"><button type="button" class="place-link" data-topic-link="a1-demonstratives"></button></div>
       </div>
       <div class="spot">
-        <figure class="scene-img"><img src="assets/img/mom-a1-imperatives.webp" srcset="assets/img/mom-a1-imperatives-640.webp 640w, assets/img/mom-a1-imperatives.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="720" alt="In front of the Palace of the Republic, {{hero}} shows the way to a violinist with a violin case while {{gdau}} whispers a hint; evening lights and mountains"></figure>
+        <figure class="scene-img"><img src="assets/img/mom-a1-questionwords.webp" srcset="assets/img/mom-a1-questionwords-640.webp 640w, assets/img/mom-a1-questionwords.webp 960w" sizes="(min-width:700px) 640px, calc(100vw - 32px)" loading="lazy" decoding="async" width="960" height="720" alt="In a taxi at dusk {{gdau}} waves at {{hero}}'s phone, where {{son1}} laughs from an old yellow tram; the lit Palace of the Republic ahead"></figure>
         <h3 class="place-name">Palace of the Republic <small>· Дворец Республики</small></h3>
         <ul class="cast-list"><li><span class="en">An orchestra from Vienna plays here. Row seven, seats seven and eight.</span><small>Концерт венского оркестра: седьмой ряд, места семь и восемь.</small></li></ul>
         <div class="spot-links"><button type="button" class="place-link" data-topic-link="a1-thereis"></button><button type="button" class="place-link" data-topic-link="a1-questionwords"></button><button type="button" class="place-link" data-topic-link="a1-imperatives"></button><button type="button" class="place-link" data-topic-link="a1-can"></button><button type="button" class="place-link" data-topic-link="a1-pastbe"></button></div>
@@ -2027,12 +2086,12 @@
       <div class="spot">
         <div class="spot-plate" aria-hidden="true">T</div>
         <h3 class="place-name">Tenerife <small>· Тенерифе</small></h3>
-        <ul class="cast-list"><li><span class="en">{{dil}}’s parents live here, near the ocean and the Teide volcano.</span><small>Дом родителей невестки, океан и вулкан Тейде. Весной здесь понадобится новая кухня.</small></li></ul>
+        <ul class="cast-list"><li><span class="en">An island with the ocean and the Teide volcano.</span><small>Остров с океаном и вулканом Тейде. Весной здесь понадобится новая кухня.</small></li></ul>
       </div>
       <div class="spot">
         <div class="spot-plate" aria-hidden="true">A</div>
         <h3 class="place-name">Amsterdam <small>· Амстердам</small></h3>
-        <ul class="cast-list"><li><span class="en">{{son2}}, {{dil}} and {{gson}} live here. Canals, bikes and parks.</span><small>Каналы, велосипеды, и {{gson.и}} в коляске.</small></li></ul>
+        <ul class="cast-list"><li><span class="en">{{son2}} and {{gson}} live here. Canals, bikes and parks.</span><small>Каналы, велосипеды, и {{gson.и}} в коляске.</small></li></ul>
         <div class="spot-links"><button type="button" class="place-link" data-topic-link="a1-tobe"></button></div>
       </div>
       <div class="spot">
@@ -2044,7 +2103,7 @@
       <div class="spot">
         <div class="spot-plate" aria-hidden="true">V</div>
         <h3 class="place-name">Vienna <small>· Вена</small></h3>
-        <ul class="cast-list"><li><span class="en">The orchestra and Stefan are from here.</span><small>Отсюда приехал оркестр. Услышать его в Вене — тихая мечта героини.</small></li></ul>
+        <ul class="cast-list"><li><span class="en">The orchestra from the concert is from here.</span><small>Отсюда приехал оркестр. Услышать его в Вене — тихая мечта героини.</small></li></ul>
         <div class="spot-links"><button type="button" class="place-link" data-topic-link="a1-thereis"></button><button type="button" class="place-link" data-topic-link="a1-imperatives"></button></div>
       </div>
     </div>
@@ -7993,6 +8052,7 @@
         dau:{en:"Sonya", ru:ruForms("Соня Сони Соне Соню Соней Соне")},
         gdau:{en:"Amira", ru:ruForms("Амира Амиры Амире Амиру Амирой Амире")},
         gson:{en:"Leo", ru:ruForms("Лео Лео Лео Лео Лео Лео")},
+        nb:{en:"Vera", ru:ruForms("Вера Веры Вере Веру Верой Вере")},   // соседка; пока только на экране мира
         cous1:{en:"Lyuba", ru:ruForms("Люба Любы Любе Любу Любой Любе")},
         cous2:{en:"Nadya", ru:ruForms("Надя Нади Наде Надю Надей Наде")}
       }
@@ -8124,7 +8184,7 @@
   function spellName(s){
     return s.toUpperCase().split(/[ '\-]+/).map(function(w){ return w.split("").join("-"); }).join(" ");
   }
-  var HERO_TOKEN = /\{\{(hero|surname|spell|daughter|son1|son2|son|dil|dau|gdau|gson|cous1|cous2)(?:\.([ирдвтп]))?\}\}/g;
+  var HERO_TOKEN = /\{\{(hero|surname|spell|daughter|son1|son2|son|dil|dau|gdau|gson|nb|cous1|cous2)(?:\.([ирдвтп]))?\}\}/g;
   function heroText(s){
     if(s.indexOf("{{") === -1) return s;
     return s.replace(HERO_TOKEN, function(all, who, form){
@@ -9553,6 +9613,7 @@
     document.querySelectorAll(".topic-screen").forEach(function(s){ s.classList.remove("active"); });
     document.getElementById("home").classList.add("active");
     document.body.classList.remove("topic-open");
+    openLevelFor(scrollToId);
     var row = scrollToId ? document.querySelector('#home [data-open="'+scrollToId+'"]') : null;
     // на ноутбуке список тем скрыт (он в панели) — тогда просто наверх
     if(row && row.offsetParent){ row.scrollIntoView({block:"center"}); }
@@ -9839,8 +9900,45 @@
     }
   });
 
+  // ---------- Уровни на главной: раскрыт один ----------
+  // Заголовок уровня (.level-divider перед первым блоком) становится кнопкой.
+  function levelIdOfGroup(key){
+    var l = LEVEL_DEFS.filter(function(d){ return d.groups.indexOf(key) !== -1; })[0];
+    return l ? l.id : null;
+  }
+  function openLevel(id){
+    LEVEL_DEFS.forEach(function(lvl){
+      var on = lvl.id === id;
+      lvl.groups.forEach(function(key){ document.getElementById(key).classList.toggle("lvl-closed", !on); });
+      var b = document.querySelector('.lvl-toggle[data-level-toggle="' + lvl.id + '"]');
+      if(b) b.setAttribute("aria-expanded", String(on));
+    });
+  }
+  function openLevelFor(topicId){
+    var row = topicId && document.querySelector('#home .topic-group [data-open="' + topicId + '"]');
+    if(row) openLevel(levelIdOfGroup(row.closest(".topic-group").id));
+    return !!row;
+  }
+  LEVEL_DEFS.forEach(function(lvl){
+    var head = document.getElementById(lvl.groups[0]).previousElementSibling;
+    var span = head.querySelector("span");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lvl-toggle"; b.dataset.levelToggle = lvl.id;
+    b.setAttribute("aria-controls", lvl.groups.join(" "));
+    b.innerHTML = '<span>' + span.textContent + '</span><i aria-hidden="true">›</i>';
+    head.replaceChild(b, span);
+    head.classList.add("has-toggle");
+    b.addEventListener("click", function(){
+      openLevel(b.getAttribute("aria-expanded") === "true" ? null : lvl.id);
+      // раскрытый выше уровень схлопнулся — не даём заголовку уехать за экран
+      if(b.getBoundingClientRect().top < 60) b.scrollIntoView({block:"start"});
+    });
+  });
+  if(!openLevelFor(lsGet(LAST_TOPIC_KEY))) openLevel("a1");
+
   document.querySelectorAll(".timebar button").forEach(function(btn){
     btn.addEventListener("click", function(){
+      openLevel(levelIdOfGroup(btn.dataset.target));
       var target = document.getElementById(btn.dataset.target);
       if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
     });
@@ -12024,7 +12122,7 @@
      списков тем и слов здесь нет, поэтому правка текстов (миры, шаг W)
      колонку не ломает. */
   var SIDE_KEY = "egSideV1";
-  var sideEl = null, wordsEl = null, sideBlkSeen = null;
+  var sideEl = null, wordsEl = null, sideBlkSeen = null;   // sideBlkSeen — и для уровней панели
 
   function levelOf(groupId){
     return LEVEL_DEFS.filter(function(l){ return l.groups.indexOf(groupId) !== -1; })[0];
@@ -12052,10 +12150,10 @@
       '<button type="button" class="stool" data-foot="world" title="Сменить мир">' + svgIcon("compass") + '<span class="slbl">Сменить мир</span></button>' +
       '<div class="side-sec" id="sideTotal"></div>';
     LEVEL_DEFS.forEach(function(lvl){
-      html += '<div class="slvl" data-lvl="' + lvl.id + '" style="--lvl:var(--' + lvl.id + '); --lvl-ink:var(--' + lvl.id + '-ink)">' + lvl.label + '<span></span></div>';
+      html += '<button type="button" class="slvl" data-side="lvl" data-lvl="' + lvl.id + '" aria-expanded="false" style="--lvl:var(--' + lvl.id + '); --lvl-ink:var(--' + lvl.id + '-ink)">' + lvl.label + '<span></span></button>';
       lvl.groups.forEach(function(key){
         var b = blockParts(key);
-        html += '<div class="sblk" data-blk="' + key + '" style="--blk:var(--' + lvl.id + ')">' +
+        html += '<div class="sblk lvl-closed" data-blk="' + key + '" data-of="' + lvl.id + '" style="--blk:var(--' + lvl.id + ')">' +
           '<button type="button" class="sblk-head" data-side="blk" aria-expanded="false" title="' + spEsc(BLOCKS[key].label) + '"><span class="sblk-chip">' + b.num + '</span>' +
           '<span class="sblk-name">' + spEsc(b.name) + '<small>' + spEsc(b.sub) + '</small></span><span class="sblk-count"></span><span class="schev" aria-hidden="true">›</span></button><div class="sblk-list">' +
           blockTopics(key).map(function(id){
@@ -12101,6 +12199,8 @@
         if(topicIdOfActive()) goHome(); else window.scrollTo(0, 0);
       } else if(act === "toggle"){
         setSideMin(!document.body.classList.contains("side-min"));
+      } else if(act === "lvl"){
+        sideLevel(b.getAttribute("aria-expanded") === "true" ? null : b.dataset.lvl);
       } else if(act === "blk"){
         var box = b.closest(".sblk");
         if(document.body.classList.contains("side-min")){ setSideMin(false); box.classList.add("open"); }
@@ -12111,6 +12211,10 @@
     var min = false;
     try{ min = localStorage.getItem(SIDE_KEY) === "min"; }catch(e){}
     setSideMin(min);
+  }
+  function sideLevel(id){
+    sideEl.querySelectorAll(".slvl").forEach(function(h){ h.setAttribute("aria-expanded", String(h.dataset.lvl === id)); });
+    sideEl.querySelectorAll(".sblk").forEach(function(box){ box.classList.toggle("lvl-closed", box.dataset.of !== id); });
   }
   function setSideMin(on){
     document.body.classList.toggle("side-min", on);
@@ -12153,6 +12257,8 @@
       var last = lsGet(LAST_TOPIC_KEY);
       focus = (last && blockOf(last)) || "a1";
     }
+    // раскрываем уровень, только когда сменился блок: ручной выбор не сбиваем
+    if(sideBlkSeen !== focus) sideLevel(levelOf(focus).id);
     LEVEL_DEFS.forEach(function(lvl){
       var n = 0, all = 0;
       lvl.groups.forEach(function(key){
@@ -12368,7 +12474,7 @@
 
 <script>
 /* Версию пишет tools/stamp-version.js — руками не править. */
-var APP_VERSION = "2026-12-08.1";
+var APP_VERSION = "2026-12-08.2";
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
