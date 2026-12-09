@@ -126,11 +126,11 @@ Bakhyt и героиня — «вы».
 <p class="dline"><span class="speaker">Bakhyt:</span> He was having a bath. He was singing, and he wasn't looking at the water.</p>
 <p class="dline"><span class="speaker">{{hero}}:</span> Singing! And the ceiling?</p>
 <p class="dline"><span class="speaker">Bakhyt:</span> No problem. I can fix it tomorrow.</p>
-<p class="dline"><span class="speaker">{{hero}}:</span> Tomorrow? You were saying "tomorrow" all autumn!</p>
+<p class="dline"><span class="speaker">{{hero}}:</span> Tomorrow? You were always saying "tomorrow" in autumn!</p>
 </div>
 <button class="btn btn-translate" type="button">Показать перевод</button>
-<p class="ru-translation"><b>{{hero.и}}:</b> Бахыт, на новом столе у Айгуль вода! Что случилось?<br><b>Бахыт:</b> Когда я приехал, вода уже лилась с потолка.<br><b>{{hero.и}}:</b> А что вы делали в девять? У вас здесь в девять была встреча.<br><b>Бахыт:</b> Я был за рулём. Пробки были жуткие.<br><b>{{hero.и}}:</b> А сосед сверху? Он что делал?<br><b>Бахыт:</b> Принимал ванну. Пел и на воду не смотрел.<br><b>{{hero.и}}:</b> Пел! А потолок?<br><b>Бахыт:</b> Не проблема. Завтра могу починить.<br><b>{{hero.и}}:</b> Завтра? Вы всю осень говорили «завтра»!</p>
-<p class="why-note"><b>Почему так:</b> «алиби» — вопрос о том, что шло в тот момент: What were you doing at nine? — I was driving. was coming … when I arrived: вода уже лилась (длинное), а он приехал (короткое). Отрицание — wasn't looking. You were saying "tomorrow" all autumn — повторялось всё это время.</p>
+<p class="ru-translation"><b>{{hero.и}}:</b> Бахыт, на новом столе у Айгуль вода! Что случилось?<br><b>Бахыт:</b> Когда я приехал, вода уже лилась с потолка.<br><b>{{hero.и}}:</b> А что вы делали в девять? У вас здесь в девять была встреча.<br><b>Бахыт:</b> Я был за рулём. Пробки были жуткие.<br><b>{{hero.и}}:</b> А сосед сверху? Он что делал?<br><b>Бахыт:</b> Принимал ванну. Пел и на воду не смотрел.<br><b>{{hero.и}}:</b> Пел! А потолок?<br><b>Бахыт:</b> Не проблема. Завтра могу починить.<br><b>{{hero.и}}:</b> Завтра? Вы осенью вечно говорили «завтра»!</p>
+<p class="why-note"><b>Почему так:</b> «алиби» — вопрос о том, что шло в тот момент: What were you doing at nine? — I was driving. was coming … when I arrived: вода уже лилась (длинное), а он приехал (короткое). Отрицание — wasn't looking. You were always saying "tomorrow" — always + was/were + -ing: так ворчат о том, что повторялось и раздражало.</p>
 </div>
 </div>
 ```
@@ -168,12 +168,12 @@ Bakhyt и героиня — «вы».
 <p class="dline"><span class="speaker">Hannah:</span> I get up at eight, and then I look for my keys.</p>
 <p class="dline"><span class="speaker">{{hero}}:</span> Every morning?</p>
 <p class="dline"><span class="speaker">Hannah:</span> Every morning. My first lesson starts at nine, and my pupils don't like waiting.</p>
-<p class="dline"><span class="speaker">{{hero}}:</span> Does your best pupil live on the seventh floor?</p>
+<p class="dline"><span class="speaker">{{hero}}:</span> Does your best pupil live next door?</p>
 <p class="dline"><span class="speaker">Hannah:</span> Yes, she does. And she always does her homework!</p>
 </div>
 <button class="btn btn-translate" type="button">Показать перевод</button>
-<p class="ru-translation"><b>Ханна:</b> Во сколько ты обычно встаёшь?<br><b>{{hero.и}}:</b> В шесть. Варю кофе и смотрю на горы.<br><b>Ханна:</b> Каждое утро? И не надоедает?<br><b>{{hero.и}}:</b> Нет. Они каждый день разные. А ты что делаешь по утрам?<br><b>Ханна:</b> Встаю в восемь, а потом ищу ключи.<br><b>{{hero.и}}:</b> Каждое утро?<br><b>Ханна:</b> Каждое. Первый урок у меня в девять, а мои ученики ждать не любят.<br><b>{{hero.и}}:</b> А твоя лучшая ученица живёт на седьмом этаже?<br><b>Ханна:</b> Да. И она всегда делает домашнее задание!</p>
-<p class="why-note"><b>Почему так:</b> вопросы о привычках — do/does + подлежащее + глагол: What time do you get up? Does your best pupil live…? В кратком ответе повторяют do/does: No, I don't. Yes, she does. -s есть только у he/she/it: my lesson starts, но my pupils don't like.</p>
+<p class="ru-translation"><b>Ханна:</b> Во сколько ты обычно встаёшь?<br><b>{{hero.и}}:</b> В шесть. Варю кофе и смотрю на горы.<br><b>Ханна:</b> Каждое утро? И не надоедает?<br><b>{{hero.и}}:</b> Нет. Они каждый день разные. А ты что делаешь по утрам?<br><b>Ханна:</b> Встаю в восемь, а потом ищу ключи.<br><b>{{hero.и}}:</b> Каждое утро?<br><b>Ханна:</b> Каждое. Первый урок у меня в девять, а мои ученики ждать не любят.<br><b>{{hero.и}}:</b> А твоя лучшая ученица живёт по соседству?<br><b>Ханна:</b> Да. И она всегда делает домашнее задание!</p>
+<p class="why-note"><b>Почему так:</b> вопросы о привычках — do/does + подлежащее + глагол: What time do you get up? Does your best pupil live next door? В кратком ответе повторяют do/does: No, I don't. Yes, she does. -s есть только у he/she/it: my lesson starts, но my pupils don't like.</p>
 </div>
 </div>
 ```
@@ -360,3 +360,15 @@ Bakhyt и героиня — «вы».
    в каноне neutral. С Hannah с зимы — «ты» (в A1 при знакомстве было «вы»).
 10. **Первые шаги {{gson.р}}** (диалог темы 5) — заготовка под финал B2, где он
     идёт к бабушке.
+
+## Решения хаба (09.12)
+
+- Черновик принят; правки хаба: Bakhyt — «You were always saying "tomorrow"»
+  (always + Past Continuous вместо «all autumn»); Hannah — «Does your best
+  pupil live next door?» (лучшая ученица — сама героиня).
+- Сомнения 2, 4–10 — оставить как есть. Слова на границе A2 — оставить,
+  перевод по тапу.
+- Сомнение 1 (сёстры) — запасной вариант с {{son2}} остаётся до разрешения.
+- Сомнение 3 ({{son1}} летит в Шымкент к дочери) — оставить; спросить
+  хозяина, нет ли тут чувствительного для семьи.
+- Замены в заданиях «по желанию» — принять все, делать при встраивании.
