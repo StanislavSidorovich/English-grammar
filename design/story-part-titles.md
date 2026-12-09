@@ -43,6 +43,20 @@
 | karolina | `a1-someany` · some / any | 12 | Ни минуты свободной | Not a minute to spare |
 | karolina | `a1-pastbe` · was / were | 13 | Снова все вместе | Together again |
 
+## Части главы A2
+
+Черновик от 09.12.2026 по `design/world-mom/a2-texts.md`. Пока только мир
+travel. id тем A2 — значения `data-tense` в `index.html`.
+
+| мир | тема | часть | ru | en |
+|---|---|---|---|---|
+| travel | `past-simple` · Past Simple | 1 | Гость под Новый год | A New Year's guest |
+| travel | `past-continuous` · Past Continuous | 2 | Кто знал про сюрприз? | Who knew about the surprise? |
+| travel | `present-simple` · Present Simple | 3 | Неделя в тапочках | A week in slippers |
+| travel | `present-continuous` · Present Continuous | 4 | Только не улыбайся! | Please don't smile! |
+| travel | `future-simple` · Future Simple | 5 | Карта на холодильнике | The map on the fridge |
+| travel | `future-continuous` · Future Continuous | 6 | В это время в июле | This time in July |
+
 ## Главы A1–B2
 
 Русские названия глав уже задают каноны (`design/world/plan.md` §2,
