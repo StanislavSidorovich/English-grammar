@@ -12,12 +12,12 @@
 // Only bump it if you change *which files* are precached (e.g. add/rename
 // a font or icon in STATIC_ASSETS) — that's what forces old cached static
 // files to be dropped on activate.
-const CACHE_NAME = 'grammar-a1-b2-v5';
+const CACHE_NAME = 'grammar-a1-b2-v6';
 
 //  - VERSION — штамп релиза (tools/stamp-version.js). Нужен, чтобы sw.js
 //    менялся при каждом релизе: браузер видит новый воркер и ставит его.
 //    Кэши он не трогает — их имя выше. Руками не править.
-const VERSION = '2026-12-08.11';
+const VERSION = '2026-12-09.3';
 
 //  - Картинки (assets/img/*.webp) — отдельный кэш, который activate не стирает.
 //    Версии -640 кладутся сразу при установке, полные — при первом показе;

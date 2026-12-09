@@ -1425,6 +1425,74 @@
     .words-col.on-quiz .wc-toggle{display:inline;}
     .words-col.on-quiz:not(.show) .wc-words{display:none;}
   }
+
+  /* ---------- K3 · лестница подсказок: вспомнить самой → опора → ответ ----------
+     Перенесено из «Жалғау». Все краски — переключаемые токены, поэтому в
+     тёмной теме отдельных правил нет. Шпаргалка: телефон — шторка снизу;
+     ноутбук и планшет боком — панель справа; ≥1280 — в колонке слов. */
+  .btn-hint{background:transparent; border:1.5px solid var(--tint-color,var(--accent)); color:var(--ink); display:inline-flex; align-items:center; gap:6px;}
+  .btn-hint .ic{width:17px; height:17px;}
+  .btn-hint[aria-pressed="true"]{background:var(--tint-color,var(--accent)); color:#fff;}
+  .hint-tip{margin:8px 0 0; padding:8px 12px; border-radius:var(--r-sm); background:var(--accent-tint); color:var(--ink); font-size:0.84rem; line-height:1.45;}
+  .btn-retry{margin-top:10px; background:transparent; color:var(--ink); border:1.5px solid var(--line-strong);}
+  .hint-tag{display:inline-block; vertical-align:middle; margin:0 4px; padding:1px 7px; border-radius:20px; line-height:1.5;
+    border:1px dashed var(--muted); color:var(--muted); font-family:var(--font-ru); font-size:0.68rem; font-weight:700; white-space:nowrap;}
+  input.blank.shown, select.mc.shown{border-style:dashed; border-color:var(--muted); background:transparent; color:var(--muted); opacity:1;}
+  .qhelp{display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center; margin:2px 0 4px 20px; line-height:1.4;}
+  .qhelp-n{font-family:var(--font-ru); font-weight:500; font-size:0.76rem; color:var(--muted);}
+  .wbank-btn{background:none; border:none; padding:6px 0; min-height:32px; color:var(--accent-ink); font-family:var(--font-ru);
+    font-size:0.8rem; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
+  .wbank{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:4px 0 0;}
+  .wbank-cap{font-family:var(--font-ru); font-weight:500; font-size:0.76rem; color:var(--muted); margin-right:2px;}
+  .wbank-chip{font-family:var(--font-en); font-size:0.93rem; font-weight:700; padding:6px 14px; min-height:40px; min-width:48px; border-radius:var(--r-sm);
+    border:1.5px solid var(--line-strong); background:var(--card); color:var(--ink); cursor:pointer;}
+  .wbank-chip[aria-pressed="true"]{border-color:var(--accent-ink); background:var(--accent-tint);}
+  .wbank-chip:active{transform:translateY(1px);}
+  .review-pct.hinted{color:var(--muted);}
+
+  .cheat{position:fixed; left:0; right:0; bottom:0; z-index:75; background:var(--card); color:var(--ink);
+    border-radius:16px 16px 0 0; box-shadow:0 -6px 28px rgba(0,0,0,0.22); display:flex; flex-direction:column;
+    max-height:var(--cheat-max,46vh); transform:translateY(105%); transition:transform .22s ease; font-family:var(--font-ru);}
+  .cheat.open{transform:translateY(0);}
+  .cheat[hidden]{display:none;}
+  .cheat-grab{width:42px; height:5px; border-radius:3px; background:var(--line-strong); margin:8px auto 0; flex:none;}
+  .cheat-head{display:flex; align-items:center; gap:8px; padding:8px 14px 4px 16px; flex:none; touch-action:none;}
+  .cheat-title{flex:1; min-width:0; font-size:0.74rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted);}
+  .cheat-title span{color:var(--ink); text-transform:none; letter-spacing:0; font-size:0.92rem; font-family:var(--font-en);}
+  .cheat-x{flex:none; width:36px; height:36px; border-radius:50%; border:1.5px solid var(--line-strong); background:transparent; color:var(--ink);
+    font-size:1.2rem; line-height:1; cursor:pointer;}
+  .cheat-note{margin:0 16px 6px; font-size:0.76rem; color:var(--muted); line-height:1.35; flex:none;}
+  .cheat-body{overflow:auto; padding:2px 16px 8px; overscroll-behavior:contain; font-size:0.93rem; line-height:1.5; flex:1 1 auto;}
+  .cheat-body p{margin:6px 0 8px;}
+  .cheat-body .en{font-weight:700;}
+  .cheat-body table{width:100%; border-collapse:collapse; margin:6px 0 10px; font-size:0.84rem;}
+  .cheat-body th, .cheat-body td{text-align:left; padding:4px 8px 4px 0; border-bottom:1px solid var(--line);}
+  .cheat-verbs{display:block; margin:4px 0 6px; min-height:40px; padding:6px 14px; border-radius:20px; border:1.5px solid var(--line-strong);
+    background:transparent; color:var(--ink); font:inherit; font-size:0.84rem; font-weight:700; cursor:pointer;}
+  .cheat-foot{flex:none; padding:8px 16px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);}
+  .cheat-rule{background:none; border:none; padding:4px 0; color:var(--accent-ink); font:inherit; font-size:0.84rem; font-weight:700; cursor:pointer;}
+  body.cheat-on .topic-screen{padding-bottom:calc(var(--cheat-h,0px) + 24px);}
+  @media (prefers-reduced-motion:reduce){ .cheat{transition:none;} }
+  @media (min-width:1024px), (min-width:840px) and (orientation:landscape){
+    .cheat{left:auto; top:0; width:min(360px, 44vw); max-height:none; border-radius:0;
+      border-left:1px solid var(--line); box-shadow:-8px 0 28px rgba(0,0,0,0.14); transform:translateX(105%);}
+    .cheat.open{transform:translateX(0);}
+    .cheat-grab{display:none;}
+    .cheat-head{padding-top:18px;}
+    body.cheat-on .topic-screen{padding-bottom:0;}
+  }
+  /* на ноутбуке панель не закрывает задания, а отодвигает их */
+  @media (min-width:840px) and (max-width:1023px) and (orientation:landscape){ .cheat{width:300px;} body.cheat-on{padding-right:300px;} }
+  @media (min-width:1024px) and (max-width:1279px){ body.cheat-on{padding-right:min(360px, 44vw);} }
+  @media (min-width:1280px){
+    body.cheat-on:not(.has-words){padding-right:360px;}
+    body.has-words .words-col.cheat-on{padding:0;}
+    .words-col.cheat-on > :not(.cheat){display:none !important;}
+    .words-col .cheat.cheat-incol{position:static; transform:none; transition:none; width:auto; max-height:none; box-shadow:none; border:none; border-radius:var(--r-lg);}
+    .words-col .cheat.cheat-incol .cheat-head{padding-top:12px;}
+    .words-col .cheat.cheat-incol .cheat-body{overflow:visible;}
+    .words-col .cheat.cheat-incol .cheat-foot{padding-bottom:12px;}
+  }
 </style>
 </head>
 <body>
@@ -2578,6 +2646,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">You are</b> ready. — даже если «you» значит «ты» (один человек), форма всё равно <b class="en">are</b>, как с «мы/они».</p>
 </div>
 <div data-world="karolina" class="trap"><b>you — всегда are, даже про одного человека:</b> в русском «ты» — единственное число, и хочется сказать <span class="en">you is</span>. Но в английском <span class="en">you</span> грамматически ведёт себя как «they» — всегда <span class="en">are</span>, один человек перед тобой или несколько. <span class="en">Are you ready?</span> — и одному коллеге, и всей команде.</div><div data-world="travel" class="trap"><b>you — всегда are, даже про одного человека:</b> в русском «ты» — единственное число, и хочется сказать <span class="en">you is</span>. Но в английском <span class="en">you</span> грамматически ведёт себя как «they» — всегда <span class="en">are</span>, один человек перед тобой или несколько. <span class="en">Are you ready?</span> — и одной подруге, и всей семье.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>I <b>am</b> · he, she, it <b>is</b> · you, we, they <b>are</b>.</p>
+<p>Нет: <span class="en">am not, isn't, aren't</span>.</p>
+<p>Вопрос — глагол вперёд: <span class="en">Is he at home?</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -2656,7 +2729,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="a1-tobe">
+  <div class="pane pane-quiz" data-tense="a1-tobe" data-bank-row="am|is|are ; isn't|aren't|am not">
     <p class="quiz-instruction">Впиши нужную форму глагола to be (am / is / are) целиком.</p>
     <div class="qitem" data-world="karolina"><span class="qnum">1.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="am" spellcheck="false" style="width:4em;"/> a manager.</div><div class="qitem" data-world="travel"><span class="qnum">1.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="am" spellcheck="false" style="width:4em;"/> an interior designer.</div><div class="qitem" data-world="karolina"><span class="qnum">2.</span> My children <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="are" spellcheck="false" style="width:4em;"/> at school.</div><div class="qitem" data-world="travel"><span class="qnum">2.</span> My children <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="are" spellcheck="false" style="width:4em;"/> in Europe.</div><div class="qitem" data-world="karolina"><span class="qnum">3.</span> Выбери правильный вариант: My daughter
           <select class="mc" data-answer="is">
@@ -2674,7 +2747,6 @@ document.addEventListener("DOMContentLoaded", function(){
 </select> ten.
         </div><div class="qitem" data-world="karolina"><span class="qnum">4.</span> My manager <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="isn't|is not" spellcheck="false" style="width:6em;"/> in the office today. <span class="hint">(отрицание)</span></div><div class="qitem" data-world="travel"><span class="qnum">4.</span> My phone <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="isn't|is not" spellcheck="false" style="width:6em;"/> in my bag. <span class="hint">(отрицание)</span></div><div class="qitem" data-world="karolina"><span class="qnum">5.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Are" spellcheck="false" style="width:4em;"/> you ready for the meeting?</div><div class="qitem" data-world="travel"><span class="qnum">5.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Are" spellcheck="false" style="width:4em;"/> you ready for the concert?</div><div class="qitem"><span class="qnum">6.</span> We <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="are" spellcheck="false" style="width:4em;"/> from Almaty.</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="a1-havegot">
@@ -2717,6 +2789,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p data-world="karolina"><b class="en">I have two children.</b> — то же самое значение, более нейтрально и универсально (в том числе в письме).</p><p data-world="travel"><b class="en">I have three children.</b> — то же самое значение, более нейтрально и универсально (в том числе в письме).</p>
 </div>
 <div data-world="karolina" class="trap"><b>got без have/has — ошибка:</b> <span class="en">got</span> сам по себе не работает как «иметь» — нужен <span class="en">have</span> или <span class="en">has</span> перед ним. Неверно: <span class="en">She got a meeting</span>. Верно: <span class="en">She has got a meeting</span>. И в вопросе не добавляется отдельное <span class="en">do</span> — вопрос строится прямо через <span class="en">Have/Has</span>: <span class="en">Have you got time?</span>, а не <span class="en">Do you have got time?</span>.</div><div data-world="travel" class="trap"><b>got без have/has — ошибка:</b> <span class="en">got</span> сам по себе не работает как «иметь» — нужен <span class="en">have</span> или <span class="en">has</span> перед ним. Неверно: <span class="en">She got a lesson</span>. Верно: <span class="en">She has got a lesson</span>. И в вопросе не добавляется отдельное <span class="en">do</span> — вопрос строится прямо через <span class="en">Have/Has</span>: <span class="en">Have you got time?</span>, а не <span class="en">Do you have got time?</span>.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>he, she, it — <b>has got</b>, остальные — <b>have got</b>.</p>
+<p>Нет: <span class="en">hasn't got / haven't got</span>.</p>
+<p>Вопрос: <span class="en">Has Tom got a car?</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -2796,11 +2873,10 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="a1-havegot">
+  <div class="pane pane-quiz" data-tense="a1-havegot" data-bank-row="have got|has got|got ; hasn't got|haven't got|doesn't got ; have|has|do">
     <p class="quiz-instruction">Впиши have got / has got в нужной форме целиком.</p>
     <div class="qitem" data-world="karolina"><span class="qnum">1.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="have got" spellcheck="false" style="width:7em;"/> two children.</div><div class="qitem" data-world="travel"><span class="qnum">1.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="have got" spellcheck="false" style="width:7em;"/> three children.</div><div class="qitem"><span class="qnum">2.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="has got" spellcheck="false" style="width:7em;"/> a new laptop.</div><div class="qitem"><span class="qnum">3.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="hasn't got|has not got" spellcheck="false" style="width:9em;"/> <span class="hint">(отрицание)</span></div><div class="qitem"><span class="qnum">4.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Have" spellcheck="false" style="width:5em;"/> you got any questions?</div><div class="qitem" data-world="karolina"><span class="qnum">5.</span> They <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="have got" spellcheck="false" style="width:7em;"/> two kids.</div><div class="qitem" data-world="travel"><span class="qnum">5.</span> They <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="have got" spellcheck="false" style="width:7em;"/> a baby son.</div><div class="qitem" data-world="karolina"><span class="qnum">6.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Has" spellcheck="false" style="width:5em;"/> your son got a bicycle?</div><div class="qitem" data-world="travel"><span class="qnum">6.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Has" spellcheck="false" style="width:5em;"/> your daughter got a bicycle?</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="a1-articles">
@@ -2843,6 +2919,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">a university</b> — перед «u» стоит <b class="en">a</b>, потому что слово начинается со звука «ю», а не с гласного звука.</p>
 </div>
 <div class="trap"><b>без артикля — тоже правильно:</b> с неисчисляемыми и множественным числом «в общем смысле» артикль не нужен вообще. <span class="en">I like coffee</span> (кофе вообще, не конкретная чашка), <span class="en">I need new laptops</span> (ноутбуки в целом). Добавлять <span class="en">a</span> перед неисчисляемым (<span class="en">a coffee</span> в смысле «кофе-напиток вообще») — частая ошибка, хотя <span class="en">a coffee</span> «одна чашка» в кафе — нормально.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>a, an</b> — один из многих, говорим впервые.</p>
+<p><b>an</b> — перед гласным звуком: <span class="en">an apple, an hour</span>.</p>
+<p><b>the</b> — тот самый, понятно какой.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -2920,11 +3001,10 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="a1-articles">
+  <div class="pane pane-quiz" data-tense="a1-articles" data-bank-row="a|an|the">
     <p class="quiz-instruction">Впиши нужный артикль (a / an / the) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> I have <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="a" spellcheck="false" style="width:3.5em;"/> new client.</div><div class="qitem"><span class="qnum">2.</span> She is <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="an" spellcheck="false" style="width:3.5em;"/> analyst.</div><div class="qitem" data-world="karolina"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="The" spellcheck="false" style="width:4.5em;"/> report you sent yesterday is ready.</div><div class="qitem" data-world="travel"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="The" spellcheck="false" style="width:4.5em;"/> sketch you sent yesterday is ready.</div><div class="qitem"><span class="qnum">4.</span> I need <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="an" spellcheck="false" style="width:3em;"/> umbrella — it's raining.</div><div class="qitem"><span class="qnum">5.</span> She works at <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="a" spellcheck="false" style="width:2.5em;"/> big company.</div><div class="qitem"><span class="qnum">6.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="The" spellcheck="false" style="width:4em;"/> weather today is beautiful.</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="a1-plurals">
@@ -2967,6 +3047,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">two sheep, some people</b> — форма не меняется (<span class="en">sheep</span>) или уже своя особая форма (<span class="en">people</span>), «-s» не добавляется.</p>
 </div>
 <div class="trap"><b>-y → -ies работает не всегда:</b> если перед «y» согласная — меняем на <span class="en">-ies</span> (<span class="en">city → cities</span>). Но если перед «y» гласная — просто добавляем <span class="en">-s</span>, буква не меняется: <span class="en">day → days</span>, не <span class="en">daies</span>. Проверка простая: посмотри на букву прямо перед «y».</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Обычно <b>+s</b>; после s, x, ch, sh — <b>+es</b>.</p>
+<p>Согласная + y → <b>-ies</b> (<span class="en">baby → babies</span>), гласная + y → <b>-s</b> (<span class="en">days</span>).</p>
+<p>Особые: <span class="en">man → men, person → people, tooth → teeth</span>.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -3048,7 +3133,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Напиши существительное во множественном числе целиком — всё слово, а не только окончание (например: children, а не -ren).</p>
     <div class="qitem"><span class="qnum">1.</span> child → <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="children" spellcheck="false"/></div><div class="qitem"><span class="qnum">2.</span> city → <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="cities" spellcheck="false"/></div><div class="qitem"><span class="qnum">3.</span> box → <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="boxes" spellcheck="false"/></div><div class="qitem"><span class="qnum">4.</span> One woman, two <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="women" spellcheck="false" style="width:6em;"/>.</div><div class="qitem"><span class="qnum">5.</span> I have three <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="watches" spellcheck="false" style="width:7em;"/>. <span class="hint">(watch)</span></div><div class="qitem"><span class="qnum">6.</span> There are many <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="countries" spellcheck="false" style="width:8em;"/> in Europe. <span class="hint">(country)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="a1-pronouns">
@@ -3090,6 +3174,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">The company changed its logo.</b> — <span class="en">its</span> без апострофа = притяжательное «его/её» (у предмета).</p>
 </div>
 <div class="trap"><b>its — для предметов, даже если в русском у слова «свой» род:</b> в русском «стол» мужского рода, «дверь» женского, и хочется сказать <span class="en">his table</span> или <span class="en">her door</span> по аналогии. В английском у предметов и животных без пола — только <span class="en">its</span>: <span class="en">The company changed its logo</span>, <span class="en">The car lost its keys</span>. <span class="en">His/her</span> — только про людей (и иногда любимых животных).</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><span class="en">I → my · you → your · he → his · she → her</span></p>
+<p><span class="en">it → its · we → our · they → their</span></p>
+<p><span class="en">it's</span> = <span class="en">it is</span>, это не «его».</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -3166,11 +3255,10 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="a1-pronouns">
+  <div class="pane pane-quiz" data-tense="a1-pronouns" data-bank-row="my|your|his|her|its|our|their">
     <p class="quiz-instruction">Впиши нужное притяжательное местоимение (his / her / our...) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> He likes <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="his" spellcheck="false" style="width:4em;"/> job.</div><div class="qitem" data-world="karolina"><span class="qnum">2.</span> We finish <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="our" spellcheck="false" style="width:4em;"/> report.</div><div class="qitem" data-world="travel"><span class="qnum">2.</span> We finish <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="our" spellcheck="false" style="width:4em;"/> project.</div><div class="qitem" data-world="karolina"><span class="qnum">3.</span> She talks to <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="her" spellcheck="false" style="width:4em;"/> manager.</div><div class="qitem" data-world="travel"><span class="qnum">3.</span> She talks to <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="her" spellcheck="false" style="width:4em;"/> neighbour.</div><div class="qitem"><span class="qnum">4.</span> This is <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="their" spellcheck="false" style="width:5em;"/> house, not ours.</div><div class="qitem"><span class="qnum">5.</span> The cat likes <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="its" spellcheck="false" style="width:3em;"/> new toy.</div><div class="qitem" data-world="karolina"><span class="qnum">6.</span> I love <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="my" spellcheck="false" style="width:3em;"/> job, even when it's busy.</div><div class="qitem" data-world="travel"><span class="qnum">6.</span> I love <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="my" spellcheck="false" style="width:3em;"/> city, even when it's noisy.</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="a1-demonstratives">
@@ -3213,6 +3301,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">that building</b> (одно, далеко) / <b class="en">those mountains</b> (много, далеко) — на расстоянии или уже упомянутое раньше.</p>
 </div>
 <div class="trap"><b>this/that работают и с временем, не только с расстоянием:</b> <span class="en">this morning</span> — сегодня утром, «близко» по времени. <span class="en">that day</span> — «в тот день», уже отдалённое время, часто в рассказе о прошлом. Логика та же, что с предметами: this/these — рядом (в пространстве или во времени), that/those — на расстоянии.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Близко: <b>this</b> (один), <b>these</b> (много).</p>
+<p>Далеко: <b>that</b> (один), <b>those</b> (много).</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -3290,11 +3382,10 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="a1-demonstratives">
+  <div class="pane pane-quiz" data-tense="a1-demonstratives" data-bank-row="this|that|these|those">
     <p class="quiz-instruction">Впиши нужное слово (this / that / these / those) целиком.</p>
     <div class="qitem" data-world="karolina"><span class="qnum">1.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="This" spellcheck="false" style="width:5em;"/> report (in my hands) is ready.</div><div class="qitem" data-world="travel"><span class="qnum">1.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="This" spellcheck="false" style="width:5em;"/> sketch (in my hands) is ready.</div><div class="qitem"><span class="qnum">2.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Those" spellcheck="false" style="width:5.5em;"/> mountains (far away) are beautiful.</div><div class="qitem"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="These" spellcheck="false" style="width:5em;"/> flowers (right here, in my hand) smell wonderful.</div><div class="qitem"><span class="qnum">4.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="That" spellcheck="false" style="width:4em;"/> car over there is very expensive.</div><div class="qitem"><span class="qnum">5.</span> I don't like <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="those" spellcheck="false" style="width:5em;"/> shoes over there — they're too small.</div><div class="qitem"><span class="qnum">6.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="This" spellcheck="false" style="width:4em;"/> is my favorite coffee shop (the one we're standing in right now).</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="a1-thereis">
@@ -3336,6 +3427,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">It is red.</b> — говорим о той же, уже известной книге, описываем её (не «есть ли», а «какая»).</p>
 </div>
 <div data-world="karolina" class="trap"><b>there используется, даже когда по-русски слова «там» нет:</b> «Сегодня есть встреча» переводится не как <span class="en">Today is a meeting</span>, а как <span class="en">There is a meeting today</span> — <span class="en">there</span> здесь не про место, а служебное слово, без которого фраза не строится.</div><div data-world="travel" class="trap"><b>there используется, даже когда по-русски слова «там» нет:</b> «Сегодня есть концерт» переводится не как <span class="en">Today is a concert</span>, а как <span class="en">There is a concert today</span> — <span class="en">there</span> здесь не про место, а служебное слово, без которого фраза не строится.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>there is</b> + один, <b>there are</b> + много.</p>
+<p>Вопрос: <span class="en">Is there…? Are there…?</span></p>
+<p>Нет: <span class="en">there isn't, there aren't</span>.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -3412,11 +3508,10 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="a1-thereis">
+  <div class="pane pane-quiz" data-tense="a1-thereis" data-bank-row="there is|there are|it is ; is there|are there|there is ; there isn't|there aren't|it isn't">
     <p class="quiz-instruction">Впиши there is / there are в нужной форме целиком.</p>
     <div class="qitem" data-world="karolina"><span class="qnum">1.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="There is" spellcheck="false" style="width:7em;"/> a meeting today.</div><div class="qitem" data-world="travel"><span class="qnum">1.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="There is" spellcheck="false" style="width:7em;"/> a concert today.</div><div class="qitem" data-world="karolina"><span class="qnum">2.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="There are" spellcheck="false" style="width:7em;"/> three clients in the office.</div><div class="qitem" data-world="travel"><span class="qnum">2.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="There are" spellcheck="false" style="width:7em;"/> three tiles on the table.</div><div class="qitem" data-world="karolina"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Is there" spellcheck="false" style="width:6.5em;"/> a meeting today?</div><div class="qitem" data-world="travel"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Is there" spellcheck="false" style="width:6.5em;"/> a lesson today?</div><div class="qitem"><span class="qnum">4.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="There isn't|There is not" spellcheck="false" style="width:10em;"/> any milk left.</div><div class="qitem"><span class="qnum">5.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Are there" spellcheck="false" style="width:7em;"/> any messages for me?</div><div class="qitem" data-world="karolina"><span class="qnum">6.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="There are" spellcheck="false" style="width:7em;"/> three clients waiting.</div><div class="qitem" data-world="travel"><span class="qnum">6.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="There are" spellcheck="false" style="width:7em;"/> three taxis waiting.</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="a1-prepositions">
@@ -3458,6 +3553,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">on Monday</b> — как поверхность (день как «плоскость», на которой всё происходит), <b class="en">in May</b> — как «внутри» (месяц как контейнер), совпадает с местом.</p>
 </div>
 <div data-world="karolina" class="trap"><b>по умолчанию тянет на «in»:</b> в русском «в офисе», «в понедельник», «в пять» — везде «в», поэтому хочется везде ставить <span class="en">in</span>. В английском для точного времени и конкретных точек нужен <span class="en">at</span>: <span class="en">at the office</span>, <span class="en">at 5 pm</span>, <span class="en">at the conference</span> — а не <span class="en">in</span>.</div><div data-world="travel" class="trap"><b>по умолчанию тянет на «in»:</b> в русском «в аэропорту», «в понедельник», «в пять» — везде «в», поэтому хочется везде ставить <span class="en">in</span>. В английском для точного времени и конкретных точек нужен <span class="en">at</span>: <span class="en">at the airport</span>, <span class="en">at 5 pm</span>, <span class="en">at the concert</span> — а не <span class="en">in</span>.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>at</b> — точка: <span class="en">at school, at 7 o'clock</span>.</p>
+<p><b>in</b> — внутри, город, год, месяц: <span class="en">in a box, in May</span>.</p>
+<p><b>on</b> — поверхность, день: <span class="en">on the wall, on Monday</span>.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -3536,11 +3636,10 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="a1-prepositions">
+  <div class="pane pane-quiz" data-tense="a1-prepositions" data-bank-row="in|on|at">
     <p class="quiz-instruction">Впиши нужный предлог места (in / on / at) целиком.</p>
     <div class="qitem" data-world="karolina"><span class="qnum">1.</span> I work <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="at|in" spellcheck="false" style="width:3.5em;"/> the office.</div><div class="qitem" data-world="travel"><span class="qnum">1.</span> We are <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="at|in" spellcheck="false" style="width:3.5em;"/> the bazaar.</div><div class="qitem"><span class="qnum">2.</span> She lives <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="in" spellcheck="false" style="width:3.5em;"/> Almaty.</div><div class="qitem" data-world="karolina"><span class="qnum">3.</span> The files are <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="on" spellcheck="false" style="width:3.5em;"/> the table.</div><div class="qitem" data-world="travel"><span class="qnum">3.</span> The sketches are <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="on" spellcheck="false" style="width:3.5em;"/> the table.</div><div class="qitem"><span class="qnum">4.</span> The keys are <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="on" spellcheck="false" style="width:3em;"/> the table.</div><div class="qitem"><span class="qnum">5.</span> She was born <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="in" spellcheck="false" style="width:3em;"/> 1990.</div><div class="qitem"><span class="qnum">6.</span> We arrived <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="at" spellcheck="false" style="width:3em;"/> the airport early.</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="a1-questionwords">
@@ -3582,6 +3681,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">Which one do you want, tea or coffee?</b> — выбор из ограниченного, уже названного набора вариантов.</p>
 </div>
 <div class="trap"><b>вопросительное слово не заменяет вспомогательный глагол:</b> в русском «Где ты работаешь?» — просто слово + глагол. В английском после вопросительного слова всё равно нужен вспомогательный глагол: <span class="en">Where do you work?</span>, а не <span class="en">Where you work?</span>. Вопросительное слово не отменяет обычный порядок вопроса, а добавляется перед ним.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><span class="en">what</span> что · <span class="en">where</span> где · <span class="en">who</span> кто</p>
+<p><span class="en">when</span> когда · <span class="en">why</span> почему · <span class="en">how</span> как</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -3661,7 +3764,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="a1-questionwords">
+  <div class="pane pane-quiz" data-tense="a1-questionwords" data-bank-row="what|where|who|when|why|how">
     <p class="quiz-instruction">Впиши нужное вопросительное слово или глагол целиком.</p>
     <div class="qitem"><span class="qnum">1.</span>
 <select class="mc" data-answer="Where">
@@ -3685,7 +3788,6 @@ document.addEventListener("DOMContentLoaded", function(){
 </select> is the concert?
         </div><div class="qitem"><span class="qnum">4.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Why" spellcheck="false" style="width:4.5em;"/> are you late today?</div><div class="qitem" data-world="karolina"><span class="qnum">5.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="How" spellcheck="false" style="width:4.5em;"/> do you get to work?</div><div class="qitem" data-world="travel"><span class="qnum">5.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="How" spellcheck="false" style="width:4.5em;"/> do you get to the Palace?</div><div class="qitem"><span class="qnum">6.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="What" spellcheck="false" style="width:5em;"/> is your phone number?</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="a1-imperatives">
@@ -3728,6 +3830,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">You should send the email.</b> — совет/рекомендация, звучит мягче, оставляет выбор.</p>
 </div>
 <div class="trap"><b>отрицание — только через Don't:</b> перед начальной формой глагола нельзя просто поставить <span class="en">not</span> или изменить глагол. Неверно: <span class="en">Not send the email</span> или <span class="en">Don't sending</span>. Верно: <span class="en">Don't send the email</span> — <span class="en">Don't</span> + глагол в начальной форме, без -ing и без изменений.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Глагол в начале, без you: <span class="en">Open the window.</span></p>
+<p>Нельзя — <b>Don't</b> + глагол: <span class="en">Don't run.</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -3810,7 +3916,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши повелительную форму глагола целиком.</p>
     <div class="qitem" data-world="karolina"><span class="qnum">1.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Send" spellcheck="false" style="width:5em;"/> the report today. <span class="hint">(send)</span></div><div class="qitem" data-world="travel"><span class="qnum">1.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Send" spellcheck="false" style="width:5em;"/> the photos today. <span class="hint">(send)</span></div><div class="qitem" data-world="karolina"><span class="qnum">2.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Don't forget|Do not forget|Don't miss|Do not miss" spellcheck="false" style="width:9em;"/> the meeting. <span class="hint">(forget)</span></div><div class="qitem" data-world="travel"><span class="qnum">2.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Don't forget|Do not forget|Don't miss|Do not miss" spellcheck="false" style="width:9em;"/> the concert. <span class="hint">(forget)</span></div><div class="qitem"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Close" spellcheck="false" style="width:5.5em;"/> the door, please. <span class="hint">(close)</span></div><div class="qitem"><span class="qnum">4.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Don't touch|Do not touch" spellcheck="false" style="width:10em;"/> that — it's hot!</div><div class="qitem"><span class="qnum">5.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Wait" spellcheck="false" style="width:5em;"/> here for a moment. <span class="hint">(wait)</span></div><div class="qitem"><span class="qnum">6.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Don't be|Do not be" spellcheck="false" style="width:8em;"/> late tomorrow.</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="a1-can">
@@ -3852,6 +3957,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p data-world="karolina"><b class="en">I could swim when I was five.</b> — умение в прошлом; либо <b class="en">Could I leave early?</b> — более вежливая версия <span class="en">can</span> в просьбе.</p><p data-world="travel"><b class="en">I could swim when I was five.</b> — умение в прошлом; либо <b class="en">Could I open the window?</b> — более вежливая версия <span class="en">can</span> в просьбе.</p>
 </div>
 <div class="trap"><b>can — никогда не с to, и без -s:</b> после <span class="en">can</span> глагол идёт в начальной форме без <span class="en">to</span>: <span class="en">I can swim</span>, не <span class="en">I can to swim</span>. И даже с he/she/it окончание -s не добавляется: <span class="en">she can</span>, не <span class="en">she cans</span> — модальные глаголы вообще не меняются по лицам.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>can</b> + глагол без to и без -s: <span class="en">He can cook.</span></p>
+<p>Нет: <span class="en">can't</span>.</p>
+<p>Вопрос: <span class="en">Can she drive?</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -3929,11 +4039,10 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="a1-can">
+  <div class="pane pane-quiz" data-tense="a1-can" data-bank-row="can|can't|cans|can to">
     <p class="quiz-instruction">Впиши can / can't целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="can" spellcheck="false" style="width:4em;"/> swim well.</div><div class="qitem"><span class="qnum">2.</span> You <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="can't|cannot" spellcheck="false" style="width:5em;"/> park here.</div><div class="qitem"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Can" spellcheck="false" style="width:4em;"/> you help me with this bag?</div><div class="qitem"><span class="qnum">4.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="can't|cannot" spellcheck="false" style="width:6em;"/> come to the party tonight.</div><div class="qitem" data-world="karolina"><span class="qnum">5.</span> My son <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="can" spellcheck="false" style="width:4em;"/> ride a bike already.</div><div class="qitem" data-world="travel"><span class="qnum">5.</span> My grandson <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="can" spellcheck="false" style="width:4em;"/> smile already.</div><div class="qitem"><span class="qnum">6.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Can" spellcheck="false" style="width:4em;"/> I use your phone for a minute?</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="a1-someany">
@@ -3976,6 +4085,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">Do you have any free time?</b> — вопрос/отрицание → <span class="en">any</span>.</p>
 </div>
 <div class="trap"><b>some — и в вопросах тоже, когда это предложение/просьба:</b> если вопрос на самом деле не спрашивает «есть или нет», а предлагает/просит — используют <span class="en">some</span>, а не <span class="en">any</span>: <span class="en">Would you like some tea?</span> (предложение угощения, а не проверка наличия чая), <span class="en">Can I have some water?</span> (вежливая просьба). Правило «вопрос → any» — не абсолютное, а про смысл вопроса.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>some</b> — в утверждении и когда предлагаешь или просишь.</p>
+<p><b>any</b> — в вопросе и отрицании.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -4054,11 +4167,10 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="a1-someany">
+  <div class="pane pane-quiz" data-tense="a1-someany" data-bank-row="some|any|a">
     <p class="quiz-instruction">Впиши some / any целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> I have <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="some" spellcheck="false" style="width:4.5em;"/> questions.</div><div class="qitem"><span class="qnum">2.</span> Do you have <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="any" spellcheck="false" style="width:4.5em;"/> time today?</div><div class="qitem" data-world="karolina"><span class="qnum">3.</span> I need <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="some" spellcheck="false" style="width:5em;"/> help with this report.</div><div class="qitem" data-world="travel"><span class="qnum">3.</span> I need <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="some" spellcheck="false" style="width:5em;"/> help with this kitchen.</div><div class="qitem"><span class="qnum">4.</span> We don't have <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="any" spellcheck="false" style="width:4em;"/> time left.</div><div class="qitem"><span class="qnum">5.</span> Would you like <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="some" spellcheck="false" style="width:5em;"/> coffee?</div><div class="qitem"><span class="qnum">6.</span> Is there <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="any" spellcheck="false" style="width:4em;"/> milk in the fridge?</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="a1-pastbe">
@@ -4101,6 +4213,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">you/we/they were</b> — как are в настоящем.</p>
 </div>
 <div data-world="karolina" class="trap"><b>you — всегда were, даже про одного человека:</b> тот же случай, что и с <span class="en">are</span> в настоящем: <span class="en">you</span> грамматически ведёт себя как множественное число. <span class="en">Were you at the meeting?</span> — и одному коллеге, и всей команде, никогда <span class="en">was you</span>.</div><div data-world="travel" class="trap"><b>you — всегда were, даже про одного человека:</b> тот же случай, что и с <span class="en">are</span> в настоящем: <span class="en">you</span> грамматически ведёт себя как множественное число. <span class="en">Were you at the concert?</span> — и одной подруге, и всей семье, никогда <span class="en">was you</span>.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>I, he, she, it <b>was</b> · you, we, they <b>were</b>.</p>
+<p>Нет: <span class="en">wasn't, weren't</span>.</p>
+<p>Вопрос — глагол вперёд.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -4178,11 +4295,10 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="a1-pastbe">
+  <div class="pane pane-quiz" data-tense="a1-pastbe" data-bank-row="was|were|is|are ; wasn't|weren't|isn't|aren't">
     <p class="quiz-instruction">Впиши правильную форму was / were целиком.</p>
     <div class="qitem" data-world="karolina"><span class="qnum">1.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="was" spellcheck="false" style="width:4.5em;"/> at work yesterday.</div><div class="qitem" data-world="travel"><span class="qnum">1.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="was" spellcheck="false" style="width:4.5em;"/> at the bookshop yesterday.</div><div class="qitem"><span class="qnum">2.</span> They <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="were" spellcheck="false" style="width:4.5em;"/> on holiday.</div><div class="qitem" data-world="karolina"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Was" spellcheck="false" style="width:4.5em;"/> she at the meeting?</div><div class="qitem" data-world="travel"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Was" spellcheck="false" style="width:4.5em;"/> she at the party?</div><div class="qitem" data-world="karolina"><span class="qnum">4.</span> They <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="were" spellcheck="false" style="width:5em;"/> at the conference yesterday.</div><div class="qitem" data-world="travel"><span class="qnum">4.</span> They <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="were" spellcheck="false" style="width:5em;"/> at the concert yesterday.</div><div class="qitem"><span class="qnum">5.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Were" spellcheck="false" style="width:5em;"/> you at home last night?</div><div class="qitem"><span class="qnum">6.</span> The weather <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="wasn't|was not" spellcheck="false" style="width:8em;"/> very good last week.</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="past-simple">
@@ -4228,6 +4344,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <div class="label">Past Simple vs Present Simple — период закончился или продолжается</div>
 <p><b>I worked in sales for five years.</b> — период закончился, сейчас там не работаю.</p>
 <p><b>I work in marketing now.</b> — действие продолжается сейчас, текущая привычка.</p>
+</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Было и закончилось: глагол + <b>-ed</b> или 2-я форма (<span class="en">take → took</span>).</p>
+<p>Нет: <b>didn't</b> + начальная форма.</p>
+<p>Вопрос: <span class="en">Did he call?</span></p>
 </div>
   </div>
   <div class="pane pane-texts">
@@ -4285,7 +4406,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши глагол в форме Past Simple целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="visited" spellcheck="false"/> three clients yesterday. <span class="hint">(visit)</span></div><div class="qitem"><span class="qnum">2.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="didn't go|did not go" spellcheck="false" style="width:8em;"/> to the pool last week. <span class="hint">(not / go)</span></div><div class="qitem"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Did" spellcheck="false" style="width:4em;"/> you <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="see|watch" spellcheck="false"/> the new presentation?</div><div class="qitem"><span class="qnum">4.</span> We <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had" spellcheck="false"/> a great holiday in the mountains last August. <span class="hint">(have)</span></div><div class="qitem"><span class="qnum">5.</span> My daughter <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="passed" spellcheck="false"/> her exam last month. <span class="hint">(pass)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b1); margin-top:24px;" data-open="book1-ch1">
@@ -4340,6 +4460,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>While we <b>were hiking</b>, we <b>saw</b> a beautiful lake.</p>
 </div>
 <div class="trap"><b>while → continuous, when → simple:</b> <span class="en">while</span> обычно вводит длинное фоновое действие (<span class="en">while I was talking</span>), а <span class="en">when</span> — короткое, которое его прерывает (<span class="en">when my boss called</span>). Ещё частая ошибка — забыть <span class="en">was/were</span> и оставить только <span class="en">-ing</span>: неверно <span class="en">I talking to a client</span>, верно <span class="en">I was talking to a client</span>.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Было в процессе: <b>was / were + -ing</b>.</p>
+<p><span class="en">I was reading when she came.</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -4395,7 +4519,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши глагол в форме Past Continuous целиком (was/were + -ing).</p>
     <div class="qitem"><span class="qnum">1.</span> While I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="was preparing" spellcheck="false" style="width:9em;"/> dinner, my son <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="was doing" spellcheck="false" style="width:8em;"/> his homework. <span class="hint">(prepare / do)</span></div><div class="qitem"><span class="qnum">2.</span> What <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="were" spellcheck="false" style="width:5em;"/> you <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="doing" spellcheck="false"/> at 9 am yesterday?</div><div class="qitem"><span class="qnum">3.</span> We <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="were walking" spellcheck="false" style="width:8em;"/> in the mountains when the weather changed. <span class="hint">(walk)</span></div><div class="qitem"><span class="qnum">4.</span> We <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="were having" spellcheck="false" style="width:9em;"/> dinner when the lights suddenly went out. <span class="hint">(have)</span></div><div class="qitem"><span class="qnum">5.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="wasn't paying|was not paying" spellcheck="false" style="width:11em;"/> attention, so she missed the announcement. <span class="hint">(not / pay)</span></div><div class="qitem"><span class="qnum">6.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Were" spellcheck="false" style="width:5em;"/> you sleeping when I called at 11 pm?</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="present-simple">
@@ -4442,6 +4565,12 @@ document.addEventListener("DOMContentLoaded", function(){
 <div class="label">Present Simple для расписаний — не только для привычек</div>
 <p><b>I work every day.</b> — обычная привычка, регулярное действие.</p>
 <p><b>The train leaves at 6 tomorrow.</b> — конкретное будущее событие, но раз оно по расписанию (не по личному решению) — используется Present Simple, а не future-время.</p>
+</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Привычка, факт.</p>
+<p>he, she, it → глагол <b>+ -s</b>: <span class="en">she reads</span>.</p>
+<p>Нет: <b>don't / doesn't</b> + глагол без -s.</p>
+<p>Вопрос: <span class="en">Do… / Does…?</span></p>
 </div>
   </div>
   <div class="pane pane-texts">
@@ -4498,7 +4627,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши глагол в форме Present Simple целиком (не забудь -s в 3-м лице).</p>
     <div class="qitem"><span class="qnum">1.</span> My son <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="plays" spellcheck="false"/> football on Tuesdays. <span class="hint">(play)</span></div><div class="qitem"><span class="qnum">2.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="don't work|do not work" spellcheck="false" style="width:9em;"/> on Sundays. <span class="hint">(not / work)</span></div><div class="qitem"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Do" spellcheck="false" style="width:4em;"/> you <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="like" spellcheck="false"/> your job?</div><div class="qitem"><span class="qnum">4.</span> Our team <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="meets" spellcheck="false"/> clients every month. <span class="hint">(meet)</span></div><div class="qitem"><span class="qnum">5.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="swims" spellcheck="false"/> very well. <span class="hint">(swim)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="present-continuous">
@@ -4545,6 +4673,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>My daughter <b>doesn't</b> normally <b>stay</b> up late, but tonight she <b>is studying</b> for an exam.</p>
 </div>
 <div class="trap"><b>глаголы состояния почти никогда не бывают в Continuous:</b> <span class="en">like, want, know, believe, have</span> (в значении «обладать») описывают состояние, а не процесс, поэтому обычно остаются в Present Simple: <span class="en">I like it</span>, не <span class="en">I am liking it</span>; <span class="en">I know the answer</span>, не <span class="en">I am knowing</span>. Даже если действие происходит «прямо сейчас», такие глаголы форму на -ing не берут.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Прямо сейчас или уже договорено: <b>am / is / are + -ing</b>.</p>
+<p><span class="en">He is cooking.</span></p>
+<p>Вопрос: <span class="en">Is he cooking?</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -4599,7 +4732,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши глагол в форме Present Continuous целиком (am/is/are + -ing).</p>
     <div class="qitem"><span class="qnum">1.</span> Right now, I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="am writing" spellcheck="false" style="width:9em;"/> a report. <span class="hint">(write)</span></div><div class="qitem"><span class="qnum">2.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Is" spellcheck="false" style="width:4em;"/> your son <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="doing" spellcheck="false"/> his homework at the moment?</div><div class="qitem"><span class="qnum">3.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="isn't feeling|is not feeling" spellcheck="false" style="width:9em;"/> well today. <span class="hint">(not / feel)</span></div><div class="qitem"><span class="qnum">4.</span> We <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="are going" spellcheck="false" style="width:8em;"/> to the mountains this weekend. <span class="hint">(go)</span></div><div class="qitem"><span class="qnum">5.</span> They <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="aren't listening|are not listening" spellcheck="false" style="width:12em;"/> to the music right now. <span class="hint">(not / listen)</span></div><div class="qitem"><span class="qnum">6.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Are" spellcheck="false" style="width:4em;"/> you working on the report at the moment?</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="future-simple">
@@ -4645,6 +4777,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">I'm going to meet a new client tomorrow.</b> — план, о котором уже договорились заранее.</p>
 </div>
 <div class="trap"><b>после when/before/after — обычное настоящее, не will:</b> в придаточных времени будущее выражается через Present Simple, даже если по смыслу это будущее: <span class="en">I'll call you when I arrive</span>, не <span class="en">when I will arrive</span>. Та же логика с <span class="en">before, after, as soon as</span>.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>will</b> + глагол — решили сейчас, обещание, прогноз. Нет: <span class="en">won't</span>.</p>
+<p><b>am / is / are going to</b> + глагол — план.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -4699,7 +4835,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши глагол в форме Future Simple целиком (will или going to).</p>
     <div class="qitem"><span class="qnum">1.</span> Next weekend, we <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="are going to go" spellcheck="false" style="width:11em;"/> swimming. <span class="hint">(план)</span></div><div class="qitem"><span class="qnum">2.</span> I think it <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="will rain" spellcheck="false" style="width:7em;"/> tomorrow. <span class="hint">(предсказание)</span></div><div class="qitem"><span class="qnum">3.</span> My son <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="is going to start" spellcheck="false" style="width:11em;"/> a new class next month. <span class="hint">(план)</span></div><div class="qitem"><span class="qnum">4.</span> Don't worry, I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="will help" spellcheck="false" style="width:7em;"/> you with the report. <span class="hint">(обещание)</span></div><div class="qitem"><span class="qnum">5.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="won't be|will not be" spellcheck="false" style="width:8em;"/> late — I promise.</div><div class="qitem"><span class="qnum">6.</span> We <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="aren't going to|are not going to" spellcheck="false" style="width:12em;"/> travel this year — we don't have enough money.</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="future-continuous">
@@ -4743,6 +4878,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">I will be finishing the report at 6 pm.</b> — действие будет в процессе в этот самый момент, ещё не закончено.</p>
 </div>
 <div class="trap"><b>be нельзя пропускать:</b> формула — <span class="en">will be + V-ing</span>, оба слова обязательны. Неверно: <span class="en">I will swimming</span>. Верно: <span class="en">I will be swimming</span>.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>В тот момент в будущем действие будет идти: <b>will be + -ing</b>.</p>
+<p><span class="en">At noon I will be driving.</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -4799,7 +4938,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши глагол в форме Future Continuous целиком (will be + -ing).</p>
     <div class="qitem"><span class="qnum">1.</span> This time next week, I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="will be presenting" spellcheck="false" style="width:11em;"/> our new product to a client. <span class="hint">(present)</span></div><div class="qitem"><span class="qnum">2.</span> At 7 pm tonight, my daughter <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="will be studying" spellcheck="false" style="width:10em;"/> for her exam. <span class="hint">(study)</span></div><div class="qitem"><span class="qnum">3.</span> At midnight, we <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="will be flying" spellcheck="false" style="width:9em;"/> over the ocean. <span class="hint">(fly)</span></div><div class="qitem"><span class="qnum">4.</span> This time tomorrow, she <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="will be signing" spellcheck="false" style="width:9em;"/> the contract. <span class="hint">(sign)</span></div><div class="qitem"><span class="qnum">5.</span> Don't call me at 9 — I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="will be sleeping" spellcheck="false" style="width:10em;"/>. <span class="hint">(sleep)</span></div><div class="qitem"><span class="qnum">6.</span> Next Monday at 10 am, they <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="will be traveling|will be travelling" spellcheck="false" style="width:12em;"/> to Astana. <span class="hint">(travel)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="present-perfect-vs-past">
@@ -4874,6 +5012,10 @@ document.addEventListener("DOMContentLoaded", function(){
 </defs>
 </svg>
 <div class="trap"><b>Главная ловушка:</b> Present Perfect никогда не встречается с конкретным временем. <span class="en">I have seen him yesterday</span> — ошибка. Только <span class="en">I saw him yesterday</span>. Увидела <span class="en">yesterday, last week, in 2020, ago</span> — сразу забудь про <span class="en">have/has</span>.</div><div class="trap"><b>Вопрос:</b> в Present Perfect вопрос начинается с <span class="en">Have/Has</span>, а не с <span class="en">Do/Does</span>: <span class="en">Have you finished the report?</span> (не <span class="en">Do you have finished</span>).</div><div class="trap"><b>V3, не V2:</b> после <span class="en">have/has</span> всегда 3-я форма, а не Past Simple. <span class="en">I have saw</span> — ошибка, нужно <span class="en">I have seen</span>. Если сомневаешься, какая форма третья — загляни в Шпаргалку · Неправильные глаголы.</div>
+  <div class="cheat-core" data-cheat data-irregular hidden>
+<p><b>have / has + 3-я форма</b> — результат к этой минуте (ever, already, yet): <span class="en">He has lost his keys.</span></p>
+<p>Названо время (yesterday, in 2010) → <b>2-я форма</b>: <span class="en">He lost them on Friday.</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -4936,7 +5078,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Выбери и впиши правильное время (Present Perfect или Past Simple) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="have already finished" spellcheck="false" style="width:12em;"/> the report. <span class="hint">(finish / already)</span></div><div class="qitem"><span class="qnum">2.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="visited" spellcheck="false"/> Paris in 2019. <span class="hint">(visit)</span></div><div class="qitem"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Have" spellcheck="false" style="width:4.5em;"/> you ever <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="been" spellcheck="false" style="width:4.5em;"/> to London? — No, I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="haven't|have not" spellcheck="false" style="width:5.5em;"/>.</div><div class="qitem"><span class="qnum">4.</span> We <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="didn't receive|did not receive" spellcheck="false" style="width:9.5em;"/> the contract last week. <span class="hint">(not / receive)</span></div><div class="qitem"><span class="qnum">5.</span> My son <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="hasn't done|has not done" spellcheck="false" style="width:8em;"/> his homework yet. <span class="hint">(not / do)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="past-perfect-vs-past">
@@ -4980,6 +5121,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>When I arrived, she <b>had left</b>. (она ушла раньше — я её не застала)</p>
 <p>When I arrived, she <b>left</b>. (она ушла в тот же момент — я увидела, как она уходит)</p>
 </div><div class="trap"><b>Главная ловушка:</b> Past Perfect ставят на единственное действие в рассказе «для важности» — это ошибка. Он появляется только в паре, когда нужно показать очерёдность: что было раньше. Если действие одно — только Past Simple.</div><div class="trap"><b>Не путать:</b> <span class="en">had + V3</span> (Past Perfect, только о прошлом) и <span class="en">have/has + V3</span> (Present Perfect, связь с настоящим) — разные времена, разная логика.</div><div class="trap"><b>V3 снова:</b> и Past Perfect, и Present Perfect используют 3-ю форму. <span class="en">had went</span> — ошибка, нужно <span class="en">had gone</span>. Группы неправильных глаголов — в Шпаргалке · Неправильные глаголы на главном экране.</div>
+  <div class="cheat-core" data-cheat data-irregular hidden>
+<p>Из двух прошлых то, что раньше, — <b>had + 3-я форма</b>; что позже — 2-я форма.</p>
+<p><span class="en">When we got there, the film had started.</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -5042,7 +5187,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Выбери и впиши правильное время (Past Perfect или Past Simple) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> When I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="arrived" spellcheck="false" style="width:6em;"/> at the office, my colleague <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had already left" spellcheck="false" style="width:11em;"/>. <span class="hint">(arrive / already leave)</span></div><div class="qitem"><span class="qnum">2.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had finished" spellcheck="false" style="width:8em;"/> the report before my manager <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="called" spellcheck="false" style="width:6em;"/>. <span class="hint">(finish / call)</span></div><div class="qitem"><span class="qnum">3.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had never visited" spellcheck="false" style="width:11em;"/> Almaty before last year. <span class="hint">(never / visit)</span></div><div class="qitem"><span class="qnum">4.</span> By the time the meeting started, I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had prepared" spellcheck="false" style="width:8.5em;"/> all the documents. <span class="hint">(prepare)</span></div><div class="qitem"><span class="qnum">5.</span> We <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="went" spellcheck="false" style="width:5em;"/> to the cinema after we <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had finished" spellcheck="false" style="width:8em;"/> dinner. <span class="hint">(go / finish)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="perfect-continuous-vs-perfect">
@@ -5095,6 +5239,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>I <b>have written</b> three reports today. (результат — сколько сделано)</p>
 <p>I <b>have been writing</b> reports all morning. (процесс — чем занималась, важна длительность)</p>
 </div><div class="trap"><b>Главная ловушка:</b> глаголы состояния (<span class="en">know, want, believe, love, understand</span>) не используются в Continuous — даже в Perfect Continuous. <span class="en">I have been knowing her for five years</span> — ошибка. Только <span class="en">I have known her for five years</span>.</div><div class="trap"><b>Число есть — Continuous не нужен:</b> если указано, сколько раз или сколько штук (<span class="en">three reports, two clients</span>), нужен обычный Present Perfect, а не Continuous.</div>
+  <div class="cheat-core" data-cheat data-irregular hidden>
+<p>Сколько длится (how long, since, for) → <b>have / has been + -ing</b>.</p>
+<p>Что готово, сколько штук (already, yet) → <b>have / has + 3-я форма</b>.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -5157,7 +5305,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Выбери и впиши правильное время (Present Perfect Continuous или Present Perfect) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="have been waiting" spellcheck="false" style="width:11em;"/> for an hour. <span class="hint">(wait)</span></div><div class="qitem"><span class="qnum">2.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="has already finished" spellcheck="false" style="width:12em;"/> her report. <span class="hint">(finish / already)</span></div><div class="qitem"><span class="qnum">3.</span> How long <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="have" spellcheck="false" style="width:4.5em;"/> you <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="been learning" spellcheck="false" style="width:9em;"/> English? <span class="hint">(learn)</span></div><div class="qitem"><span class="qnum">4.</span> We <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="have visited" spellcheck="false" style="width:8em;"/> three clients today. <span class="hint">(visit)</span></div><div class="qitem"><span class="qnum">5.</span> My son <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="has been playing" spellcheck="false" style="width:10em;"/> football since morning, and he <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="hasn't finished|has not finished" spellcheck="false" style="width:9em;"/> his homework yet. <span class="hint">(play / not finish)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b1); margin-top:24px;" data-open="book1-ch2">
@@ -5265,6 +5412,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <tr><td class="en">careful<span class="td-ru">осторожный</span></td><td class="en">more careful<span class="td-ru">осторожнее</span></td><td class="en">the most careful<span class="td-ru">самый осторожный</span></td></tr>
 <tr><td class="en">boring<span class="td-ru">скучный</span></td><td class="en">more boring<span class="td-ru">скучнее</span></td><td class="en">the most boring<span class="td-ru">самый скучный</span></td></tr>
 </table>
+  <div class="cheat-core" data-cheat hidden>
+<p>Короткое слово: <b>-er / the -est</b> (<span class="en">tall → taller, big → bigger, happy → happier</span>).</p>
+<p>Длинное: <b>more / the most</b> (<span class="en">more expensive</span>).</p>
+<p>Особое: <span class="en">bad → worse → the worst</span>.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -5319,7 +5471,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши прилагательное в нужной форме (сравнительной или превосходной) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> My report is <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="more detailed" spellcheck="false" style="width:9em;"/> than yours. <span class="hint">(detailed)</span></div><div class="qitem"><span class="qnum">2.</span> This is the <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="busiest" spellcheck="false" style="width:7em;"/> week of the year. <span class="hint">(busy)</span></div><div class="qitem"><span class="qnum">3.</span> Almaty is the <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="most beautiful" spellcheck="false" style="width:9.5em;"/> city I've ever visited. <span class="hint">(beautiful)</span></div><div class="qitem"><span class="qnum">4.</span> My son is <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="better" spellcheck="false" style="width:6em;"/> at football than my daughter. <span class="hint">(good)</span></div><div class="qitem"><span class="qnum">5.</span> This exercise is <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="easier" spellcheck="false" style="width:6em;"/> than the last one. <span class="hint">(easy)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="so-such-too-enough">
@@ -5368,6 +5519,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>I <b>stopped smoking</b>. (я больше не курю — прекратила привычку)</p>
 <p>I <b>stopped to smoke</b>. (я сделала паузу в другом деле, чтобы покурить)</p>
 </div><div class="trap"><b>После предлога — только -ing:</b> <span class="en">interested to learn</span> — ошибка. Только <span class="en">interested in learning</span>.</div><div class="trap"><b>to — это не предлог здесь:</b> после <span class="en">want to / decide to / hope to</span> идёт базовая форма глагола, а не <span class="en">-ing</span>. <span class="en">want to going</span> — ошибка.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>После <span class="en">enjoy, finish, stop</span> (бросить) и после предлогов — <b>-ing</b>.</p>
+<p>После <span class="en">want, decide, hope, remember</span> (не забыть) — <b>to</b> + глагол.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -5430,7 +5585,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши глагол в форме герундия (-ing) или инфинитива (to + глагол) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> I enjoy <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="swimming" spellcheck="false" style="width:8em;"/> in the mountains. <span class="hint">(swim)</span></div><div class="qitem"><span class="qnum">2.</span> She decided <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="to study" spellcheck="false" style="width:7em;"/> medicine. <span class="hint">(study)</span></div><div class="qitem"><span class="qnum">3.</span> Did you remember <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="to send" spellcheck="false" style="width:6.5em;"/> the email? <span class="hint">(send)</span></div><div class="qitem"><span class="qnum">4.</span> I stopped <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="checking" spellcheck="false" style="width:7.5em;"/> my phone during the meeting — I needed to focus. <span class="hint">(check)</span></div><div class="qitem"><span class="qnum">5.</span> He's interested in <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="learning" spellcheck="false" style="width:8em;"/> English. <span class="hint">(learn)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="used-to-would">
@@ -5491,6 +5645,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <text x="300" y="95" text-anchor="end" style="font-family:'Golos Text',sans-serif; font-size:9.5px; fill:var(--muted);">просто идея, можно и не</text>
 </svg>
 <div class="trap"><b>mustn't ≠ don't have to:</b> <span class="en">mustn't</span> — запрет, «нельзя» (<span class="en">You mustn't share this password</span> — делиться паролем запрещено). <span class="en">don't have to</span> — отсутствие обязательства, «можно не» (<span class="en">You don't have to attend the meeting</span> — идти на встречу не обязательно, но можно). Это две противоположные идеи, а не синонимы.</div><div class="trap"><b>must vs have to — разница в источнике:</b> <span class="en">must</span> чаще звучит как личное решение говорящего (<span class="en">I must call her</span> — я сама так решила), <span class="en">have to</span> — как правило со стороны (<span class="en">I have to call her, it's company policy</span> — так требует регламент). В повседневной речи носители часто смешивают их, но разница в оттенке остаётся.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>must</b> — сама считаю, что надо · <b>have to</b> — такое правило.</p>
+<p><b>should</b> — совет.</p>
+<p><b>mustn't</b> — нельзя · <b>don't have to</b> — можно не делать.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -5553,7 +5712,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши правильный модальный глагол целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> Employees <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="have to" spellcheck="false" style="width:6em;"/> wear a badge at the office. <span class="hint">(правило)</span></div><div class="qitem"><span class="qnum">2.</span> You <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="must" spellcheck="false" style="width:5em;"/> be on time for the client meeting — it's really important. <span class="hint">(сильное обязательство)</span></div><div class="qitem"><span class="qnum">3.</span> You <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="don't have to|do not have to" spellcheck="false" style="width:9.5em;"/> finish everything today — tomorrow works too. <span class="hint">(необязательно)</span></div><div class="qitem"><span class="qnum">4.</span> You <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="mustn't|must not" spellcheck="false" style="width:7em;"/> tell anyone about this — it's a secret. <span class="hint">(запрет)</span></div><div class="qitem"><span class="qnum">5.</span> I think you <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="should" spellcheck="false" style="width:5.5em;"/> call him back. <span class="hint">(совет)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="modals-deduction">
@@ -5613,6 +5771,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <text x="300" y="95" text-anchor="end" style="font-family:'Golos Text',sans-serif; font-size:9.5px; fill:var(--muted);">почти уверена, что да</text>
 </svg>
 <div class="trap"><b>must be ≠ must (обязательство):</b> одно и то же слово <span class="en">must</span> означает две разные вещи. <span class="en">She must be tired</span> — вывод, догадка (после <span class="en">must</span> идёт прилагательное/существительное). <span class="en">She must finish the report</span> — обязательство (после <span class="en">must</span> идёт глагол действия). Проверяй по тому, что стоит сразу после <span class="en">must</span>.</div><div class="trap"><b>could/might/may здесь равны:</b> в значении догадки эти три слова взаимозаменяемы — разница в оттенке минимальна. Не путай с <span class="en">could</span> в значении «умел» (прошлое от <span class="en">can</span>) — там это совсем другая история.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>must be</b> — почти точно да.</p>
+<p><b>can't be</b> — почти точно нет.</p>
+<p><b>might / may / could be</b> — может быть.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -5665,7 +5828,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши could be / might be / may be / must be / can't be — то, что подходит по смыслу.</p>
     <div class="qitem"><span class="qnum">1.</span> The lights are off and the car is gone — they <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="can't be" spellcheck="false" style="width:7em;"/> at home. <span class="hint">(невозможно)</span></div><div class="qitem"><span class="qnum">2.</span> She's wearing a suit and carrying a laptop bag — she <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="must be" spellcheck="false" style="width:7em;"/> a businesswoman. <span class="hint">(сильный вывод)</span></div><div class="qitem"><span class="qnum">3.</span> I'm not sure who's calling — it <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="could be|might be|may be" spellcheck="false" style="width:7em;"/> my sister, or it <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="could be|might be|may be" spellcheck="false" style="width:7em;"/> my manager. <span class="hint">(не уверена)</span></div><div class="qitem"><span class="qnum">4.</span> He never eats meat — that steak <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="can't be" spellcheck="false" style="width:7em;"/> his. <span class="hint">(невозможно)</span></div><div class="qitem"><span class="qnum">5.</span> Someone left the door open — it <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="might be|could be|may be" spellcheck="false" style="width:7em;"/> just a mistake. <span class="hint">(возможно)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b1); margin-top:24px;" data-open="book1-ch3">
@@ -5723,6 +5885,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">The product was launched in May.</b> — фокус на продукте, а не на том, кто его выпустил.</p>
 </div>
 <div class="trap"><b>V3, не V2:</b> пассив всегда строится через 3-ю форму (<span class="en">be + written</span>), а не через 2-ю. <span class="en">The letter was wrote</span> — ошибка, нужно <span class="en">The letter was written</span>. Если сомневаешься, какая форма третья — загляни в Шпаргалку · Неправильные глаголы.</div><div class="trap"><b>Пассив есть только у переходных глаголов:</b> глаголы вроде <span class="en">happen, arrive, sleep</span> не могут стоять в пассиве — им просто некого/нечего "получать на себя". <span class="en">The meeting happened</span> — можно; <span class="en">The meeting was happened</span> — ошибка, такого не бывает.</div>
+  <div class="cheat-core" data-cheat data-irregular hidden>
+<p><b>be</b> в нужном времени <b>+ 3-я форма</b>.</p>
+<p>Сейчас: <span class="en">is / are made</span>.</p>
+<p>В прошлом: <span class="en">was / were made</span>.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -5776,7 +5943,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши глагол в пассивной форме (be + V3) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> The contract <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="was signed" spellcheck="false" style="width:9em;"/> by the director yesterday. <span class="hint">(sign)</span></div><div class="qitem"><span class="qnum">2.</span> Reports <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="are written" spellcheck="false" style="width:8.5em;"/> every Monday in our team. <span class="hint">(write)</span></div><div class="qitem"><span class="qnum">3.</span> The letter <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="wasn't sent|was not sent" spellcheck="false" style="width:9.5em;"/> last week. <span class="hint">(not / send)</span></div><div class="qitem"><span class="qnum">4.</span> This bridge <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="was built" spellcheck="false" style="width:8em;"/> in 1990. <span class="hint">(build)</span></div><div class="qitem"><span class="qnum">5.</span> English <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="is spoken" spellcheck="false" style="width:8em;"/> in many countries. <span class="hint">(speak)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="first-vs-second-conditional">
@@ -5834,6 +6000,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <text x="300" y="105" text-anchor="end" style="font-family:'Golos Text',sans-serif; font-size:9.5px; fill:var(--muted);">гипотеза, мечта, маловероятно</text>
 </svg>
 <div class="trap"><b>were, а не was:</b> в аккуратной/письменной речи во Втором Conditional для всех лиц (включая I/he/she/it) традиционно используют <span class="en">were</span>: <span class="en">If I were you...</span> В устной речи часто говорят и <span class="en">was</span> — это не ошибка, но <span class="en">were</span> звучит более "правильно" на письме и в формальной речи.</div><div class="trap"><b>will не ставится после if:</b> в самом условии (после if) в Первом Conditional всегда Present Simple, а не will. <span class="en">If it will rain</span> — ошибка, нужно <span class="en">If it rains</span>. Will появляется только во второй части.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Реально: If + настоящее, … <b>will</b> + глагол: <span class="en">If I see him, I'll tell him.</span></p>
+<p>Мечта: If + прошедшее, … <b>would</b> + глагол: <span class="en">If I knew, I would tell you.</span></p>
+<p>С be в мечте — <b>were</b>.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -5901,7 +6072,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши глагол в правильной форме (Present Simple, Past Simple, will или would) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> If it <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="rains" spellcheck="false" style="width:6em;"/> tomorrow, I will take an umbrella. <span class="hint">(rain)</span></div><div class="qitem"><span class="qnum">2.</span> If I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had" spellcheck="false" style="width:5em;"/> more money, I would buy a new car. <span class="hint">(have)</span></div><div class="qitem"><span class="qnum">3.</span> If she <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="studies" spellcheck="false" style="width:6.5em;"/> harder, she will pass the exam. <span class="hint">(study)</span></div><div class="qitem"><span class="qnum">4.</span> If I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="were|was" spellcheck="false" style="width:5em;"/> you, I would accept the job offer. <span class="hint">(be)</span></div><div class="qitem"><span class="qnum">5.</span> We will call you if the flight <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="is" spellcheck="false" style="width:4.5em;"/> delayed. <span class="hint">(be)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="quantifiers">
@@ -5948,6 +6118,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>There's <b class="en">a little</b> hope left. — есть немного надежды, не всё потеряно (обнадёживающе).</p>
 </div>
 <div class="trap"><b>few ≠ a few, little ≠ a little:</b> артикль полностью меняет оттенок, хотя слово то же самое. <span class="en">few/little</span> (без артикля) — «почти нет, мало» (негативно). <span class="en">a few/a little</span> (с артиклем) — «немного, но есть» (нейтрально-позитивно). Это одна из самых частых ошибок — пропустить артикль там, где он меняет смысл на противоположный.</div><div class="trap"><b>much в утверждениях звучит формально:</b> в обычной разговорной речи <span class="en">much/many</span> в положительных утверждениях часто заменяют на <span class="en">a lot of</span>: не <span class="en">I have much work</span>, а <span class="en">I have a lot of work</span>. Much/many в утверждениях типичны для формального/письменного стиля. В вопросах и отрицаниях much/many звучат абсолютно нормально: <span class="en">Do you have much time? I don't have many options.</span></div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Считается (книги): <b>many</b> · <b>a few</b> — несколько · <b>few</b> — мало.</p>
+<p>Не считается (вода): <b>much</b> · <b>a little</b> — немного есть · <b>little</b> — почти нет.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -6002,7 +6176,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши much / many / few / a few / little / a little целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> I don't have <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="much" spellcheck="false" style="width:5em;"/> time today. <span class="hint">(неисчисляемое)</span></div><div class="qitem"><span class="qnum">2.</span> We have <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="many" spellcheck="false" style="width:5em;"/> clients from Europe. <span class="hint">(исчисляемое)</span></div><div class="qitem"><span class="qnum">3.</span> She has <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="few" spellcheck="false" style="width:4.5em;"/> friends here — she feels quite lonely. <span class="hint">(мало, негативно)</span></div><div class="qitem"><span class="qnum">4.</span> There's <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="a little" spellcheck="false" style="width:6em;"/> milk left — enough for breakfast. <span class="hint">(немного, но есть)</span></div><div class="qitem"><span class="qnum">5.</span> He has <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="a few" spellcheck="false" style="width:5em;"/> good ideas — the meeting was productive. <span class="hint">(несколько, достаточно)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="comparatives-superlatives">
@@ -6051,6 +6224,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>My colleague, <b class="en">who is from Astana</b>, is on holiday this week. — доп. факт, можно убрать без потери смысла, поэтому запятые.</p>
 </div>
 <div class="trap"><b>that не ставится после запятой:</b> в дополнительных описаниях (через запятую) вместо <span class="en">that</span> используют <span class="en">who/which</span>. <span class="en">My car, that is old,</span> — ошибка. Нужно <span class="en">My car, which is old,</span>. Без запятой <span class="en">that</span> — абсолютно нормальный вариант.</div><div class="trap"><b>who's vs whose:</b> <span class="en">who's</span> = who is/who has (сокращение), <span class="en">whose</span> = чей (принадлежность). <span class="en">The man who's car is red</span> — ошибка, нужно <span class="en">The man whose car is red</span>.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>who</b> — человек · <b>which</b> — вещь.</p>
+<p><b>that</b> — вместо них, но не после запятой.</p>
+<p><b>where</b> — место · <b>whose</b> — чей.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -6106,11 +6284,10 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="relative-clauses">
+  <div class="pane pane-quiz" data-tense="relative-clauses" data-bank-row="who|which|where|whose|what">
     <p class="quiz-instruction">Впиши who / which / that / whose / where целиком.</p>
-    <div class="qitem"><span class="qnum">1.</span> The manager <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="who|that" spellcheck="false" style="width:5em;"/> called me is very busy. <span class="hint">(человек)</span></div><div class="qitem"><span class="qnum">2.</span> The report <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="which|that" spellcheck="false" style="width:5.5em;"/> I sent yesterday was approved. <span class="hint">(вещь)</span></div><div class="qitem"><span class="qnum">3.</span> This is the house <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="where" spellcheck="false" style="width:5.5em;"/> I grew up. <span class="hint">(место)</span></div><div class="qitem"><span class="qnum">4.</span> The client <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="whose" spellcheck="false" style="width:5.5em;"/> contract expired called us. <span class="hint">(чей)</span></div><div class="qitem"><span class="qnum">5.</span> My car, <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="which" spellcheck="false" style="width:5.5em;"/> is very old, still works well. <span class="hint">(доп. информация, через запятую)</span></div><div class="quiz-actions">
+    <div class="qitem"><span class="qnum">1.</span> The manager <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="who|that" spellcheck="false" style="width:5em;"/> called me is very busy. <span class="hint">(человек)</span></div><div class="qitem"><span class="qnum">2.</span> The report <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="which|that" spellcheck="false" style="width:5.5em;"/> I sent yesterday was approved. <span class="hint">(вещь)</span></div><div class="qitem"><span class="qnum">3.</span> This is the house <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="where" spellcheck="false" style="width:5.5em;"/> I grew up. <span class="hint">(место)</span></div><div class="qitem"><span class="qnum">4.</span> The client <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="whose" spellcheck="false" style="width:5.5em;"/> contract expired called us. <span class="hint">(чей)</span></div><div class="qitem"><span class="qnum">5.</span> My car, <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="which" data-bank="that|who" spellcheck="false" style="width:5.5em;"/> is very old, still works well. <span class="hint">(доп. информация, через запятую)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="reported-speech">
@@ -6146,7 +6323,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <li>Слова времени/места тоже сдвигаются: <span class="en">today</span> → <span class="en">that day</span>, <span class="en">tomorrow</span> → <span class="en">the next day</span>, <span class="en">here</span> → <span class="en">there</span></li>
 </ul>
 <p style="margin:14px 0 6px; font-size:0.85rem; color:var(--muted);"><b>Сдвиг времени (backshift):</b></p>
-<table>
+<table data-cheat>
 <tr><th>Прямая речь</th><th>Косвенная речь</th></tr>
 <tr><td class="en">Present Simple</td><td class="en">Past Simple</td></tr>
 <tr><td class="en">Present Continuous</td><td class="en">Past Continuous</td></tr>
@@ -6163,6 +6340,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <li>"Can you help me?" she asked. → She asked <b>if</b> I could help her.<span class="ru">«Можешь мне помочь?» — спросила она. → Она спросила, могу ли я ей помочь.</span></li>
 </ul>
 <div class="trap"><b>say vs tell:</b> после <span class="en">tell</span> обязательно нужен человек (<span class="en">tell me, tell her</span>), после <span class="en">say</span> — нельзя ставить человека напрямую, нужен предлог <span class="en">to</span>: <span class="en">She told me she was busy</span> (верно), <span class="en">She said me she was busy</span> — ошибка, нужно <span class="en">She said to me</span> или просто <span class="en">She said she was busy</span>.</div><div class="trap"><b>that можно пропустить:</b> <span class="en">She said (that) she was tired</span> — <span class="en">that</span> после <span class="en">said/told</span> необязателен, оба варианта верны.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Время на шаг назад:</p>
+<p><span class="en">am → was · will → would · can → could</span></p>
+<p><span class="en">have done → had done · did → had done</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -6217,7 +6399,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Перескажи прямую речь — впиши глагол в нужной форме целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> "I am tired," she said. → She said she <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="was" spellcheck="false" style="width:4.5em;"/> tired.</div><div class="qitem"><span class="qnum">2.</span> "I will call you tomorrow," he said. → He said he <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="would call" spellcheck="false" style="width:7.5em;"/> me the next day.</div><div class="qitem"><span class="qnum">3.</span> "I have finished the report," she said. → She said she <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had finished" spellcheck="false" style="width:8em;"/> the report.</div><div class="qitem"><span class="qnum">4.</span> "I can help you," he said. → He said he <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="could help" spellcheck="false" style="width:7em;"/> me.</div><div class="qitem"><span class="qnum">5.</span> "I saw the client yesterday," she said. → She said she <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had seen" spellcheck="false" style="width:6.5em;"/> the client the day before.</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="gerund-vs-infinitive">
@@ -6263,6 +6444,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>Every weekend, I <b class="en">would take</b> my dog for a walk. — повторяющееся действие, <b class="en">would</b> и <b class="en">used to</b> работают одинаково.</p>
 </div>
 <div class="trap"><b>would не работает для состояний:</b> глаголы состояния — <span class="en">be, like, have (в значении «обладать»), know, live, want</span> — не сочетаются с <span class="en">would</span> в этом значении. <span class="en">I would live in Almaty</span> (про прошлое место жительства) — ошибка. Нужно только <span class="en">I used to live in Almaty</span>.</div><div class="trap"><b>used to ≠ be used to:</b> <span class="en">I used to work late</span> (раньше я работала допоздна, а сейчас нет) — совсем другое, чем <span class="en">I am used to working late</span> (я привыкла работать допоздна, это происходит и сейчас). Разные конструкции, разный смысл.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>used to</b> + глагол — раньше было, теперь нет.</p>
+<p><b>would</b> — только повторявшиеся действия, не с be, have, live.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -6325,7 +6510,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши used to или would (там, где возможны оба варианта) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> When I was a child, I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="used to" spellcheck="false" style="width:6em;"/> live in a small village. <span class="hint">(состояние)</span></div><div class="qitem"><span class="qnum">2.</span> Every summer, we <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="would|used to" spellcheck="false" style="width:6em;"/> visit my grandparents. <span class="hint">(действие)</span></div><div class="qitem"><span class="qnum">3.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="used to" spellcheck="false" style="width:6em;"/> be very shy, but now she's confident. <span class="hint">(состояние, только один вариант)</span></div><div class="qitem"><span class="qnum">4.</span> My father <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="would|used to" spellcheck="false" style="width:6em;"/> tell me stories before bed. <span class="hint">(действие)</span></div><div class="qitem"><span class="qnum">5.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="used to" spellcheck="false" style="width:6em;"/> have a dog when I was young. <span class="hint">(состояние, только один вариант)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="question-tags">
@@ -6372,6 +6556,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>You <b class="en">are</b> tired, <b class="en">aren't you?</b> — уже есть вспомогательное are → просто повторяем его с не.</p>
 </div>
 <div class="trap"><b>I am → aren't I?:</b> единственное исключение из правил — хвостик к <span class="en">I am</span> звучит как <span class="en">aren't I?</span>, а не <span class="en">amn't I?</span> (такого слова просто нет). <span class="en">I'm right, aren't I?</span></div><div class="trap"><b>Хвостик — то же вспомогательное, не любое:</b> если в предложении <span class="en">will</span>, хвостик тоже про <span class="en">will</span> (<span class="en">won't</span>), а не <span class="en">don't</span>. <span class="en">You will call me, won't you?</span> — верно; <span class="en">You will call me, don't you?</span> — ошибка.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Тот же вспомогательный + местоимение, знак наоборот.</p>
+<p><span class="en">He is…, isn't he? · She doesn't…, does she?</span></p>
+<p>Нет вспомогательного → <span class="en">do, does, did</span>.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -6430,7 +6619,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши правильный вопрос-хвостик целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> You're coming to the party, <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="aren't you" spellcheck="false" style="width:7.5em;"/>? </div><div class="qitem"><span class="qnum">2.</span> She isn't ready yet, <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="is she" spellcheck="false" style="width:5.5em;"/>? </div><div class="qitem"><span class="qnum">3.</span> They've finished the project, <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="haven't they" spellcheck="false" style="width:8em;"/>? </div><div class="qitem"><span class="qnum">4.</span> He can speak French, <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="can't he" spellcheck="false" style="width:6em;"/>? </div><div class="qitem"><span class="qnum">5.</span> You didn't tell anyone, <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="did you" spellcheck="false" style="width:6em;"/>? </div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b2); margin-top:24px;" data-open="third-mixed-conditional">
@@ -6478,6 +6666,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>She doesn't have <b class="en">enough</b> experience. — перед существительным (<span class="en">enough experience</span>).</p>
 </div>
 <div class="trap"><b>so не встаёт прямо перед существительным:</b> <span class="en">so good idea</span> — ошибка, так не говорят. Либо <span class="en">such a good idea</span> (с существительным), либо <span class="en">so good</span> (без существительного, просто прилагательное).</div><div class="trap"><b>too ≠ very:</b> <span class="en">too</span> всегда означает избыток, проблему — «слишком, больше чем нужно» (<span class="en">too hot to drink</span> — нельзя пить, горячо). <span class="en">very</span> — просто высокая степень, без негатива (<span class="en">very hot</span> — просто горячий, пить можно). Путать их — частая ошибка.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>so</b> + прилагательное · <b>such (a)</b> + прилагательное + существительное.</p>
+<p><b>too</b> — слишком.</p>
+<p><b>enough</b> — после прилагательного (<span class="en">big enough</span>), перед существительным (<span class="en">enough chairs</span>).</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -6532,7 +6725,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши so / such (a) / too / enough целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> I'm <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="so" spellcheck="false" style="width:4.5em;"/> tired today — I need some rest. <span class="hint">(без сущ.)</span></div><div class="qitem"><span class="qnum">2.</span> It was <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="such a" spellcheck="false" style="width:6em;"/> difficult exam. <span class="hint">(+ сущ.)</span></div><div class="qitem"><span class="qnum">3.</span> This coffee is <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="too" spellcheck="false" style="width:4.5em;"/> hot to drink. <span class="hint">(избыток)</span></div><div class="qitem"><span class="qnum">4.</span> I don't have <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="enough" spellcheck="false" style="width:6em;"/> time to finish. <span class="hint">(перед сущ.)</span></div><div class="qitem"><span class="qnum">5.</span> She isn't old <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="enough" spellcheck="false" style="width:6em;"/> to drive yet. <span class="hint">(после прил.)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" data-open="relative-clauses">
@@ -6945,6 +7137,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <text x="300" y="105" text-anchor="end" style="font-family:'Golos Text',sans-serif; font-size:9.5px; fill:var(--muted);">результат сейчас</text>
 </svg>
 <div class="trap"><b>would have + V3 ≠ would + V0:</b> в Third оба глагола смотрят в прошлое (<span class="en">had + V3</span> и <span class="en">would have + V3</span>). В Mixed условие — в прошлом (<span class="en">had + V3</span>), а результат — в настоящем, поэтому без <span class="en">have</span>: <span class="en">would + базовый глагол</span>.</div><div class="trap"><b>would после if — по-прежнему ошибка:</b> <span class="en">If I would have known</span> — так говорят в неформальной речи, но по стандарту это неверно. Нужно <span class="en">If I had known</span> — без <span class="en">would</span> в условии.</div>
+  <div class="cheat-core" data-cheat data-irregular hidden>
+<p>Про прошлое: If + <b>had + 3-я форма</b>, … <b>would have + 3-я форма</b>.</p>
+<p>Если результат виден сейчас: … <b>would</b> + глагол.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -7004,7 +7200,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши глагол в правильной форме (Past Perfect, would have + V3 или would + базовый глагол) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> If I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had known" spellcheck="false" style="width:7.5em;"/> about the meeting, I would have come. <span class="hint">(know)</span></div><div class="qitem"><span class="qnum">2.</span> If she had studied harder, she <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="would have passed" spellcheck="false" style="width:10em;"/> the exam. <span class="hint">(pass)</span></div><div class="qitem"><span class="qnum">3.</span> If I hadn't broken my leg, I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="would be skiing" spellcheck="false" style="width:9.5em;"/> right now. <span class="hint">(ski)</span></div><div class="qitem"><span class="qnum">4.</span> If we <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had saved" spellcheck="false" style="width:7em;"/> more money, we would own a house today. <span class="hint">(save)</span></div><div class="qitem"><span class="qnum">5.</span> If he had taken that job, he <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="would be living" spellcheck="false" style="width:9.5em;"/> in London now. <span class="hint">(live)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b2); margin-top:24px;" data-open="modal-perfects">
@@ -7064,6 +7259,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <text x="300" y="95" text-anchor="end" style="font-family:'Golos Text',sans-serif; font-size:9.5px; fill:var(--muted);">почти уверена, что да</text>
 </svg>
 <div class="trap"><b>must — без формы прошедшего времени:</b> для обязательства в прошлом используется <span class="en">had to</span> (<span class="en">I had to leave early</span>), а не <span class="en">must have</span>. <span class="en">Must have done</span> — это всегда вывод о прошлом, а не обязательство.</div><div class="trap"><b>should have ≠ must have:</b> <span class="en">must have done</span> — уверенный вывод («судя по фактам, так и было»). <span class="en">should have done</span> — сожаление или критика («нужно было сделать, но не сделали») — совсем другая идея, хотя формы похожи.</div>
+  <div class="cheat-core" data-cheat data-irregular hidden>
+<p>Дальше везде 3-я форма.</p>
+<p><b>must have</b> — наверняка было · <b>can't have</b> — не могло быть.</p>
+<p><b>might / could have</b> — возможно · <b>should have</b> — надо было, а не сделали.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -7114,7 +7314,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши must have / can't have / could have / might have / should have + правильную форму глагола целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> The lights were off and the door was locked — she <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="must have left" spellcheck="false" style="width:9.5em;"/> already. <span class="hint">(leave)</span></div><div class="qitem"><span class="qnum">2.</span> He never eats spicy food — he <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="can't have ordered|cannot have ordered|couldn't have ordered|could not have ordered" spellcheck="false" style="width:11em;"/> the curry himself. <span class="hint">(order)</span></div><div class="qitem"><span class="qnum">3.</span> I'm not sure who called — it <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="could have been|might have been|may have been" spellcheck="false" style="width:9em;"/> my sister, or it <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="could have been|might have been|may have been" spellcheck="false" style="width:9em;"/> a wrong number. <span class="hint">(be)</span></div><div class="qitem"><span class="qnum">4.</span> The window is broken and there's glass everywhere — someone <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="must have thrown" spellcheck="false" style="width:9.5em;"/> a rock. <span class="hint">(throw)</span></div><div class="qitem"><span class="qnum">5.</span> You <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="should have called" spellcheck="false" style="width:10em;"/> me before you left — I was so worried! <span class="hint">(call)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b2); margin-top:24px;" data-open="causative">
@@ -7160,6 +7359,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>I <b class="en">had</b> my hair <b class="en">cut</b>. — кто-то другой постриг меня (каузатив).</p>
 </div>
 <div class="trap"><b>Не путать с Past Perfect:</b> <span class="en">I had cut my hair</span> (Past Perfect, активный залог — я сама уже подстригла волосы до какого-то момента) — это совсем другое предложение, чем <span class="en">I had my hair cut</span> (каузатив — кто-то другой это сделал для меня). Разница всего в одном слове, а смысл противоположный.</div><div class="trap"><b>have ≠ get здесь не строго взаимозаменяемы:</b> в большинстве случаев оба варианта работают одинаково, но <span class="en">get something done</span> иногда подчёркивает усилие или то, что это наконец-то случилось: <span class="en">I finally got my car fixed</span> звучит естественнее, чем формальное <span class="en">had</span>, в разговорной речи.</div>
+  <div class="cheat-core" data-cheat data-irregular hidden>
+<p>Делают для тебя: <b>have / get + что + 3-я форма</b>.</p>
+<p><span class="en">I had my watch repaired.</span></p>
+<p>Время меняется у have / get.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -7219,7 +7423,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши каузативную конструкцию (have/get + предмет + V3) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> I don't fix my own car — I always <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="have it fixed|get it fixed" spellcheck="false" style="width:8.5em;"/> at the garage. <span class="hint">(fix)</span></div><div class="qitem"><span class="qnum">2.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had her kitchen renovated|got her kitchen renovated" spellcheck="false" style="width:13em;"/> last week — now it looks completely different. <span class="hint">(renovate / kitchen)</span></div><div class="qitem"><span class="qnum">3.</span> We're <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="having our photos taken|getting our photos taken" spellcheck="false" style="width:13em;"/> tomorrow — the photographer is coming at noon. <span class="hint">(take / photos)</span></div><div class="qitem"><span class="qnum">4.</span> He finally <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="got his roof fixed|had his roof fixed" spellcheck="false" style="width:11em;"/> after months of putting it off. <span class="hint">(fix / roof)</span></div><div class="qitem"><span class="qnum">5.</span> Did you <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="have the furniture delivered|get the furniture delivered" spellcheck="false" style="width:13em;"/>, or did you do it yourself? <span class="hint">(deliver / furniture)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b2); margin-top:24px;" data-open="linking-words">
@@ -7265,6 +7468,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">Despite</b> the terrible traffic, we arrived on time. — despite + существительное, без отдельного глагола.</p>
 </div>
 <div class="trap"><b>despite/in spite of — никогда с подлежащим и глаголом:</b> <span class="en">Despite it was raining</span> — ошибка. Нужно <span class="en">Despite the rain</span> (существительное) или <span class="en">Despite the fact that it was raining</span> (формально, с fact that). Для полноценного предложения — только although/even though.</div><div class="trap"><b>however не соединяет два предложения запятой:</b> <span class="en">It was raining, however we went</span> — так часто говорят неформально, но по стандарту нужна точка или точка с запятой перед however, а не запятая. В отличие от <span class="en">but</span>, которое как раз соединяется запятой.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>although, even though</b> + кто и что делает.</p>
+<p><b>despite, in spite of</b> + существительное или -ing.</p>
+<p><b>however</b> — начинает новое предложение.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -7320,11 +7528,10 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
   </div>
-  <div class="pane pane-quiz" data-tense="linking-words">
+  <div class="pane pane-quiz" data-tense="linking-words" data-bank-row="although|despite|however|because of">
     <p class="quiz-instruction">Впиши although / even though / despite / in spite of / however — то, что подходит по смыслу и грамматике.</p>
     <div class="qitem"><span class="qnum">1.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Despite|In spite of" spellcheck="false" style="width:8.5em;"/> the rain, we decided to go hiking. <span class="hint">(+ существительное)</span></div><div class="qitem"><span class="qnum">2.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Although|Even though" spellcheck="false" style="width:8.5em;"/> she was very tired, she finished the marathon. <span class="hint">(+ подлежащее и глагол)</span></div><div class="qitem"><span class="qnum">3.</span> The traffic was terrible. <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="However|Nevertheless" spellcheck="false" style="width:6em;"/>, we arrived early. <span class="hint">(новое предложение)</span></div><div class="qitem"><span class="qnum">4.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Despite|In spite of" spellcheck="false" style="width:8.5em;"/> having very little experience, he got the job. <span class="hint">(+ -ing)</span></div><div class="qitem"><span class="qnum">5.</span> He passed the exam <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="although|even though" spellcheck="false" style="width:8.5em;"/> he didn't study much. <span class="hint">(+ подлежащее и глагол)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b2); margin-top:24px;" data-open="wish-ifonly">
@@ -7371,6 +7578,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>I <b class="en">wish</b> I <b class="en">had bought</b> a car last year. — жалею о решении в ПРОШЛОМ: не купил тогда, и это уже нельзя изменить.</p>
 </div>
 <div class="trap"><b>wish + would — только про чужое поведение, не про себя:</b> нельзя сказать <span class="en">I wish I would...</span> о собственном желании — эта конструкция работает, только когда хочешь, чтобы ДРУГОЙ человек или ситуация изменились: <span class="en">I wish you would stop smoking</span> (ты хочешь, чтобы курить бросил ОН), а не сам говорящий.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Жаль, что сейчас не так: wish + <b>прошедшее</b> (<span class="en">I wish I lived there.</span>).</p>
+<p>Жаль о прошлом: wish + <b>had + 3-я форма</b>.</p>
+<p>Раздражает чужая привычка: <span class="en">wish you would…</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -7430,7 +7642,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши глагол в правильной форме (Past Simple, Past Perfect или would) целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> I wish I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had" spellcheck="false" style="width:4em;"/> more free time. <span class="hint">(have)</span></div><div class="qitem"><span class="qnum">2.</span> I wish I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had checked" spellcheck="false" style="width:8em;"/> that email before sending it. <span class="hint">(check)</span></div><div class="qitem"><span class="qnum">3.</span> I wish you <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="would stop" spellcheck="false" style="width:7em;"/> interrupting me. <span class="hint">(stop)</span></div><div class="qitem"><span class="qnum">4.</span> If only I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="knew" spellcheck="false" style="width:4.5em;"/> the answer! <span class="hint">(know)</span></div><div class="qitem"><span class="qnum">5.</span> She wishes she <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had studied" spellcheck="false" style="width:8em;"/> harder for the exam. <span class="hint">(study)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b2); margin-top:24px;" data-open="inversion">
@@ -7477,6 +7688,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">Never have I</b> seen such chaos. — тот же смысл, но с акцентом и более формально/литературно — так говорят, когда хотят подчеркнуть силу эмоции.</p>
 </div>
 <div class="trap"><b>После инверсии — порядок в точности как в вопросе:</b> нельзя просто переставить наречие вперёд, оставив остальное как в утверждении. Неверно: <span class="en">Never I have seen...</span> Верно: <span class="en">Never have I seen...</span> — вспомогательный глагол выходит перед подлежащим, ровно как в <span class="en">Have I seen...?</span>, просто без вопросительного знака.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>После <span class="en">Never, Rarely, Little, Not only, No sooner</span> порядок как в вопросе.</p>
+<p><span class="en">Never has he complained.</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -7536,7 +7751,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши вспомогательный глагол, нужный для инверсии.</p>
     <div class="qitem"><span class="qnum">1.</span> Never <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="have" spellcheck="false" style="width:4em;"/> I seen such a beautiful sunset.</div><div class="qitem"><span class="qnum">2.</span> Not only <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="did" spellcheck="false" style="width:4em;"/> she finish the report, but she also presented it.</div><div class="qitem"><span class="qnum">3.</span> No sooner <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="had" spellcheck="false" style="width:4em;"/> he arrived than the phone rang.</div><div class="qitem"><span class="qnum">4.</span> Rarely <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="do" spellcheck="false" style="width:4em;"/> we get such good news.</div><div class="qitem"><span class="qnum">5.</span> Little <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="did" spellcheck="false" style="width:4em;"/> they know what was waiting for them.</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b2); margin-top:24px;" data-open="cleft-sentences">
@@ -7582,6 +7796,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">What</b> the manager did <b class="en">was</b> call an emergency meeting. — акцент на самом действии, а не на том, кто его сделал.</p>
 </div>
 <div class="trap"><b>What-cleft не выделяет человека напрямую:</b> нельзя сказать <span class="en">What called me was John</span> — так не работает. Для акцента на человеке нужен It-cleft: <span class="en">It was John who called me.</span> What-cleft — про действия, идеи и вещи, а не про то, КТО это сделал.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>It was</b> + кого выделяем + who / that: <span class="en">It was Tom who broke it.</span></p>
+<p><b>What</b> … is / was …: <span class="en">What he wants is a rest.</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -7641,7 +7859,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши It или What (с нужной формой be, если требуется).</p>
     <div class="qitem"><span class="qnum">1.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="It" spellcheck="false" style="width:4em;"/> was Sarah who finished first.</div><div class="qitem"><span class="qnum">2.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="What|All" spellcheck="false" style="width:5em;"/> I need is more time.</div><div class="qitem"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="It" spellcheck="false" style="width:4em;"/> was the deadline that worried her, not the workload.</div><div class="qitem"><span class="qnum">4.</span> What surprised us <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="was" spellcheck="false" style="width:4.5em;"/> how fast she learned.</div><div class="qitem"><span class="qnum">5.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="It" spellcheck="false" style="width:4em;"/> was in the kitchen that we found the missing keys.</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b2); margin-top:24px;" data-open="participle-clauses">
@@ -7687,6 +7904,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <p><b class="en">Exhausted</b> by the long day, she went home. — на неё что-то ПОВЛИЯЛО, она в пассивной роли (пассивное причастие).</p>
 </div>
 <div class="trap"><b>Подлежащее причастного оборота должно совпадать с подлежащим главного предложения:</b> <span class="en">Walking to the station, the rain started</span> — ошибка: не дождь идёт пешком. Нужно: <span class="en">Walking to the station, I got caught in the rain.</span> Если подлежащие разные — причастный оборот использовать нельзя, нужны два отдельных предложения.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p><b>-ing</b> — сам делал: <span class="en">Smiling, she left.</span></p>
+<p><b>Having + 3-я форма</b> — сделал раньше: <span class="en">Having eaten, we left.</span></p>
+<p><b>3-я форма</b> — с ним сделали: <span class="en">Built in 1900, the house…</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -7746,7 +7968,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши причастие в правильной форме (V-ing, Having + V3 или V3).</p>
     <div class="qitem"><span class="qnum">1.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Having finished" spellcheck="false" style="width:9em;"/> the report, she left the office. <span class="hint">(finish)</span></div><div class="qitem"><span class="qnum">2.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Feeling" spellcheck="false" style="width:6em;"/> tired, he decided to go to bed early. <span class="hint">(feel)</span></div><div class="qitem"><span class="qnum">3.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Written" spellcheck="false" style="width:6em;"/> in 1990, the book became a classic. <span class="hint">(write)</span></div><div class="qitem"><span class="qnum">4.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Walking" spellcheck="false" style="width:6.5em;"/> to work, I saw an old friend. <span class="hint">(walk)</span></div><div class="qitem"><span class="qnum">5.</span> <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="Having lived" spellcheck="false" style="width:8.5em;"/> in Almaty for ten years, she knew the city very well. <span class="hint">(live)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b2); margin-top:24px;" data-open="future-in-the-past">
@@ -7792,6 +8013,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>She knew that one day she <b class="en">would become</b> a doctor. — просто будущее с точки зрения прошлого, нейтрально, без намёка на срыв планов.</p>
 </div>
 <div class="trap"><b>was going to почти всегда подразумевает «но не случилось»:</b> используя эту форму, ты как будто уже намекаешь на срыв плана, даже без явного «but». Если хочешь нейтрально описать будущее из прошлого без этого оттенка — используй <span class="en">would</span>, а не <span class="en">was going to</span>.</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>Собирались (и часто не вышло): <b>was / were going to</b> + глагол.</p>
+<p>Будущее из прошлого: <b>would</b> + глагол: <span class="en">He knew he would win.</span></p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -7851,7 +8076,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши глагол в форме was/were going to или would целиком.</p>
     <div class="qitem"><span class="qnum">1.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="was going to call" spellcheck="false" style="width:10em;"/> you, but I forgot. <span class="hint">(call)</span></div><div class="qitem"><span class="qnum">2.</span> She said she <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="would help" spellcheck="false" style="width:7em;"/> us. <span class="hint">(help)</span></div><div class="qitem"><span class="qnum">3.</span> He didn't know that this decision <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="would change" spellcheck="false" style="width:8em;"/> his life. <span class="hint">(change)</span></div><div class="qitem"><span class="qnum">4.</span> We <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="were going to go" spellcheck="false" style="width:10em;"/> on holiday, but the trip was cancelled. <span class="hint">(go)</span></div><div class="qitem"><span class="qnum">5.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="was going to study" spellcheck="false" style="width:10em;"/> medicine, but I changed my mind. <span class="hint">(study)</span></div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
     <button type="button" class="next-chapter-card" style="background:var(--b2); margin-top:24px;" data-open="emphatic-do">
@@ -7897,6 +8121,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <p>I <b class="en">DO like</b> your idea. — с акцентом, обычно в ответ на сомнение или возражение собеседника.</p>
 </div>
 <div class="trap"><b>emphatic do — только в утверждениях, не с be:</b> нельзя сказать <span class="en">I do am tired</span> — глагол <span class="en">be</span> вообще не использует do-поддержку, даже для акцента. Правильно усилить <span class="en">be</span> просто ударением: <span class="en">I AM tired</span> (произносится с нажимом на am, без отдельного do).</div>
+  <div class="cheat-core" data-cheat hidden>
+<p>«Я правда…»: <b>do / does / did</b> + начальная форма: <span class="en">She does care.</span></p>
+<p>С be не работает.</p>
+</div>
   </div>
   <div class="pane pane-texts">
     <div class="reading-block" data-world="karolina">
@@ -7956,7 +8184,6 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="quiz-instruction">Впиши do/does/did для усиления.</p>
     <div class="qitem"><span class="qnum">1.</span> I <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="do" spellcheck="false" style="width:4em;"/> like your idea, I just have questions.</div><div class="qitem"><span class="qnum">2.</span> She <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="does" spellcheck="false" style="width:4.5em;"/> understand — she just doesn't agree.</div><div class="qitem"><span class="qnum">3.</span> He <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="did" spellcheck="false" style="width:4em;"/> finish the report, I saw it myself.</div><div class="qitem"><span class="qnum">4.</span> We <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="do" spellcheck="false" style="width:4em;"/> appreciate your help.</div><div class="qitem"><span class="qnum">5.</span> It <input autocapitalize="off" autocorrect="off" autocomplete="off" class="blank" data-answer="does" spellcheck="false" style="width:4.5em;"/> exist, believe me.</div><div class="quiz-actions">
 <button class="btn btn-check" type="button">Проверить</button>
-<button class="btn btn-reveal" type="button">Показать ответы</button>
 <span class="quiz-result" aria-live="polite"></span>
 </div>
   </div>
@@ -8572,6 +8799,15 @@ document.addEventListener("DOMContentLoaded", function(){
     return map;
   }
 
+  // Тема просит повторения: не решена целиком или решена с опорой (K3).
+  function needsReview(v){
+    return !!(v && typeof v === "object" && typeof v.pct === "number" && (!v.done || v.hinted > 0));
+  }
+  // сначала нерешённые (по проценту), потом решённые с подсказкой (по доле «самой»)
+  function reviewOrder(a, b){
+    return (a.done ? 1 : 0) - (b.done ? 1 : 0) || (a.done ? (a.solo || 0) - (b.solo || 0) : a.pct - b.pct);
+  }
+
   function renderReviewBlock(p){
     var box = document.getElementById("reviewBlock");
     if(!box) return;
@@ -8579,11 +8815,9 @@ document.addEventListener("DOMContentLoaded", function(){
     var weak = [];
     TENSES.forEach(function(t){
       var v = p[t];
-      if(v && typeof v === "object" && !v.done && typeof v.pct === "number"){
-        weak.push({tense:t, pct:v.pct, title: titles[t] || t});
-      }
+      if(needsReview(v)) weak.push({tense:t, v:v, title: titles[t] || t});
     });
-    weak.sort(function(a,b){ return a.pct - b.pct; });
+    weak.sort(function(a,b){ return reviewOrder(a.v, b.v); });
     weak = weak.slice(0,5);
     if(weak.length === 0){ box.style.display = "none"; return; }
     box.style.display = "block";
@@ -8591,7 +8825,7 @@ document.addEventListener("DOMContentLoaded", function(){
     list.innerHTML = weak.map(function(w){
       return '<button type="button" class="review-item" data-open="'+w.tense+'">'
         + '<span class="review-title en">'+w.title+'</span>'
-        + '<span class="review-pct">'+w.pct+'%</span></button>';
+        + '<span class="review-pct' + (w.v.done ? ' hinted' : '') + '">' + (w.v.done ? w.v.hinted + ' с подсказкой' : w.v.pct + '%') + '</span></button>';
     }).join("");
     list.querySelectorAll(".review-item").forEach(function(btn){
       btn.addEventListener("click", function(){ openTopic(btn.dataset.open); });
@@ -8834,19 +9068,17 @@ document.addEventListener("DOMContentLoaded", function(){
       (tried ? "Исправить ошибки →" : "Открыть тему →") + '</button>' +
       (tried ? '<button type="button" class="btn btn-line" data-today="' + t + '">Открыть тему</button>' : "");
 
-    var weak = order.filter(function(id){
-      var x = p[id];
-      return id !== t && x && typeof x === "object" && !x.done && typeof x.pct === "number";
-    }).sort(function(a, b){ return p[a].pct - p[b].pct; });
+    var weak = order.filter(function(id){ return id !== t && needsReview(p[id]); })
+      .sort(function(a, b){ return reviewOrder(p[a], p[b]); });
     var rep = '<div class="tcard rep"><span class="lab">Повторить сегодня</span>';
     if(weak.length){
-      rep += '<h2 class="plain">' + weak.length + ' ' + plural(weak.length, "тема", "темы", "тем") + ' с ошибками</h2><div class="wlist">' +
+      rep += '<h2 class="plain">' + weak.length + ' ' + plural(weak.length, "тема", "темы", "тем") + ' повторить</h2><div class="wlist">' +
         weak.slice(0, 3).map(function(id){
           var w = rowInfo(id);
-          return '<button type="button" class="tlink" data-today="' + id + '" data-pane="quiz">' + w.num + ' ' + spEsc(w.title) + ' <small>· ' + p[id].pct + '% верных</small></button>';
+          return '<button type="button" class="tlink" data-today="' + id + '" data-pane="quiz">' + w.num + ' ' + spEsc(w.title) + ' <small>· ' + (p[id].done ? p[id].hinted + ' с подсказкой' : p[id].pct + '% верных') + '</small></button>';
         }).join("") + '</div><div class="go"><button type="button" class="btn btn-line" data-today="' + weak[0] + '" data-pane="quiz">Начать со слабой</button><span class="mins">~5 мин</span></div></div>';
     } else {
-      rep += '<h2 class="plain">Повторять пока нечего</h2><p>Здесь появятся темы, где в заданиях остались ошибки. А пока можно поговорить вслух.</p>' +
+      rep += '<h2 class="plain">Повторять пока нечего</h2><p>Здесь появятся темы, где в заданиях остались ошибки или понадобилась подсказка. А пока можно поговорить вслух.</p>' +
         '<div class="go"><button type="button" class="btn btn-line" data-today="speaking">Открыть Speaking</button></div></div>';
     }
 
@@ -9710,30 +9942,61 @@ document.addEventListener("DOMContentLoaded", function(){
       result.style.color = "var(--muted)";
       return;
     }
-    var correct = 0;
+    // Лестница (K3) — только в темах со шпаргалкой; тесты проверяются как раньше.
+    var scr = pane.closest(".topic-screen"), ladder = hasLadder(scr);
+    var cheatNow = ladder && cheatScreen === scr;
+    var correct = 0, hinted = 0, shown = 0, missed = 0;
     inputs.forEach(function(inp){
+      var st = ladder ? hintSt(inp) : null, filled = norm(inp.value) !== "";
+      if(st && st.shown){ shown++; return; }            // показанный ответ в счёт не идёт
+      // проверка при открытой шпаргалке: заполненное и ещё не бывшее верным — с опорой
+      if(cheatNow && filled && !inp.classList.contains("ok")) st.cheat = true;
       var ok = isCorrectInput(inp);
       inp.classList.toggle("ok", ok);
       inp.classList.toggle("bad", !ok);
       if(ok) correct++;
+      if(!ladder) return;
+      if(ok){
+        if(hintUsed(st)) hinted++;
+        dropHelp(inp);
+      } else if(filled){
+        missed++;
+        // попытка — только новое значение: «Проверить» без правки ответ не открывает
+        if(st.last !== norm(inp.value)){ st.tries++; st.last = norm(inp.value); }
+        offerHelp(inp);
+      }
+      hintTag(inp, ok && hintUsed(st) ? "с подсказкой" : "");
     });
     var total = inputs.length;
-    result.textContent = correct + "/" + total + " правильно";
+    result.textContent = correct + "/" + total + " правильно" +
+      (hinted ? " · " + hinted + " с подсказкой" : "") +
+      (shown ? " · " + shown + " " + plural(shown, "ответ показан", "ответа показано", "ответов показано") : "");
+    result.style.color = (correct === total) ? "var(--ok)" : "var(--bad)";
+    if(ladder){
+      offerRetry(pane, correct + shown === total && (hinted > 0 || shown > 0));
+      if(missed && !cheatNow) showHintTip(pane);
+    }
     var tense = pane.dataset.tense;
     if(tense && total){
       var p = loadProgress();
       var prev = p[tense];
       var prevAttempts = (prev && typeof prev === "object" && prev.attempts) ? prev.attempts : 0;
-      var pct = Math.round(correct/total*100);
       p[tense] = {
         done: correct === total || isDone(prev),
-        pct: pct,
+        pct: Math.round(correct/total*100),
         attempts: prevAttempts + 1
       };
+      if(ladder){
+        // hinted держит тему в «Стоит повторить»; снимает его только полное
+        // решение без опоры — неполная повторная проверка прежний не стирает
+        var before = (prev && prev.hinted) || 0;
+        p[tense].hinted = correct === total ? hinted : Math.max(before, hinted);
+        p[tense].solo = Math.round((correct - hinted)/total*100);
+        p[tense].ts = Date.now();
+      }
       saveProgress(p);
       renderProgress();
     }
-    result.style.color = (correct === total) ? "var(--ok)" : "var(--bad)";
   }
   function revealQuiz(pane){
     var inputs = pane.querySelectorAll("input.blank, select.mc");
@@ -9745,6 +10008,370 @@ document.addEventListener("DOMContentLoaded", function(){
     });
     pane.querySelector(".quiz-result").textContent = "Ответы показаны";
     pane.querySelector(".quiz-result").style.color = "var(--muted)";
+  }
+
+  /* ================= ЛЕСТНИЦА ПОДСКАЗОК (K3) =================
+     Приём из «Жалғау»: вспомнить самой → получить опору → увидеть ответ.
+     1) шпаргалка — блок .cheat-core вкладки «Правило» (и всё с data-cheat);
+     2) банк вариантов у поля — только после неверной проверки этого поля:
+        лишние берутся из data-bank поля или из ряда темы data-bank-row;
+        где нет ни того, ни другого, ступени с банком просто нет;
+     3) «Показать ответ» у поля — после двух разных неверных ответов.
+     Ответ с опорой засчитан, но помечен «с подсказкой», и тема стоит в
+     «Стоит повторить», пока не решена без опоры. Показанный ответ в счёт не
+     идёт. Состояние полей живёт в памяти: после перезагрузки пусто.
+     Проект — design/k3-hints.md; разметку проверяет tools/check.js. */
+  var HINT = new WeakMap();
+  var HINT_TIP_KEY = "egHintTipV1";
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function hasLadder(scr){ return !!(scr && scr.querySelector(".pane-rule [data-cheat]")); }
+  function hintSt(el){ var s = HINT.get(el); if(!s){ s = {tries:0}; HINT.set(el, s); } return s; }
+  function hintUsed(s){ return !!(s && (s.cheat || s.bank)); }
+  function paneFields(root){ return Array.prototype.slice.call(root.querySelectorAll("input.blank, select.mc")); }
+
+  function hintTag(inp, text){
+    var st = hintSt(inp);
+    if(st.tag){ st.tag.remove(); st.tag = null; }
+    if(!text) return;
+    var t = document.createElement("span");
+    t.className = "hint-tag";
+    t.textContent = text;
+    inp.parentNode.insertBefore(t, inp.nextSibling);
+    st.tag = t;
+  }
+
+  /* ---- банк вариантов и ответ по полю ---- */
+  // Всё, что можно предложить лишним: свой список поля или группа ряда, где есть ответ.
+  function bankPool(inp){
+    if(inp.tagName !== "INPUT") return [];            // у списка выбора варианты уже на виду
+    var right = answerVariants(inp.dataset.answer), list = [];
+    if(inp.dataset.bank) list = inp.dataset.bank.split("|");
+    else (inp.closest(".pane-quiz").dataset.bankRow || "").split(";").some(function(group){
+      var items = group.split("|");
+      if(!items.some(function(x){ return right.indexOf(norm(x)) !== -1; })) return false;
+      list = items;
+      return true;
+    });
+    return list.map(function(x){ return x.trim(); }).filter(function(x){ return norm(x) && right.indexOf(norm(x)) === -1; });
+  }
+  function shuffled(a){
+    a = a.slice();
+    for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  // верный ответ + до двух лишних; только что набранное по возможности не повторяем
+  function bankOptions(inp){
+    var right = (inp.dataset.answer || "").split("|")[0].trim();
+    var pool = bankPool(inp), typed = norm(inp.value);
+    var fresh = pool.filter(function(x){ return norm(x) !== typed; });
+    var extra = shuffled(fresh.length ? fresh : pool).slice(0, 2);
+    if(/^[A-Z]/.test(right)) extra = extra.map(function(x){ return x.charAt(0).toUpperCase() + x.slice(1); });
+    return shuffled([right].concat(extra));
+  }
+  // строка помощи под предложением; в предложении с двумя пропусками подписана, к какому она
+  function helpRow(inp){
+    var st = hintSt(inp);
+    if(st.help && st.help.isConnected) return st.help;
+    var item = inp.closest(".qitem") || inp.parentNode;
+    var fields = paneFields(item), n = fields.indexOf(inp);
+    var row = document.createElement("div");
+    row.className = "qhelp";
+    row.dataset.n = n;
+    if(fields.length > 1) row.innerHTML = '<span class="qhelp-n">Пропуск ' + (n + 1) + ':</span>';
+    var after = Array.prototype.filter.call(item.querySelectorAll(".qhelp"), function(x){ return Number(x.dataset.n) > n; })[0];
+    item.insertBefore(row, after || null);
+    st.help = row;
+    return row;
+  }
+  function helpButton(inp, action, label){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "wbank-btn"; b.dataset.hint = action;
+    b.textContent = label;
+    b._inp = inp;
+    return b;
+  }
+  function offerHelp(inp){
+    var st = hintSt(inp);
+    if(!st.bankEl && bankPool(inp).length){
+      st.bankEl = helpButton(inp, "bank", "Показать варианты");
+      var row = helpRow(inp);
+      row.insertBefore(st.bankEl, row.querySelector(".wbank-btn"));
+    }
+    if(!st.showBtn && st.tries >= 2){
+      st.showBtn = helpButton(inp, "show", "Показать ответ");
+      helpRow(inp).appendChild(st.showBtn);
+    }
+  }
+  function openBank(btn){
+    var inp = btn._inp, st = hintSt(inp);
+    var wrap = document.createElement("div");
+    wrap.className = "wbank"; wrap.setAttribute("role", "group"); wrap.setAttribute("aria-label", "Варианты ответа");
+    wrap.innerHTML = '<span class="wbank-cap">Одно из этих:</span>' +
+      bankOptions(inp).map(function(o){ return '<button type="button" class="wbank-chip" data-hint="chip">' + spEsc(o) + '</button>'; }).join("");
+    wrap._inp = inp;
+    btn.parentNode.replaceChild(wrap, btn);
+    st.bankEl = wrap;
+    var first = wrap.querySelector(".wbank-chip");
+    if(first) first.focus({preventScroll:true});
+  }
+  function pickBank(chip){
+    var wrap = chip.closest(".wbank"), inp = wrap && wrap._inp;
+    if(!inp) return;
+    inp.value = chip.textContent;
+    inp.classList.remove("bad", "ok");
+    hintSt(inp).bank = true;
+    wrap.querySelectorAll(".wbank-chip").forEach(function(c){ c.setAttribute("aria-pressed", String(c === chip)); });
+  }
+  function dropHelp(inp){
+    var st = HINT.get(inp);
+    if(!st) return;
+    if(st.help) st.help.remove();
+    st.help = st.bankEl = st.showBtn = null;
+  }
+  function showAnswer(btn){
+    var inp = btn._inp, st = hintSt(inp);
+    var right = (inp.dataset.answer || "").split("|")[0];
+    dropHelp(inp);
+    st.shown = true;
+    inp.value = right;
+    inp.classList.remove("ok", "bad");
+    inp.classList.add("shown");
+    if(inp.tagName === "SELECT") inp.disabled = true; else inp.readOnly = true;
+    hintTag(inp, "ответ показан");
+  }
+
+  /* ---- ещё раз без опоры ---- */
+  function resetPane(pane){
+    paneFields(pane).forEach(function(inp){
+      dropHelp(inp);
+      hintTag(inp, "");
+      HINT.delete(inp);
+      inp.value = "";
+      inp.classList.remove("ok", "bad", "shown");
+      inp.readOnly = false; inp.disabled = false;
+    });
+    pane.querySelector(".quiz-result").textContent = "";
+    pane.querySelectorAll(".btn-retry, .hint-tip").forEach(function(x){ x.remove(); });
+  }
+  function offerRetry(pane, on){
+    var b = pane.querySelector(".btn-retry");
+    if(!on){ if(b) b.remove(); return; }
+    if(b) return;
+    b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn-retry"; b.dataset.hint = "retry";
+    b.textContent = "Решить ещё раз самой";
+    var row = pane.querySelector(".quiz-actions");
+    row.parentNode.insertBefore(b, row.nextSibling);
+  }
+  // один раз за всё время: кнопку «Подсказка» легко не заметить
+  function showHintTip(pane){
+    if(lsGet(HINT_TIP_KEY)) return;
+    lsSet(HINT_TIP_KEY, "1");
+    var p = document.createElement("p");
+    p.className = "hint-tip"; p.setAttribute("role", "status");
+    p.textContent = "Забыла правило? Нажми «Подсказка» — она откроется здесь же, не уходя с задания.";
+    var row = pane.querySelector(".quiz-actions");
+    row.parentNode.insertBefore(p, row.nextSibling);
+  }
+
+  /* ---- шпаргалка ---- */
+  var cheatEl = null, cheatScreen = null, cheatTimer = null, cheatDrag = null;
+  var cheatColMq = window.matchMedia("(min-width:1280px)");
+  function cheatNodes(scr){
+    var wrap = document.createDocumentFragment();
+    var list = Array.prototype.slice.call(scr.querySelectorAll(".pane-rule [data-cheat]"));
+    list.sort(function(a, b){ return b.classList.contains("cheat-core") - a.classList.contains("cheat-core"); });
+    list.forEach(function(el){
+      var c = el.cloneNode(true);
+      c.removeAttribute("data-cheat");
+      c.removeAttribute("hidden");
+      c.querySelectorAll("button").forEach(function(x){ x.remove(); });
+      wrap.appendChild(c);
+    });
+    if(scr.querySelector(".pane-rule [data-irregular]")){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "cheat-verbs"; b.dataset.hint = "verbs";
+      b.textContent = "Неправильные глаголы →";
+      wrap.appendChild(b);
+    }
+    return wrap;
+  }
+  function ensureCheat(){
+    if(cheatEl) return cheatEl;
+    cheatEl = document.createElement("aside");
+    cheatEl.className = "cheat"; cheatEl.id = "cheat"; cheatEl.hidden = true;
+    cheatEl.setAttribute("aria-label", "Шпаргалка");
+    cheatEl.innerHTML = '<div class="cheat-grab" aria-hidden="true"></div>' +
+      '<div class="cheat-head"><div class="cheat-title"></div><button type="button" class="cheat-x" data-hint="close" aria-label="Закрыть шпаргалку">×</button></div>' +
+      '<p class="cheat-note">Сначала вспомни сама. Ответ при открытой шпаргалке засчитается с пометкой «с подсказкой».</p>' +
+      '<div class="cheat-body"></div>' +
+      '<div class="cheat-foot"><button type="button" class="cheat-rule" data-hint="rule">Всё правило — вкладка «Правило» →</button></div>';
+    document.body.appendChild(cheatEl);
+    // свайп вниз по шапке закрывает шторку (только телефон)
+    [cheatEl.querySelector(".cheat-head"), cheatEl.querySelector(".cheat-grab")].forEach(function(h){
+      h.addEventListener("touchstart", function(e){
+        if(laptopMq.matches || e.target.closest("button")) return;
+        cheatDrag = {y:e.touches[0].clientY, dy:0};
+        cheatEl.style.transition = "none";
+      }, {passive:true});
+    });
+    document.addEventListener("touchmove", function(e){
+      if(!cheatDrag) return;
+      cheatDrag.dy = Math.max(0, e.touches[0].clientY - cheatDrag.y);
+      cheatEl.style.transform = "translateY(" + cheatDrag.dy + "px)";
+    }, {passive:true});
+    document.addEventListener("touchend", function(){
+      if(!cheatDrag) return;
+      var far = cheatDrag.dy > 60;
+      cheatDrag = null;
+      cheatEl.style.transition = ""; cheatEl.style.transform = "";
+      if(far) cheatClose();
+    });
+    return cheatEl;
+  }
+  // шторка стоит над экранной клавиатурой и не закрывает больше трети-половины экрана
+  function cheatSize(){
+    if(!cheatEl || !cheatScreen) return;
+    if(laptopMq.matches){ cheatEl.style.bottom = ""; cheatEl.style.removeProperty("--cheat-max"); document.body.style.removeProperty("--cheat-h"); return; }
+    var vv = window.visualViewport, vh = vv ? vv.height : window.innerHeight;
+    var kb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+    cheatEl.style.bottom = kb + "px";
+    cheatEl.style.setProperty("--cheat-max", Math.round(vh * (kb > 0 ? 0.42 : 0.5)) + "px");
+    document.body.style.setProperty("--cheat-h", cheatEl.offsetHeight + "px");
+  }
+  // поле в фокусе не уходит под шторку
+  function cheatKeepVisible(t){
+    if(!cheatScreen || laptopMq.matches || !t) return;
+    cheatSize();
+    var r = t.getBoundingClientRect(), top = cheatEl.getBoundingClientRect().top;
+    if(r.bottom > top - 10) window.scrollBy(0, r.bottom - top + 18);
+    else if(r.top < 0) window.scrollBy(0, r.top - 18);
+  }
+  // ≥1280 и у темы есть колонка слов — шпаргалка встаёт в неё вместо слов
+  function placeCheat(){
+    if(!cheatEl || !cheatScreen) return;
+    var col = cheatColMq.matches && document.body.classList.contains("has-words") ? wordsEl : null;
+    if(wordsEl) wordsEl.classList.toggle("cheat-on", !!col);
+    var host = col || document.body;
+    if(cheatEl.parentNode !== host) host.appendChild(cheatEl);
+    if(col) col.scrollTop = 0;
+    cheatEl.classList.toggle("cheat-incol", !!col);
+    document.body.classList.toggle("cheat-on", !col);
+  }
+  function syncHintBtns(){
+    document.querySelectorAll(".btn-hint").forEach(function(b){
+      b.setAttribute("aria-pressed", String(!!cheatScreen && b.closest(".topic-screen") === cheatScreen));
+    });
+  }
+  function cheatOpen(scr){
+    ensureCheat();
+    clearTimeout(cheatTimer);
+    cheatScreen = scr;
+    var h2 = scr.querySelector(".topic-header h2");
+    cheatEl.querySelector(".cheat-title").innerHTML = 'Шпаргалка · <span>' + spEsc(h2 ? h2.textContent.replace(/\s+/g, " ").trim() : "") + '</span>';
+    var body = cheatEl.querySelector(".cheat-body");
+    body.innerHTML = "";
+    body.appendChild(cheatNodes(scr));
+    body.scrollTop = 0;
+    scr.querySelectorAll(".hint-tip").forEach(function(x){ x.remove(); });
+    cheatEl.hidden = false;
+    placeCheat();
+    cheatSize();
+    void cheatEl.offsetWidth;
+    cheatEl.classList.add("open");
+    syncHintBtns();
+    var a = document.activeElement;
+    if(a && a.matches && a.matches(".pane-quiz input")) setTimeout(function(){ cheatKeepVisible(a); }, 260);
+  }
+  function cheatClose(){
+    if(!cheatEl || !cheatScreen) return;
+    cheatScreen = null;
+    cheatEl.classList.remove("open");
+    document.body.classList.remove("cheat-on");
+    document.body.style.removeProperty("--cheat-h");
+    syncHintBtns();
+    clearTimeout(cheatTimer);
+    // из колонки — сразу: при смене темы её содержимое переписывается целиком
+    if(cheatEl.classList.contains("cheat-incol")){
+      wordsEl.classList.remove("cheat-on");
+      cheatEl.classList.remove("cheat-incol");
+      cheatEl.hidden = true;
+      document.body.appendChild(cheatEl);
+      return;
+    }
+    cheatTimer = setTimeout(function(){ if(!cheatScreen) cheatEl.hidden = true; }, 260);
+  }
+  // кнопка «назад» на экране глаголов из шпаргалки возвращает к заданию, а не на главную
+  function irregularBack(topicId){
+    var b = document.querySelector("#screen-cheat-irregular .back-btn");
+    if(!b) return;
+    if(topicId){ b.dataset.backTarget = topicId; b.textContent = "← К заданию"; }
+    else if(b.dataset.backTarget){ delete b.dataset.backTarget; b.textContent = "← Все темы"; }
+  }
+  // таблица глаголов — тоже опора: всё ещё не решённое в теме будет «с подсказкой»
+  function openVerbs(){
+    var scr = cheatScreen;
+    if(!scr) return;
+    paneFields(scr.querySelector(".pane-quiz")).forEach(function(inp){
+      if(!inp.classList.contains("ok")) hintSt(inp).cheat = true;
+    });
+    cheatClose();
+    goTopic("cheat-irregular");
+    irregularBack(scr.id.replace(/^screen-/, ""));
+  }
+  function handleHintAction(b){
+    var a = b.dataset.hint;
+    if(a === "close") cheatClose();
+    else if(a === "rule"){ var s = cheatScreen; cheatClose(); if(s) goPane(s, "rule"); }
+    else if(a === "verbs") openVerbs();
+    else if(a === "bank") openBank(b);
+    else if(a === "chip") pickBank(b);
+    else if(a === "show") showAnswer(b);
+    else if(a === "retry"){ cheatClose(); resetPane(b.closest(".pane-quiz")); }
+  }
+  // набранное при открытой шпаргалке — сдано с опорой
+  function hintMarkEdit(e){
+    var t = e.target;
+    if(cheatScreen && t.matches && t.matches("input.blank, select.mc") && t.closest(".topic-screen") === cheatScreen) hintSt(t).cheat = true;
+  }
+  function initHints(){
+    // кнопка — только там, где у темы есть шпаргалка (check.js следит, чтобы была у всех тем)
+    document.querySelectorAll(".topic-screen .pane-quiz").forEach(function(pane){
+      var chk = pane.querySelector(".quiz-actions .btn-check");
+      if(!chk || !hasLadder(pane.closest(".topic-screen"))) return;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn-hint"; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = svgIcon("lightbulb") + " Подсказка";
+      chk.parentNode.insertBefore(b, chk.nextSibling);
+    });
+    // на фазе захвата: клики лестницы не должны дойти до тап-перевода
+    document.addEventListener("click", function(e){
+      var h = e.target.closest && e.target.closest("[data-hint]");
+      if(h){ e.preventDefault(); e.stopPropagation(); handleHintAction(h); return; }
+      var hb = e.target.closest && e.target.closest(".btn-hint");
+      if(hb){
+        e.stopPropagation();
+        var scr = hb.closest(".topic-screen");
+        if(cheatScreen === scr) cheatClose(); else cheatOpen(scr);
+      }
+    }, true);
+    document.addEventListener("input", hintMarkEdit);
+    document.addEventListener("change", hintMarkEdit);
+    document.addEventListener("focusin", function(e){
+      var t = e.target;
+      if(!cheatScreen || laptopMq.matches || !t.matches || !t.matches(".pane-quiz input")) return;
+      setTimeout(function(){ cheatKeepVisible(t); }, 320);
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && cheatScreen) cheatClose();
+    });
+    if(window.visualViewport) window.visualViewport.addEventListener("resize", function(){
+      if(!cheatScreen) return;
+      cheatSize();
+      var a = document.activeElement;
+      if(a && a.matches && a.matches(".pane-quiz input")) cheatKeepVisible(a);
+    });
+    window.addEventListener("resize", function(){ if(cheatScreen){ placeCheat(); cheatSize(); } });
   }
 
   document.querySelectorAll(".btn-check").forEach(function(btn){
@@ -9777,6 +10404,7 @@ document.addEventListener("DOMContentLoaded", function(){
   }
   function showHome(scrollToId){
     spStop();
+    cheatClose();
     document.querySelectorAll(".topic-screen").forEach(function(s){ s.classList.remove("active"); });
     document.getElementById("home").classList.add("active");
     document.body.classList.remove("topic-open");
@@ -9985,6 +10613,8 @@ document.addEventListener("DOMContentLoaded", function(){
     document.querySelectorAll(".topic-screen").forEach(function(s){ s.classList.remove("active"); });
     var el = document.getElementById("screen-"+id);
     if(!el) return;
+    cheatClose();                         // до updateShell: тот переписывает колонку слов
+    if(id !== "cheat-irregular") irregularBack(null);
     el.classList.add("active");
     document.body.classList.add("topic-open");
     if(TEST_POOL_IDS.indexOf(id) !== -1){ shuffleTestPool(id); }
@@ -10006,6 +10636,7 @@ document.addEventListener("DOMContentLoaded", function(){
     updateShell();
   }
   function switchPane(screen, paneKey){
+    if(paneKey !== "quiz") cheatClose();
     screen.querySelectorAll(".subnav-btn").forEach(function(b){ b.classList.toggle("active", b.dataset.pane===paneKey); });
     screen.querySelectorAll(".pane").forEach(function(p){ p.classList.remove("active"); });
     var target = screen.querySelector(".pane-"+paneKey);
@@ -10272,6 +10903,8 @@ document.addEventListener("DOMContentLoaded", function(){
     document.querySelectorAll("input.blank").forEach(function(inp){ inp.value = ""; inp.classList.remove("ok","bad"); });
     document.querySelectorAll("select.mc").forEach(function(sel){ sel.value = ""; sel.classList.remove("ok","bad"); });
     document.querySelectorAll(".quiz-result").forEach(function(el){ el.textContent = ""; });
+    document.querySelectorAll(".topic-screen:not(.test-screen) .pane-quiz").forEach(resetPane);
+    lsDel(HINT_TIP_KEY);
     btn.textContent = "Сброшено ✓";
     setTimeout(function(){ btn.textContent = "Сбросить прогресс"; }, 1500);
   });
@@ -12820,6 +13453,7 @@ document.addEventListener("DOMContentLoaded", function(){
     goPane(screen, tabs[i].dataset.pane);
   });
 
+  initHints();
   renderTimeBadges();
   renderProgress();
   renderContinueBlock();
@@ -12836,7 +13470,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
 <script>
 /* Версию пишет tools/stamp-version.js — руками не править. */
-var APP_VERSION = "2026-12-08.11";
+var APP_VERSION = "2026-12-09.3";
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {

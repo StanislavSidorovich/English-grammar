@@ -8,7 +8,9 @@
  *  2. в каждом диалоге тем число реплик равно числу строк перевода (<br>);
  *  3. контраст пар токенов в светлой и тёмной теме ≥ 4.5:1;
  *  4. версия: version.json, APP_VERSION, VERSION и хэш сходятся;
- *  5. токены имени {{...}} — только известные (design/world/plan.md, §6).
+ *  5. токены имени {{...}} — только известные (design/world/plan.md, §6);
+ *  6. лестница подсказок: у каждой темы шпаргалка без готовых ответов,
+ *     варианты банка не пусты и не совпадают с верным.
  *
  * Заготовка: сюда же лягут проверки следующих шагов ROADMAP.md.
  * Контраст на живых экранах скрипт не видит — только значения токенов.
@@ -111,6 +113,70 @@ tokens.forEach((t) => {
   if (!/^\{\{(spell|surname(\.и)?|(hero|daughter|son|son1|son2|dil|dau|gdau|gson|nb|cous1|cous2)(\.[ирдвтп])?)\}\}$/.test(t[0])) fail(`токен ${t[0]} в строке ${lineOf(t.index)} неизвестен`);
 });
 console.log(`5. токены имени: ${tokens.length}`);
+
+/* 6. лестница подсказок (design/k3-hints.md): шпаргалка у каждой темы и банки вариантов */
+const normA = (s) => s.toLowerCase().replace(/[’']/g, "'").replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ').trim();
+const plain = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+// предложение целиком, без пробелов перед знаками: так сравниваем с текстом шпаргалки
+const words = (s) => ' ' + normA(s.replace(/<\/?(b|span|i|em)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ').replace(/[«»"()…→—]/g, ' ')) + ' ';
+const topics = [...html.matchAll(/<div class="pane pane-quiz" data-tense="([\w-]+)"([^>]*)>/g)];
+let cheats = 0, withBank = 0, noBank = 0;
+topics.forEach((t) => {
+  const id = t[1];
+  const start = html.indexOf(`id="screen-${id}"`);
+  const rule = html.slice(start, html.indexOf('<div class="pane pane-texts', start));
+  const quiz = html.slice(t.index, html.indexOf('<div class="quiz-actions">', t.index));
+  const actions = html.slice(t.index, html.indexOf('class="quiz-result"', t.index));
+  if (/btn-reveal/.test(actions)) fail(`${id}: в теме не должно быть общей «Показать ответы»`);
+  const core = rule.match(/<div class="cheat-core" data-cheat[^>]*>([\s\S]*?)<\/div>/);
+  if (!core) return fail(`${id}: нет шпаргалки (.cheat-core data-cheat)`);
+  cheats++;
+  const lines = [...core[1].matchAll(/<p>([\s\S]*?)<\/p>/g)].map((x) => x[1]);
+  if (!lines.length) fail(`${id}: шпаргалка пустая`);
+  lines.forEach((l) => {
+    const len = plain(l.replace(/<\/?(b|span)\b[^>]*>/g, '')).length;
+    if (len > 220) fail(`${id}: строка шпаргалки ${len} знаков (можно 220): ${plain(l).slice(0, 50)}…`);
+  });
+  const extra = [...rule.matchAll(/<table data-cheat[\s\S]*?<\/table>/g)].map((x) => x[0]);
+  const cheatText = lines.concat(extra).map(words);
+
+  const row = (t[2].match(/data-bank-row="([^"]*)"/) || [])[1];
+  const groups = row === undefined ? [] : row.split(';').map((g) => g.split('|'));
+  if (groups.some((g) => g.some((x) => !normA(x)))) fail(`${id}: пустой вариант в data-bank-row`);
+
+  quiz.split(/<div class="qitem/).slice(1).forEach((item) => {
+    const body = item.slice(item.indexOf('>') + 1);
+    const fields = [...body.matchAll(/<input\b[^>]*>|<select\b[\s\S]*?<\/select>/g)].map((x) => x[0]);
+    const answers = fields.map((f) => (f.match(/data-answer="([^"]*)"/) || ['', ''])[1].split('|'));
+    fields.forEach((f, i) => {
+      if (f.startsWith('<select')) return;
+      const right = answers[i].map(normA);
+      const own = (f.match(/data-bank="([^"]*)"/) || [])[1];
+      if (own !== undefined) {
+        withBank++;
+        own.split('|').forEach((x) => {
+          if (!normA(x)) fail(`${id}: пустой вариант в data-bank (ответ ${answers[i][0]})`);
+          else if (right.includes(normA(x))) fail(`${id}: data-bank «${x}» — это верный ответ`);
+        });
+      } else if (row !== undefined) {
+        withBank++;
+        const g = groups.find((gr) => gr.some((x) => right.includes(normA(x))));
+        if (!g || !g.some((x) => !right.includes(normA(x)))) fail(`${id}: в data-bank-row нет вариантов для ответа «${answers[i][0]}»`);
+      } else noBank++;
+    });
+    // шпаргалка не должна содержать готовое решение задания
+    const text = body.replace(/<span class="(qnum|hint)">[\s\S]*?<\/span>/g, ' ').replace('Выбери правильный вариант:', ' ');
+    let filled = [text];
+    fields.forEach((f, i) => { filled = [].concat(...filled.map((s) => answers[i].map((a) => s.replace(f, a)))); });
+    filled.forEach((s) => plain(s).split(/[.?!→—]+/).forEach((sentence) => {
+      const w = words(sentence);
+      if (w.trim().split(' ').length >= 3 && cheatText.some((c) => c.includes(w))) fail(`${id}: шпаргалка выдаёт ответ: «${w.trim()}»`);
+    }));
+  });
+});
+if (topics.length !== 44) console.log(`  (тем с заданиями ${topics.length})`);
+console.log(`6. подсказки: шпаргалок ${cheats} из ${topics.length}; полей с банком ${withBank}` +
+  (noBank ? `, без банка ${noBank} — предупреждение, их пишет следующая сессия` : ''));
 
 console.log(fails ? `\nпроблем: ${fails}` : '\nвсё сходится');
 process.exit(fails ? 1 : 0);
