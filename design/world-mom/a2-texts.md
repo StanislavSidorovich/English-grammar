@@ -27,10 +27,10 @@ Karolina в той же теме: `storytext` + кнопка + `ru-translation` 
 
 | # | Тема | id | Когда | Событие (Текст 1) | Кто участвует | Диалог (Текст 3) |
 |---|---|---|---|---|---|---|
-| 1 | Past Simple | `past-simple` | начало января, рассказ о 31 декабря | Звонок в дверь: на пороге {{son1}}; на второй день летят в Шымкент к внучке | {{hero}}, {{son1}}, {{dau}} (по видео), {{gdau}} | {{hero}} / {{nb}}: кто это был |
+| 1 | Past Simple | `past-simple` | начало января, рассказ о 31 декабря | Звонок в дверь: на пороге {{son1}}; на второй день {{gdau}} прилетает в Алматы с сотрудницей авиакомпании | {{hero}}, {{son1}}, {{dau}} (по видео), {{gdau}} | {{hero}} / {{nb}}: кто это был |
 | 2 | Past Continuous | `past-continuous` | январь | Та же минута крупным планом: салат, видеозвонок, дочь всё знала | {{hero}}, {{dau}}, {{son1}} | {{hero}} / Bakhyt: вода с потолка на кухне Айгуль |
 | 3 | Present Simple | `present-simple` | конец января | Обычная зимняя неделя | {{hero}}, Hannah, {{nb}}, {{son2}}, {{gson}}, {{gdau}} | {{hero}} / Hannah: кто что делает по утрам |
-| 4 | Present Continuous | `present-continuous` | начало февраля, Шымкент | Фото на паспорт с пятой попытки | {{hero}}, {{gdau}}, фотограф, {{son2}} и {{gson}} (по видео) | {{hero}} / {{dau}}: обе «студентки» |
+| 4 | Present Continuous | `present-continuous` | начало февраля, Алматы | Фото на паспорт с пятой попытки | {{hero}}, {{gdau}}, фотограф, {{son2}} и {{gson}} (по видео) | {{hero}} / {{dau}}: обе «студентки» |
 | 5 | Future Simple | `future-simple` | февраль | Карта и маршрут на холодильнике: Лиссабон → Тенерифе → Амстердам → Лёвен | {{hero}}; в планах — все дети | {{hero}} / {{son2}}: где они остановятся |
 | 6 | Future Continuous | `future-continuous` | конец февраля | «В это время в июле мы будем лететь»; приходит письмо из визового центра | {{hero}}; в мыслях — {{gdau}}, {{son1}}, {{nb}}, Hannah | {{gdau}} / {{hero}}: будешь всё время говорить по-английски? |
 
@@ -60,10 +60,10 @@ Bakhyt и героиня — «вы».
 <div class="reading-block" data-world="travel">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
-<p class="storytext">On 31 December I cooked all day. At ten in the evening I called {{dau}} on video, and we talked about her exams and my English. Then the doorbell rang. "Who is it, Mum?" {{dau}} asked, and she laughed. I opened the door — and there was {{son1}}, with a small suitcase and a big smile! "Surprise! I left Lisbon yesterday," he said. For a minute I didn't say anything. I just hugged him. He stayed three days. On the second day we flew to Shymkent. {{gdau}} opened the door, saw her dad and screamed. On the last evening he finished his tea, looked at me and said: "Mum, about the summer…"</p>
+<p class="storytext">On 31 December I cooked all day. At ten in the evening I called {{dau}} on video, and we talked about her exams and my English. Then the doorbell rang. "Who is it, Mum?" {{dau}} asked, and she laughed. I opened the door — and there was {{son1}}, with a small suitcase and a big smile! "Surprise! I left Lisbon yesterday," he said. For a minute I didn't say anything. I just hugged him. He stayed three days. On the second day {{gdau}} flew to Almaty — alone, with a woman from the airline! We met her at the airport. She saw her dad and screamed. On the last evening he finished his tea, looked at me and said: "Mum, about the summer…"</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
-<p class="ru-translation">31 декабря я весь день готовила. В десять вечера я позвонила {{dau.д}} по видео, и мы поговорили о её экзаменах и моём английском. И тут позвонили в дверь. «Кто это, мам?» — спросила {{dau.и}} и засмеялась. Я открыла дверь — а там {{son1.и}}, с маленьким чемоданом и широкой улыбкой! «Сюрприз! Я вчера вылетел из Лиссабона», — сказал он. Целую минуту я не могла ничего сказать. Просто обняла его. Он пробыл три дня. На второй день мы полетели в Шымкент. {{gdau.и}} открыла дверь, увидела папу и завизжала. В последний вечер он допил чай, посмотрел на меня и сказал: «Мам, насчёт лета…»</p>
-<p class="why-note"><b>Почему так:</b> Past Simple — законченные события по порядку: позвонили, открыла, обняла. Правильные глаголы берут -ed: cooked, called, asked, opened, stayed. Неправильные меняются целиком: ring → rang, leave → left, say → said, fly → flew, see → saw. В отрицании did уже показывает прошлое, поэтому глагол обычный: I didn't say.</p>
+<p class="ru-translation">31 декабря я весь день готовила. В десять вечера я позвонила {{dau.д}} по видео, и мы поговорили о её экзаменах и моём английском. И тут позвонили в дверь. «Кто это, мам?» — спросила {{dau.и}} и засмеялась. Я открыла дверь — а там {{son1.и}}, с маленьким чемоданом и широкой улыбкой! «Сюрприз! Я вчера вылетел из Лиссабона», — сказал он. Целую минуту я не могла ничего сказать. Просто обняла его. Он пробыл три дня. На второй день {{gdau.и}} прилетела в Алматы — одна, с сотрудницей авиакомпании! Мы встретили её в аэропорту. Она увидела папу и завизжала. В последний вечер он допил чай, посмотрел на меня и сказал: «Мам, насчёт лета…»</p>
+<p class="why-note"><b>Почему так:</b> Past Simple — законченные события по порядку: позвонили, открыла, обняла. Правильные глаголы берут -ed: cooked, called, asked, opened, stayed. Неправильные меняются целиком: ring → rang, leave → left, say → said, fly → flew, meet → met, see → saw. В отрицании did уже показывает прошлое, поэтому глагол обычный: I didn't say.</p>
 </div>
 </div>
 ```
@@ -186,16 +186,16 @@ Bakhyt и героиня — «вы».
 
 ## 4. Present Continuous · `present-continuous`
 
-Начало февраля, Шымкент. Фото на паспорт.
+Начало февраля, Алматы. Фото на паспорт.
 **Заменяется:** Текст 1, Текст 3. **Крючок:** «Her mouth isn't smiling. But her eyes are!»
 
 ```html
 <div class="reading-block" data-world="travel">
 <div class="text-label">Текст 1 · Из жизни</div>
 <div class="mini-text">
-<p class="storytext">Today I am in Shymkent, and {{gdau}} and I are at the photographer's. She needs a photo for her new passport. Right now she is sitting on a chair in front of a white wall. "Don't smile, please," says the photographer. "I'm not smiling!" says {{gdau}}. But she is. We are looking at photo number two, and she is smiling there too. Now we are doing photo number three, and my phone is ringing. It's {{son2}} on video: {{gson}} is laughing, because his first tooth is coming! {{gdau}} is laughing with him. The photographer isn't laughing. He is drinking water and shaking his head. "Think about maths," I say. This is photo number five. Her mouth isn't smiling. But her eyes are!</p>
+<p class="storytext">Today {{gdau}} is with me in Almaty for the weekend, and we are at the photographer's. She needs a photo for her new passport. Right now she is sitting on a chair in front of a white wall. "Don't smile, please," says the photographer. "I'm not smiling!" says {{gdau}}. But she is. We are looking at photo number two, and she is smiling there too. Now we are doing photo number three, and my phone is ringing. It's {{son2}} on video: {{gson}} is laughing, because his first tooth is coming! {{gdau}} is laughing with him. The photographer isn't laughing. He is drinking water and shaking his head. "Think about maths," I say. This is photo number five. Her mouth isn't smiling. But her eyes are!</p>
 <button class="btn btn-translate" type="button">Показать перевод</button>
-<p class="ru-translation">Сегодня я в Шымкенте, и мы с {{gdau.т}} у фотографа. Ей нужно фото на новый паспорт. Сейчас она сидит на стуле перед белой стеной. «Не улыбайся, пожалуйста», — говорит фотограф. «Я не улыбаюсь!» — говорит {{gdau.и}}. А сама улыбается. Мы смотрим фото номер два — и там она тоже улыбается. Теперь мы делаем третье фото, и у меня звонит телефон. Это {{son2.и}} по видео: {{gson.и}} смеётся, потому что у него лезет первый зуб! {{gdau.и}} смеётся вместе с ним. Фотограф не смеётся. Он пьёт воду и качает головой. «Думай о математике», — говорю я. Это фото номер пять. Губы не улыбаются. А глаза — да!</p>
+<p class="ru-translation">Сегодня {{gdau.и}} у меня в Алматы на выходные, и мы с ней у фотографа. Ей нужно фото на новый паспорт. Сейчас она сидит на стуле перед белой стеной. «Не улыбайся, пожалуйста», — говорит фотограф. «Я не улыбаюсь!» — говорит {{gdau.и}}. А сама улыбается. Мы смотрим фото номер два — и там она тоже улыбается. Теперь мы делаем третье фото, и у меня звонит телефон. Это {{son2.и}} по видео: {{gson.и}} смеётся, потому что у него лезет первый зуб! {{gdau.и}} смеётся вместе с ним. Фотограф не смеётся. Он пьёт воду и качает головой. «Думай о математике», — говорю я. Это фото номер пять. Губы не улыбаются. А глаза — да!</p>
 <p class="why-note"><b>Почему так:</b> Present Continuous (am/is/are + -ing) — то, что происходит прямо сейчас: is sitting, is ringing, is laughing, are doing. Отрицание — I'm not smiling, isn't laughing. А needs остаётся в Present Simple: «нужно» — состояние, а не действие. But she is и But her eyes are — это короткое «is smiling», «are smiling»: smiling второй раз не говорят.</p>
 </div>
 </div>
@@ -315,7 +315,7 @@ Bakhyt и героиня — «вы».
 
 **Задания — по желанию хаба:**
 1. `This time next week, I [will be presenting] our new product to a client.` → `This time next week, I [will be presenting] my new idea to Aigul.`
-6. `Next Monday at 10 am, they [will be traveling|will be travelling] to Astana.` → `…to Shymkent.`
+6. `Next Monday at 10 am, they [will be traveling|will be travelling] to Astana.` → `…to Astana.` (без замены)
 
 ---
 
@@ -369,6 +369,9 @@ Bakhyt и героиня — «вы».
 - Сомнения 2, 4–10 — оставить как есть. Слова на границе A2 — оставить,
   перевод по тапу.
 - Сомнение 1 (сёстры) — запасной вариант с {{son2}} остаётся до разрешения.
-- Сомнение 3 ({{son1}} летит в Шымкент к дочери) — оставить; спросить
-  хозяина, нет ли тут чувствительного для семьи.
+- Сомнение 3, 4 — **переделано по решению хозяина**: Шымкент и порог дома
+  внучки не показываем. {{gdau}} сама прилетает в Алматы с сотрудницей
+  авиакомпании, её встречают в аэропорту; фото на паспорт — в Алматы.
+  Правило канона — `plan.md` §1 «Семья», «Внучка: только нейтральная
+  территория».
 - Замены в заданиях «по желанию» — принять все, делать при встраивании.
