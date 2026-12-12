@@ -1,6 +1,25 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Английская грамматика — скоро на en.simexio.com</title>
+<title>Английская грамматика — теперь на en.simexio.com</title>
 <style>body{font-family:system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem;line-height:1.5;color:#1C2430}</style></head>
-<body><h1>Курс скоро переедет на en.simexio.com</h1>
-<p>Английская грамматика A1–B2 меняет адрес. Новая версия уже работает: <a href="https://en.simexio.com/">en.simexio.com</a>.</p></body></html>
+<body><h1>Курс переехал на en.simexio.com</h1>
+<p>Сейчас вы перейдёте на новый адрес вместе с вашим прогрессом. Если этого не произошло, откройте <a href="https://en.simexio.com/">en.simexio.com</a>.</p>
+<script>
+/* Пересылка: ключи курса из localStorage этого адреса уезжают во фрагменте #mv=…
+   (фрагмент не уходит на сервер). Ничего не удаляем и не меняем. На этом адресе
+   живут и другие приложения, поэтому берём только ключи английского курса. */
+(function(){
+  var to = "https://en.simexio.com/", o = {}, n = 0;
+  try{
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i), v = localStorage.getItem(k);
+      if(/^(eg|tenses|sp|tk|diagnostic)[A-Za-z0-9.]*$/.test(k) && !/\.travel$|^egCast/.test(k) && v && v.length < 200000){ o[k] = v; n++; }
+    }
+  }catch(e){}
+  if(n){
+    var b = btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    to += "#mv=" + b;
+  }
+  location.replace(to);
+})();
+</script></body></html>
